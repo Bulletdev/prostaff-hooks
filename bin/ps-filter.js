@@ -40,6 +40,7 @@ const filterMap = {
   rspec:                 '../lib/filters/rspec',
   brakeman:              '../lib/filters/brakeman',
   rubocop:               '../lib/filters/rubocop',
+  'bundler-audit':       '../lib/filters/bundler_audit',
   'docker-logs':         '../lib/filters/docker',
   'docker-compose-logs': '../lib/filters/docker',
   'rails-migrate':       '../lib/filters/rails',

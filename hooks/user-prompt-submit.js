@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const FLAG_FILE = path.join(process.env.HOME || '', '.claude', '.ps-domain');
-const VALID_DOMAINS = ['ai', 'auth', 'analytics', 'scouting', 'matches', 'players', 'infra', 'testing', 'general'];
+const VALID_DOMAINS = ['ai', 'auth', 'analytics', 'scouting', 'matches', 'players', 'messaging', 'infra', 'testing', 'general'];
 
 let input = '';
 process.stdin.on('data', chunk => (input += chunk));

@@ -21,7 +21,6 @@ process.stdin.on('end', () => {
   const command = (payload.tool_input?.command || '').trim();
   if (!command) process.exit(0);
 
-  // Only activate for prostaff-api sessions
   const transcriptPath = payload.transcript_path || '';
   const isProstaff =
     transcriptPath.includes('prostaff-api') ||
@@ -33,7 +32,6 @@ process.stdin.on('end', () => {
   const rewrite = getRewrite(command);
   if (!rewrite) process.exit(0);
 
-  // Output modified tool_input — Claude Code uses this instead of the original
   process.stdout.write(
     JSON.stringify({
       tool_input: {
@@ -45,19 +43,44 @@ process.stdin.on('end', () => {
   process.exit(0);
 });
 
-function getRewrite(command) {
-  // Most specific patterns first
-  const patterns = [
-    [/^docker\s+compose\s+logs/, `node ${PS_FILTER} docker-compose-logs -- ${command}`],
-    [/^docker\s+\S.*\slogs/, `node ${PS_FILTER} docker-logs -- ${command}`],
-    [/^(bundle exec )?rspec/, `node ${PS_FILTER} rspec -- ${command}`],
-    [/^brakeman/, `node ${PS_FILTER} brakeman -- ${command}`],
-    [/^(bundle exec )?rubocop/, `node ${PS_FILTER} rubocop -- ${command}`],
-    [/^(bundle exec )?rails db:migrate/, `node ${PS_FILTER} rails-migrate -- ${command}`],
+// Returns the ps-filter type for a command, or null if not covered
+function getFilterType(command) {
+  const c = command.trim();
+  const checks = [
+    // docker: most specific first
+    [/^docker\s+compose\s+logs/,           'docker-compose-logs'],
+    [/^docker\s+logs\b/,                   'docker-logs'],
+    [/^docker\s+\S.*\slogs/,               'docker-logs'],       // docker container logs <name>
+    // ruby/rails
+    [/^(bundle exec )?rspec/,              'rspec'],
+    [/^(bundle exec )?brakeman/,           'brakeman'],
+    [/^(bundle exec )?rubocop/,            'rubocop'],
+    [/^(bundle exec )?bundler-audit/,      'bundler-audit'],
+    [/^(bundle exec )?rails db:migrate/,   'rails-migrate'],
   ];
 
-  for (const [pattern, rewritten] of patterns) {
-    if (pattern.test(command)) return rewritten;
+  for (const [pattern, type] of checks) {
+    if (pattern.test(c)) return type;
   }
+  return null;
+}
+
+function getRewrite(command) {
+  const c = command.trim();
+
+  // Direct match
+  const type = getFilterType(c);
+  if (type) return `node ${PS_FILTER} ${type} -- ${c}`;
+
+  // Unwrap: docker exec [-flags] <container> <inner-command>
+  // Covers: docker exec prostaff-api-api-1 bundle exec rspec
+  //         docker exec -it prostaff-api-api-1 bundle exec rubocop
+  const dockerExecM = c.match(/^docker\s+exec\s+(?:-[^\s]+\s+)*\S+\s+(.+)$/);
+  if (dockerExecM) {
+    const inner = dockerExecM[1].trim();
+    const innerType = getFilterType(inner);
+    if (innerType) return `node ${PS_FILTER} ${innerType} -- ${c}`;
+  }
+
   return null;
 }

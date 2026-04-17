@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // SessionStart hook: detects active ProStaff domain and injects minimal context
 
-const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const { detect } = require('../lib/domain-detector');
 
-const PROSTAFF_PATH = '/home/bullet/PROJETOS/prostaff-api';
 const FLAG_FILE = path.join(process.env.HOME || '', '.claude', '.ps-domain');
 
 if (!process.cwd().includes('prostaff-api')) process.exit(0);
 
-const domain = detectDomain();
+const domain = detect();
 
 try {
   fs.writeFileSync(FLAG_FILE, domain, { mode: 0o600 });
@@ -20,40 +19,6 @@ const context = buildContext(domain);
 if (context) process.stdout.write(context);
 
 process.exit(0);
-
-function detectDomain() {
-  try {
-    const status = execSync(`git -C ${PROSTAFF_PATH} status --short 2>/dev/null`, {
-      encoding: 'utf8',
-      timeout: 3000,
-    });
-
-    const files = status
-      .split('\n')
-      .map(l => l.trim().replace(/^\S+\s+/, ''))
-      .filter(Boolean);
-
-    if (files.length === 0) return 'general';
-
-    const checks = [
-      ['ai',        /modules\/ai_intelligence/],
-      ['auth',      /modules\/authentication|auth_controller/],
-      ['analytics', /analytics/],
-      ['scouting',  /scouting/],
-      ['matches',   /matches/],
-      ['players',   /players/],
-      ['infra',     /docker-compose|Dockerfile|\.github\/|Gemfile/],
-      ['testing',   /^spec\//],
-    ];
-
-    for (const [d, pattern] of checks) {
-      if (files.some(f => pattern.test(f))) return d;
-    }
-    return 'general';
-  } catch {
-    return 'general';
-  }
-}
 
 function buildContext(domain) {
   const base =
@@ -89,6 +54,11 @@ function buildContext(domain) {
       `${base}\n[PS:PLAYERS] Players: sync via SyncPlayerJob (Sidekiq). ` +
       `Stats em player_match_stats. Riot API: whitelist de regioes. ` +
       `KDA: deaths.zero? guard obrigatorio. Agent: rails-api-engineer.`,
+
+    messaging:
+      `${base}\n[PS:MESSAGING] Action Cable WebSocket. Stream isolado por organization_id. ` +
+      `Auth via JWT no query param (nao no header). Redis adapter (reusa infraestrutura Sidekiq). ` +
+      `Model Message + controller REST para historico. Agent: rails-api-engineer.`,
 
     infra:
       `${base}\n[PS:INFRA] Redis: 6380 local / 6379 prod. Docker Compose local, Coolify prod. ` +
