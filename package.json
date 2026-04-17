@@ -1,0 +1,13 @@
+{
+  "name": "prostaff-hooks",
+  "version": "0.1.0",
+  "description": "Claude Code hooks exclusivos para ProStaff API development",
+  "private": true,
+  "scripts": {
+    "install-hooks": "bash install.sh",
+    "uninstall-hooks": "bash uninstall.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
