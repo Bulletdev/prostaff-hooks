@@ -36,14 +36,22 @@ Claude ve: "FAILURES (2):\n  1) PlayersController...\n\nSUMMARY: 45 examples, 2 
 ```
 
 **Comandos interceptados:**
-| Comando original | Filtro | Reducao estimada |
+| Comando original | Filtro | Reducao medida |
 |---|---|---|
-| `bundle exec rspec` | rspec.js | ~85% |
-| `brakeman` | brakeman.js | ~90% |
-| `bundle exec rubocop` | rubocop.js | ~80% |
-| `docker compose logs` | docker.js | ~70% |
-| `docker <container> logs` | docker.js | ~70% |
-| `rails db:migrate` | rails.js | ~60% |
+| `bundle exec rspec` | rspec.js | 44% a 99% |
+| `brakeman` | brakeman.js | 91% |
+| `bundle exec rubocop` | rubocop.js | 91% |
+| `docker compose logs` | docker.js | 81% |
+| `docker <container> logs` | docker.js | 81% |
+| `rails db:migrate` | rails.js | nao medido |
+
+Medido com `npm run measure`, contra saida real guardada em `tests/fixtures/`.
+Nao ha taxa unica: a saida comprimida tem tamanho quase constante, entao a
+reducao cresce com o tamanho da saida original. A faixa do rspec vai de uma
+suite pequena com quatro falhas ate uma suite que nao carrega e repete o mesmo
+erro por arquivo de spec.
+
+O `rails db:migrate` fica sem numero ate existir um run real para medir.
 
 **Ativacao**: so para sessoes cujo `transcript_path` inclui `prostaff-api`.
 
