@@ -27,7 +27,7 @@
 ║  trabalho - exclusivo para sessoes no repositorio prostaff-api.              ║
 ║                                                                              ║
 ║  reducao medida contra saida real: rspec 99%, rubocop 91%, brakeman 91%      ║
-║  reproduza com `npm run measure`; os numeros sao testados, nao estimados     ║
+║  reproduza com `npm run measure`; os numeros sao testados, não estimativa    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
