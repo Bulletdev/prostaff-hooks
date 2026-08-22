@@ -201,7 +201,7 @@ describe('contexto injetado nao carrega fato envelhecido', () => {
 
 describe('statusline cobre todos os dominios validos', () => {
   const fs = require('node:fs');
-  const { VALID_DOMAINS } = require('../hooks/user-prompt-submit');
+  const { VALID_DOMAINS } = require('../lib/domains');
 
   test('nenhum dominio fica sem badge', () => {
     const script = fs.readFileSync(path.join(__dirname, '..', 'statusline.sh'), 'utf8');

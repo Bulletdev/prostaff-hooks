@@ -64,9 +64,41 @@ addHook('PreToolUse', {
   hooks: [{ type: 'command', command: `node ${hooksDir}/hooks/pre-tool-use.js` }],
 });
 
-addHook('UserPromptSubmit', {
-  hooks: [{ type: 'command', command: `node ${hooksDir}/hooks/user-prompt-submit.js` }],
-});
+// Nao ha hook de UserPromptSubmit. Os comandos /ps: sao skills do plugin: o
+// TUI intercepta texto que comeca com `/` antes de virar prompt, entao um hook
+// nunca chegaria a ver `/ps:help`.
+
+// Remove registro nosso que aponta para script que nao existe mais.
+//
+// O installer so sabia adicionar. Quando o hook de UserPromptSubmit foi
+// deletado do repositorio, a entrada continuou no settings.json de quem ja
+// tinha instalado, e passou a falhar com "Cannot find module" a cada prompt
+// digitado. Apagar o produtor sem limpar o consumidor deixa o erro na maquina
+// de quem instalou, nao na de quem removeu.
+//
+// So mexe no que aponta para dentro deste diretorio: hook de terceiro fica.
+function pruneOrphans() {
+  let removed = 0;
+
+  for (const [section, list] of Object.entries(settings.hooks)) {
+    const kept = list.filter(entry => {
+      const hooks = entry.hooks || [];
+      const orphan = hooks.some(h => {
+        const m = String(h.command || '').match(new RegExp(`${hooksDir}/(\\S+\\.js)`));
+        return m && !fs.existsSync(path.join(hooksDir, m[1]));
+      });
+      if (orphan) removed++;
+      return !orphan;
+    });
+
+    if (kept.length > 0) settings.hooks[section] = kept;
+    else delete settings.hooks[section];
+  }
+
+  if (removed > 0) console.log(`removidos ${removed} registro(s) apontando para script inexistente`);
+}
+
+pruneOrphans();
 
 // A chave e statusLine com { type, command }. A versao anterior instruia
 // "statusCommand", que o runtime ignora, e o badge nunca aparecia.
