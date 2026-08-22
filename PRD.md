@@ -64,9 +64,18 @@ Ao iniciar uma sessao em `prostaff-api/`, detecta o dominio ativo via `git statu
 | `testing` | `spec/` modificado | CRITICO: .env.test, nunca producao, rails_helper guard |
 | `general` | default | Regras gerais: complexity, patterns, sem emojis |
 
-### Mecanismo 3: Mode Commander (UserPromptSubmit)
+### Mecanismo 3: Mode Commander (skills do plugin)
 
-Slash commands para gerenciar o estado dos hooks durante a sessao.
+Comandos para gerenciar o estado dos hooks durante a sessao.
+
+Este mecanismo foi desenhado como hook de `UserPromptSubmit` e nunca funcionou.
+O TUI resolve qualquer texto que comece com `/` contra o registry de comandos
+antes de submeter, e aborta com `Unknown command` quando nao encontra. Sem
+submissao o hook nao dispara, entao ele estava correto e inalcancavel ao mesmo
+tempo. Um comando com `:` no nome so existe como skill de plugin, onde
+`plugin/skills/<dir>/SKILL.md` vira `/<plugin>:<name>`.
+
+Desde a v0.3.0 os comandos sao skills do plugin `ps`, e o hook foi removido.
 
 | Comando | Acao |
 |---|---|
@@ -96,7 +105,7 @@ prostaff-hooks/
 ├── hooks/
 │   ├── pre-tool-use.js       # Reescreve comandos ProStaff -> ps-filter
 │   ├── session-start.js      # Detecta dominio, injeta contexto minimo
-│   └── user-prompt-submit.js # Handles /ps: commands
+│   └── hooks.json            # Registro dos hooks no manifesto do plugin
 ├── bin/
 │   └── ps-filter.js          # CLI: executa cmd + aplica filtro
 ├── lib/

@@ -1,6 +1,6 @@
 {
   "name": "prostaff-hooks",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Claude Code hooks exclusivos para ProStaff API development",
   "private": true,
   "scripts": {

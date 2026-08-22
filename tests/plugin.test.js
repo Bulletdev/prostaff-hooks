@@ -48,6 +48,14 @@ describe('manifesto do plugin', () => {
     assert.strictEqual(manifest.name, 'ps', 'trocar isso renomeia todos os /ps:');
   });
 
+  test('a versao bate com a do package.json', () => {
+    // Dois arquivos declarando a mesma versao divergem em silencio: o
+    // plugin.json ja tinha ido para 0.3.0 enquanto o package.json seguia em
+    // 0.2.0, e nada acusava qual dos dois era o certo.
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+    assert.strictEqual(manifest.version, pkg.version);
+  });
+
   test('declara onde estao skills e hooks', () => {
     assert.strictEqual(manifest.skills, './skills/');
     assert.strictEqual(manifest.hooks, './hooks/hooks.json');
