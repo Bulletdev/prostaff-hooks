@@ -1,13 +1,21 @@
 {
   "name": "prostaff-hooks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Claude Code hooks exclusivos para ProStaff API development",
   "private": true,
   "scripts": {
-    "install-hooks": "bash install.sh",
-    "uninstall-hooks": "bash uninstall.sh"
+    "test": "node --test tests/",
+    "lint": "eslint . --max-warnings 0",
+    "audit": "npm audit --audit-level=moderate",
+    "semgrep": "semgrep scan --config=auto --error --exclude node_modules",
+    "check": "npm run lint && npm test && npm run audit && npm run semgrep",
+    "install-hooks": "bash install.sh"
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "eslint": "^10.9.0",
+    "eslint-plugin-security": "^4.0.1"
   }
 }
