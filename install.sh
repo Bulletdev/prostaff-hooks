@@ -77,25 +77,48 @@ addHook('PreToolUse', {
 // de quem instalou, nao na de quem removeu.
 //
 // So mexe no que aponta para dentro deste diretorio: hook de terceiro fica.
+//
+// A comparacao e de string, nao de regex. Interpolar `hooksDir` num `new
+// RegExp` fazia o diretorio virar padrao: um `+` no caminho do clone virava
+// quantificador e a poda nao casava nada, sem erro e sem aviso, e um colchete
+// nao balanceado derrubava a instalacao inteira com SyntaxError.
+function isOrphan(hook) {
+  const m = String(hook.command || '').match(/([^\s"']+\.js)/);
+  if (!m) return false;
+
+  const script = m[1];
+  return script.startsWith(`${hooksDir}/`) && !fs.existsSync(script);
+}
+
 function pruneOrphans() {
   let removed = 0;
 
   for (const [section, list] of Object.entries(settings.hooks)) {
-    const kept = list.filter(entry => {
-      const hooks = entry.hooks || [];
-      const orphan = hooks.some(h => {
-        const m = String(h.command || '').match(new RegExp(`${hooksDir}/(\\S+\\.js)`));
-        return m && !fs.existsSync(path.join(hooksDir, m[1]));
+    const kept = [];
+
+    for (const entry of list) {
+      // Entrada sem lista de hooks nao e nossa; passa intacta
+      if (!Array.isArray(entry.hooks)) {
+        kept.push(entry);
+        continue;
+      }
+
+      // O filtro e por hook, nao por entrada. Antes, uma entrada com um hook
+      // orfao e um vivo perdia os dois, apagando configuracao alheia junto.
+      const hooks = entry.hooks.filter(h => {
+        if (!isOrphan(h)) return true;
+        removed++;
+        return false;
       });
-      if (orphan) removed++;
-      return !orphan;
-    });
+
+      if (hooks.length > 0) kept.push({ ...entry, hooks });
+    }
 
     if (kept.length > 0) settings.hooks[section] = kept;
     else delete settings.hooks[section];
   }
 
-  if (removed > 0) console.log(`removidos ${removed} registro(s) apontando para script inexistente`);
+  if (removed > 0) console.log(`removidos ${removed} hook(s) apontando para script inexistente`);
 }
 
 pruneOrphans();
