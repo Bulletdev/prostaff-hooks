@@ -41,51 +41,6 @@ function fakeProject() {
   return dir;
 }
 
-describe('UserPromptSubmit: campo do payload', () => {
-  const cwd = fakeProject();
-
-  test('responde ao campo `prompt`, que e o que o runtime manda', () => {
-    const { stdout } = runHook('user-prompt-submit', {
-      hook_event_name: 'UserPromptSubmit',
-      session_id: 'conformance-prompt',
-      cwd,
-      prompt: '/ps:help',
-    });
-    assert.match(stdout, /ProStaff Hooks - comandos:/);
-  });
-
-  test('nao responde a `message`, que nunca existiu na API', () => {
-    const { stdout } = runHook('user-prompt-submit', {
-      hook_event_name: 'UserPromptSubmit',
-      session_id: 'conformance-message',
-      cwd,
-      message: '/ps:help',
-    });
-    assert.strictEqual(stdout.trim(), '', 'ler `message` e o bug que desligou os comandos');
-  });
-
-  test('/ps:domain le e escreve o dominio da sessao', () => {
-    const session = 'conformance-domain';
-    const set = runHook('user-prompt-submit', {
-      session_id: session, cwd, prompt: '/ps:domain auth',
-    });
-    assert.match(set.stdout, /AUTH/);
-
-    const get = runHook('user-prompt-submit', {
-      session_id: session, cwd, prompt: '/ps:domain',
-    });
-    assert.match(get.stdout, /Dominio ativo: AUTH/);
-  });
-
-  test('sessoes diferentes nao sobrescrevem o dominio uma da outra', () => {
-    runHook('user-prompt-submit', { session_id: 'sess-a', cwd, prompt: '/ps:domain ai' });
-    runHook('user-prompt-submit', { session_id: 'sess-b', cwd, prompt: '/ps:domain infra' });
-
-    const a = runHook('user-prompt-submit', { session_id: 'sess-a', cwd, prompt: '/ps:domain' });
-    assert.match(a.stdout, /AI/, 'estado global compartilhado entre sessoes e regressao');
-  });
-});
-
 describe('PreToolUse: formato da reescrita', () => {
   const cwd = fakeProject();
 
@@ -199,10 +154,11 @@ describe('conformidade contra o runtime instalado', () => {
   // R8.6b do PRD do harness: validar contra o binario em uso, nao contra a doc.
   const bin = resolveRuntimeBinary();
 
-  test('o campo de texto do UserPromptSubmit ainda se chama `prompt`', t => {
+  test('o TUI ainda rejeita comando fora do registry', t => {
     if (!bin) return t.skip('runtime `claude` nao encontrado nesta maquina');
-    const hits = grepCount(bin, 'hook_event_name:"UserPromptSubmit",prompt:');
-    assert.ok(hits > 0, 'o runtime mudou o nome do campo; o hook precisa acompanhar');
+    // Enquanto isso valer, `/ps:algo` so pode existir como skill de plugin:
+    // um hook de UserPromptSubmit nunca chega a ver o texto.
+    assert.ok(grepCount(bin, 'Unknown command') > 0);
   });
 
   test('o runtime ainda aceita updatedInput no PreToolUse', t => {
