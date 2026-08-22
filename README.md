@@ -91,11 +91,11 @@ DURANTE A SESSAO (por tool call Bash)
     → reescreve para: node ps-filter.js <tipo> -- <comando original>
     → ps-filter.js executa o comando real + comprime output
 
-POR MENSAGEM
-────────────
-  user-prompt-submit.js (UserPromptSubmit hook)
-    → skills de plugin respondem /ps:
-    → responde com info de dominio, instrucoes, etc
+POR COMANDO
+───────────
+  skills/<nome>/SKILL.md (skill do plugin ps)
+    → /ps:help, /ps:domain, /ps:check, /ps:full
+    → /ps:domain executa bin/ps-domain.js e grava o estado da sessao
 ```
 
 **Fluxo do command compressor em detalhe:**
@@ -290,8 +290,8 @@ Cada dominio injeta um contexto minimo (~5-8 linhas) em vez do `CLAUDE.md` compl
 /ps:help              # lista todos os comandos
 /ps:domain            # mostra o dominio detectado na sessao atual
 /ps:domain <nome>     # forca um dominio manualmente (ex: /ps:domain ai)
-/ps:check             # instrucoes para rodar brakeman + rubocop comprimidos
-/ps:full              # desabilita compression para esta sessao (debug)
+/ps:check             # roda brakeman + rubocop com saida comprimida
+/ps:full              # mostra como ver a saida bruta dos comandos
 ```
 
 Para rodar os filtros manualmente (sem hooks ativos):
@@ -369,7 +369,7 @@ prostaff-hooks/
 ╠══════════════════╬═════════════════════════════════════════════════════════════╣
 ║  Caveman         ║  SessionStart hook para injecao de contexto. Flag file para ║
 ║                  ║  comunicar estado entre hooks (session-start → statusline). ║
-║                  ║  UserPromptSubmit para /ps: slash commands.                 ║
+║                  ║  O /ps: veio depois, e como skill de plugin.                ║
 ╚══════════════════╩═════════════════════════════════════════════════════════════╝
 ```
 
