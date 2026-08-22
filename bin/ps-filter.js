@@ -37,9 +37,16 @@ const filterType = args[0];
 const cmdArgs = args.slice(dashDash + 1);
 let fullCommand = cmdArgs.join(' ');
 
-// Brakeman: inject -f json if not already present (enables structured parsing)
-if (filterType === 'brakeman' && !/(-f|--format)\s+json/.test(fullCommand)) {
-  fullCommand += ' -f json';
+// Brakeman: `-f json` habilita o parse estruturado e `-q` tira o progresso.
+//
+// O `-q` nao e cosmetico. O brakeman escreve "Loading scanner...", "Parsing
+// files..." e o resto no stderr, e o merge logo abaixo junta stderr no stdout:
+// o relatorio deixava de ser JSON valido, o compressor caia no modo texto e o
+// modo texto, contra JSON, devolve `output.slice(0, 500)`. Na pratica o modelo
+// recebia o comeco de `checks_performed` e nenhum warning.
+if (filterType === 'brakeman') {
+  if (!/(-f|--format)\s+json/.test(fullCommand)) fullCommand += ' -f json';
+  if (!/(^|\s)(-q|--(no-)?quiet)(\s|$)/.test(fullCommand)) fullCommand += ' -q';
 }
 
 const result = spawnSync('sh', ['-c', fullCommand], {

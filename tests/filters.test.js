@@ -58,6 +58,36 @@ describe('brakeman', () => {
     const out = brakeman.compress(JSON.stringify({ warnings: [], errors: [] }));
     assert.match(out, /No HIGH or MEDIUM warnings/);
   });
+
+  test('exit 3 e "achei warning", nao "falhei"', () => {
+    // `--exit-on-warn` e o padrao do brakeman: um unico warning ja faz o
+    // processo sair 3. Tratar isso como execucao quebrada descartava o
+    // relatorio exatamente quando havia o que relatar, entao o filtro so
+    // entregava resumo em projeto limpo, que e quando ele nao serve.
+    const out = brakeman.compress(report, 'brakeman', { ok: false, code: 3 });
+
+    assert.match(out, /riot_api_service\.rb:42/);
+    assert.doesNotMatch(out, /nao foi verificado/);
+  });
+
+  test('exit 7 continua sendo falha de execucao', () => {
+    // 7 e `--exit-on-error`: o scan nao cobriu o projeto, entao nenhum
+    // veredito sobre o codigo vale.
+    const out = brakeman.compress(report, 'brakeman', { ok: false, code: 7 });
+    assert.match(out, /nao foi verificado/);
+  });
+
+  test('progresso grudado no JSON nao derruba o parse', () => {
+    // O brakeman escreve o progresso no stderr e o ps-filter junta os dois. O
+    // ps-filter passa `-q` para isso nao acontecer, mas comando escrito a mao
+    // com `-f json` continua chegando assim. Sem o recorte, o JSON caia no modo
+    // texto, que contra JSON devolve os primeiros 500 caracteres de `scan_info`.
+    const sujo = `${report}\nLoading scanner...\nProcessing gems...\n`;
+    const out = brakeman.compress(sujo);
+
+    assert.match(out, /BRAKEMAN: 3 warnings/);
+    assert.doesNotMatch(out, /scan_info/);
+  });
 });
 
 describe('rubocop', () => {
@@ -110,6 +140,37 @@ describe('rubocop', () => {
       '2 files inspected, 2 offenses detected',
     ].join('\n'));
     assert.match(out, /Metrics\/AbcSize: 2x/);
+  });
+
+  test('o marcador [Correctable] nao esconde a offense', () => {
+    // O rubocop imprime `[Correctable]` entre a severidade e o nome do cop para
+    // toda offense que ele sabe consertar. O padrao antigo exigia o cop logo
+    // depois da severidade, entao numa rodada real do prostaff-api nenhuma das
+    // 61 offenses casava. Zero offense levava ao veredito de "limpo", que via
+    // exit 1 e respondia "nao verificado" com a saida crua: o agrupamento por
+    // cop, que e o filtro inteiro, nunca rodou em producao.
+    const out = rubocop.compress([
+      'scripts/cleanup.rb:71:20: C: [Correctable] Style/CollectionQuerying: Use any? instead.',
+      'scripts/cleanup.rb:78:8: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings.',
+      '553 files inspected, 2 offenses detected, 2 offenses autocorrectable',
+    ].join('\n'), 'rubocop', { ok: false, code: 1 });
+
+    assert.match(out, /Style\/CollectionQuerying: 1x/);
+    assert.match(out, /Style\/StringLiterals: 1x/);
+    assert.doesNotMatch(out, /nao foi verificado/,
+      'offense parseada nao pode cair no veredito de comando quebrado');
+  });
+
+  test('severidade fora de CWEF tambem e lida', () => {
+    // `I` (info) e `R` (refactor) existem e cairiam no mesmo buraco silencioso.
+    const out = rubocop.compress([
+      'app/models/player.rb:3:1: R: Style/GuardClause: Use a guard clause.',
+      'app/models/team.rb:9:1: I: Lint/Debugger: Remove debugger entry point.',
+      '2 files inspected, 2 offenses detected',
+    ].join('\n'));
+
+    assert.match(out, /Style\/GuardClause: 1x/);
+    assert.match(out, /Lint\/Debugger: 1x/);
   });
 });
 
