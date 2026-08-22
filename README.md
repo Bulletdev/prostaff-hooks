@@ -40,7 +40,7 @@
 │  [■] Command Compressor   - rspec, brakeman, rubocop, docker logs filtrados │
 │  [■] Domain Detector      - git status detecta modulo ativo automaticamente │
 │  [■] Context Injector     - injeta so o slice relevante do CLAUDE.md        │
-│  [■] Mode Commander       - /ps:domain, /ps:check, /ps:full, /ps:help       │
+│  [■] Mode Commander       - skills de plugin: /ps:domain, /ps:check, ...    │
 │  [■] Statusline Badge     - [PS:AI] / [PS:AUTH] / [PS:MATCHES] etc          │
 │  [■] Zero Dependencies    - Node.js stdlib apenas, sem npm install          │
 │  [■] Project-scoped       - ativa exclusivamente em sessoes prostaff-api    │
@@ -94,7 +94,7 @@ DURANTE A SESSAO (por tool call Bash)
 POR MENSAGEM
 ────────────
   user-prompt-submit.js (UserPromptSubmit hook)
-    → detecta /ps: slash commands
+    → skills de plugin respondem /ps:
     → responde com info de dominio, instrucoes, etc
 ```
 
@@ -126,46 +126,41 @@ Claude ve:
 
 ## 02 · Instalacao
 
+Os comandos `/ps:` sao skills de plugin. Um comando com `:` no nome so existe
+nesse formato: o TUI resolve qualquer texto que comece com `/` contra o registry
+de comandos antes de submeter, e aborta com `Unknown command` se nao achar. Um
+hook de `UserPromptSubmit` nunca chega a ver o texto.
+
+**Instalar como plugin** (carrega hooks e comandos juntos):
+
 ```bash
-cd /path/para/prostaff-hooks
+# permanente, carrega em toda sessao como ps@skills-dir
+ln -s /caminho/para/prostaff-hooks ~/.claude/skills/prostaff-hooks
 
-# Instalar no projeto alvo (default: diretorio atual)
-bash install.sh /path/para/prostaff-api
+# ou so na sessao atual, para testar
+claude --plugin-dir /caminho/para/prostaff-hooks
+```
 
-# Conferir que os hooks batem com a API do runtime instalado
+Conferir o que foi carregado:
+
+```bash
+claude plugin list
+claude plugin details ps
+```
+
+**Statusline** (opcional, e o unico passo que o plugin nao cobre): o manifesto de
+plugin nao tem campo para `statusLine`, entao o badge continua vindo do
+`install.sh`.
+
+```bash
+bash /caminho/para/prostaff-hooks/install.sh /caminho/para/prostaff-api
 npm test
 ```
 
-O `install.sh` faz backup do `settings.json` existente, aborta se o arquivo nao
-for JSON valido, e e idempotente. Ele injeta tres entradas em
-`<projeto>/.claude/settings.json`:
-
-```json
-{
-  "hooks": {
-    "SessionStart":       [{ "hooks": [{ "type": "command", "command": "node .../hooks/session-start.js" }] }],
-    "PreToolUse":         [{ "matcher": "Bash", "hooks": [{ ... "hooks/pre-tool-use.js" }] }],
-    "UserPromptSubmit":   [{ "hooks": [{ ... "hooks/user-prompt-submit.js" }] }]
-  }
-}
-```
-
-E configura a statusline no mesmo arquivo. A chave e `statusLine`, um objeto com
-`type` e `command`. A versao anterior deste README mandava usar `statusCommand`,
-que o runtime nao le, e por isso o badge nunca aparecia:
-
-```json
-{
-  "statusLine": {
-    "type": "command",
-    "command": "/path/para/prostaff-hooks/statusline.sh"
-  }
-}
-```
-
-Reiniciar o Claude Code para ativar.
-
----
+O `install.sh` tambem serve para quem prefere registrar os hooks direto no
+`settings.json` do projeto em vez de instalar o plugin. Ele faz backup do
+arquivo existente, aborta se nao for JSON valido, e e idempotente. Nesse caminho
+os comandos `/ps:` nao existem, porque dependem do plugin.
 
 ## 03 · Hooks Implementados
 
@@ -181,8 +176,8 @@ Reiniciar o Claude Code para ativar.
 ║                      ║  → reescreve comandos conhecidos para ps-filter        ║
 ║                      ║  → ativa so em sessoes prostaff-api                    ║
 ╠══════════════════════╬════════════════════════════════════════════════════════╣
-║  UserPromptSubmit    ║  hooks/user-prompt-submit.js                           ║
-║                      ║  → processa /ps: slash commands                        ║
+║  (removido)          ║  UserPromptSubmit nao existe mais: o TUI intercepta    ║
+║                      ║  /ps: antes do hook. Virou skill de plugin.           ║
 ╚══════════════════════╩════════════════════════════════════════════════════════╝
 ```
 
@@ -341,7 +336,7 @@ prostaff-hooks/
 ├── hooks/
 │   ├── pre-tool-use.js           # PreToolUse: reescreve comandos -> ps-filter
 │   ├── session-start.js          # SessionStart: dominio + contexto minimo
-│   └── user-prompt-submit.js     # UserPromptSubmit: /ps: commands
+│   └── hooks.json                # registro dos hooks no plugin
 │
 ├── bin/
 │   └── ps-filter.js              # CLI: executa cmd original + aplica filtro

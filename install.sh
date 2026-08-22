@@ -64,9 +64,9 @@ addHook('PreToolUse', {
   hooks: [{ type: 'command', command: `node ${hooksDir}/hooks/pre-tool-use.js` }],
 });
 
-addHook('UserPromptSubmit', {
-  hooks: [{ type: 'command', command: `node ${hooksDir}/hooks/user-prompt-submit.js` }],
-});
+// Nao ha hook de UserPromptSubmit. Os comandos /ps: sao skills do plugin: o
+// TUI intercepta texto que comeca com `/` antes de virar prompt, entao um hook
+// nunca chegaria a ver `/ps:help`.
 
 // A chave e statusLine com { type, command }. A versao anterior instruia
 // "statusCommand", que o runtime ignora, e o badge nunca aparecia.
