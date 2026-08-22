@@ -135,6 +135,45 @@ describe('install.sh: chaves de settings.json', () => {
     assert.strictEqual(settings.hooks.PreToolUse.length, 1);
   });
 
+  test('remove registro nosso que aponta para script inexistente', () => {
+    const project = fakeProject();
+    const settingsPath = path.join(project, '.claude', 'settings.json');
+    fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
+
+    // Estado real de quem instalou antes do hook de UserPromptSubmit sumir
+    fs.writeFileSync(settingsPath, JSON.stringify({
+      hooks: {
+        UserPromptSubmit: [{
+          hooks: [{ type: 'command', command: `node ${ROOT}/hooks/user-prompt-submit.js` }],
+        }],
+      },
+    }));
+
+    execFileSync('bash', [path.join(ROOT, 'install.sh'), project], {
+      encoding: 'utf8', timeout: 30_000,
+    });
+
+    const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+    assert.strictEqual(settings.hooks.UserPromptSubmit, undefined,
+      'registro orfao falha com "Cannot find module" a cada prompt');
+  });
+
+  test('nao remove hook de terceiro', () => {
+    const project = fakeProject();
+    const settingsPath = path.join(project, '.claude', 'settings.json');
+    fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
+
+    const alheio = { hooks: [{ type: 'command', command: 'node /outro/projeto/hook.js' }] };
+    fs.writeFileSync(settingsPath, JSON.stringify({ hooks: { Stop: [alheio] } }));
+
+    execFileSync('bash', [path.join(ROOT, 'install.sh'), project], {
+      encoding: 'utf8', timeout: 30_000,
+    });
+
+    const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+    assert.deepStrictEqual(settings.hooks.Stop, [alheio], 'so podemos podar o que e nosso');
+  });
+
   test('nao sobrescreve settings.json que nao consegue parsear', () => {
     const project = fakeProject();
     const settingsPath = path.join(project, '.claude', 'settings.json');
