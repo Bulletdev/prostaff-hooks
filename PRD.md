@@ -8,7 +8,7 @@ O fluxo de desenvolvimento do ProStaff API no Claude Code sofre de três inefici
 
 2. **CLAUDE.md monolitico**: 300+ linhas carregadas toda sessao, independente de qual modulo esta sendo trabalhado. Mexendo em `ai_intelligence`, nao ha razao de carregar as regras de Riot API sync ou infraestrutura Docker.
 
-3. **Sem orientacao de dominio**: Claude nao sabe automaticamente que esta no modulo `auth` vs `ai` vs `matches` — precisa inferir do contexto, o que consome tokens e pode errar.
+3. **Sem orientacao de dominio**: Claude nao sabe automaticamente que esta no modulo `auth` vs `ai` vs `matches` - precisa inferir do contexto, o que consome tokens e pode errar.
 
 ## Inspiracao
 
@@ -78,7 +78,7 @@ Slash commands para gerenciar o estado dos hooks durante a sessao.
 
 ### Skill: ps-check
 
-Skill Claude Code para `/ps:check` — roda brakeman + rubocop com output comprimido e reporta no formato estruturado.
+Skill Claude Code para `/ps:check` - roda brakeman + rubocop com output comprimido e reporta no formato estruturado.
 
 ### Statusline
 
@@ -129,10 +129,10 @@ prostaff-hooks/
 RTK provou que reescrever o comando funciona. PostToolUse nao consegue modificar o output do tool (so adiciona contexto). Reescrever para `ps-filter.js` garante que o Claude veja apenas o output comprimido.
 
 **Por que Node.js sem dependencias externas?**
-Zero `npm install`. O filtro e executado a cada comando — startup tem que ser rapido. Node.js stdlib (child_process, fs, path) e suficiente para todos os filtros.
+Zero `npm install`. O filtro e executado a cada comando - startup tem que ser rapido. Node.js stdlib (child_process, fs, path) e suficiente para todos os filtros.
 
 **Por que project-local settings.json?**
-Hooks instalados em `prostaff-api/.claude/settings.json` — nao interferem com outros projetos. RTK e Caveman sao globais; prostaff-hooks e intencional e cirurgico.
+Hooks instalados em `prostaff-api/.claude/settings.json` - nao interferem com outros projetos. RTK e Caveman sao globais; prostaff-hooks e intencional e cirurgico.
 
 **Por que domain detection via git status?**
 `git status --short` e rapido (< 100ms), reflete o trabalho atual, e nao requer configuracao. O desenvolvedor ja esta commitando mudancas no modulo que esta trabalhando.

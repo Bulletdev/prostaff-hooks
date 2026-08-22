@@ -21,12 +21,12 @@
 
 ```
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║  PS-HOOKS — Claude Code Developer Toolkit para ProStaff API                  ║
+║  PS-HOOKS - Claude Code Developer Toolkit para ProStaff API                  ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
 ║  Comprime output de CLI, injeta contexto de dominio e gerencia modo de       ║
-║  trabalho — exclusivo para sessoes no repositorio prostaff-api.              ║
+║  trabalho - exclusivo para sessoes no repositorio prostaff-api.              ║
 ║                                                                              ║
-║  rspec: ~85% menos tokens  |  brakeman: ~90%  |  rubocop: ~80%               ║
+║  reducao estimada, ainda nao medida: rspec ~85%, brakeman ~90%, rubocop ~80% ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -37,14 +37,14 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│  [■] Command Compressor   — rspec, brakeman, rubocop, docker logs filtrados │
-│  [■] Domain Detector      — git status detecta modulo ativo automaticamente │
-│  [■] Context Injector     — injeta so o slice relevante do CLAUDE.md        │
-│  [■] Mode Commander       — /ps:domain, /ps:check, /ps:full, /ps:help       │
-│  [■] Statusline Badge     — [PS:AI] / [PS:AUTH] / [PS:MATCHES] etc          │
-│  [■] Zero Dependencies    — Node.js stdlib apenas, sem npm install          │
-│  [■] Project-scoped       — ativa exclusivamente em sessoes prostaff-api    │
-│  [■] Fail-safe            — erro no filtro cai para output bruto, sem perda │
+│  [■] Command Compressor   - rspec, brakeman, rubocop, docker logs filtrados │
+│  [■] Domain Detector      - git status detecta modulo ativo automaticamente │
+│  [■] Context Injector     - injeta so o slice relevante do CLAUDE.md        │
+│  [■] Mode Commander       - /ps:domain, /ps:check, /ps:full, /ps:help       │
+│  [■] Statusline Badge     - [PS:AI] / [PS:AUTH] / [PS:MATCHES] etc          │
+│  [■] Zero Dependencies    - Node.js stdlib apenas, sem npm install          │
+│  [■] Project-scoped       - ativa exclusivamente em sessoes prostaff-api    │
+│  [■] Fail-safe            - erro no filtro cai para output bruto, sem perda │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -127,14 +127,18 @@ Claude ve:
 ## 02 · Instalacao
 
 ```bash
-# Clonar / acessar o projeto
-cd /home/bullet/PROJETOS/prostaff-hooks
+cd /path/para/prostaff-hooks
 
-# Instalar hooks no prostaff-api
-bash install.sh
+# Instalar no projeto alvo (default: diretorio atual)
+bash install.sh /path/para/prostaff-api
+
+# Conferir que os hooks batem com a API do runtime instalado
+npm test
 ```
 
-O `install.sh` injeta tres entradas em `/home/bullet/PROJETOS/prostaff-api/.claude/settings.json`:
+O `install.sh` faz backup do `settings.json` existente, aborta se o arquivo nao
+for JSON valido, e e idempotente. Ele injeta tres entradas em
+`<projeto>/.claude/settings.json`:
 
 ```json
 {
@@ -146,11 +150,16 @@ O `install.sh` injeta tres entradas em `/home/bullet/PROJETOS/prostaff-api/.clau
 }
 ```
 
-**Statusline (opcional)** — adicione ao `~/.claude/settings.json`:
+E configura a statusline no mesmo arquivo. A chave e `statusLine`, um objeto com
+`type` e `command`. A versao anterior deste README mandava usar `statusCommand`,
+que o runtime nao le, e por isso o badge nunca aparecia:
 
 ```json
 {
-  "statusCommand": "/home/bullet/PROJETOS/prostaff-hooks/statusline.sh"
+  "statusLine": {
+    "type": "command",
+    "command": "/path/para/prostaff-hooks/statusline.sh"
+  }
 }
 ```
 
@@ -177,7 +186,9 @@ Reiniciar o Claude Code para ativar.
 ╚══════════════════════╩════════════════════════════════════════════════════════╝
 ```
 
-**Ativacao condicional:** os hooks verificam `transcript_path` e `process.cwd()` — se nao incluirem `prostaff-api`, fazem `process.exit(0)` imediatamente sem interferir em outros projetos.
+**Ativacao condicional:** os hooks verificam o `cwd` que o runtime manda no payload (com fallback para `transcript_path` e `process.cwd()`) - se nao incluirem `prostaff-api`, fazem `process.exit(0)` imediatamente sem interferir em outros projetos.
+
+**Veredito pelo exit code:** o `ps-filter.js` propaga o codigo de saida real do comando, e comando morto por sinal ou timeout vira codigo diferente de zero. O filtro so extrai detalhe; quem decide se passou e o exit code. Quando o comando falha e o filtro nao consegue explicar por que, a saida bruta e preservada.
 
 ---
 
@@ -357,7 +368,7 @@ prostaff-hooks/
 ╔══════════════════╦═════════════════════════════════════════════════════════════╗
 ║  PROJETO         ║  CONTRIBUICAO PARA PROSTAFF-HOOKS                           ║
 ╠══════════════════╬═════════════════════════════════════════════════════════════╣
-║  RTK             ║ Arquitetura PreToolUse rewrite — ps-filter.js segue o       ║
+║  RTK             ║ Arquitetura PreToolUse rewrite - ps-filter.js segue o       ║
 ║  (Rust Token     ║ mesmo padrao: interceptar, executar real, comprimir,        ║
 ║   Killer)        ║ preservar exit code. 100+ comandos genericos → 6 especificos║
 ╠══════════════════╬═════════════════════════════════════════════════════════════╣
@@ -373,7 +384,7 @@ prostaff-hooks/
 - Domain detection mapeada para os 8 modulos do ProStaff API
 - Contexto de dominio inclui regras de segurança especificas (`organization_scoped`, `SHA256`, SSRF whitelist) e o agente Claude Code indicado para cada modulo
 - Project-scoped: zero interferencia em outros projetos
-- Nenhuma dependencia npm — startup < 20ms por invocacao
+- Nenhuma dependencia npm - startup < 20ms por invocacao
 
 ---
 

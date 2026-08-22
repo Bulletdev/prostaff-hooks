@@ -1,9 +1,29 @@
 #!/usr/bin/env node
-// ps-filter.js — Executa o comando original e comprime o output para Claude
+// ps-filter.js - Executa o comando original e comprime o output para Claude
 // Usage: node ps-filter.js <filter-type> -- <command args...>
+//
+// Regra que nao se negocia: quem decide se o comando passou e o exit code.
+// O filtro so extrai detalhe (quais testes falharam, quantas offenses).
+// Comando morto por sinal ou timeout e falha, nunca 0.
 
 const { spawnSync } = require('child_process');
-const path = require('path');
+
+const TIMEOUT_MS = 300_000;
+
+// Sinais que interessam aqui; o resto cai no default 15 (SIGTERM)
+const SIGNAL_NUMBERS = { SIGHUP: 1, SIGINT: 2, SIGQUIT: 3, SIGKILL: 9, SIGTERM: 15 };
+
+// Carregados estaticamente: caminho errado falha no boot, em vez de cair em
+// silencio para a saida bruta e ninguem notar que o filtro parou de rodar.
+const FILTERS = {
+  rspec:                 require('../lib/filters/rspec'),
+  brakeman:              require('../lib/filters/brakeman'),
+  rubocop:               require('../lib/filters/rubocop'),
+  'bundler-audit':       require('../lib/filters/bundler_audit'),
+  'docker-logs':         require('../lib/filters/docker'),
+  'docker-compose-logs': require('../lib/filters/docker'),
+  'rails-migrate':       require('../lib/filters/rails'),
+};
 
 const args = process.argv.slice(2);
 const dashDash = args.indexOf('--');
@@ -26,8 +46,10 @@ const result = spawnSync('sh', ['-c', fullCommand], {
   encoding: 'utf8',
   stdio: ['inherit', 'pipe', 'pipe'],
   env: { ...process.env },
-  timeout: 300_000,
+  timeout: TIMEOUT_MS,
 });
+
+const outcome = describe(result);
 
 const stdout = result.stdout || '';
 const stderr = result.stderr || '';
@@ -36,32 +58,68 @@ const combined = stderr && !stdout.includes(stderr.slice(0, 40))
   ? stdout + '\n' + stderr
   : stdout;
 
-const filterMap = {
-  rspec:                 '../lib/filters/rspec',
-  brakeman:              '../lib/filters/brakeman',
-  rubocop:               '../lib/filters/rubocop',
-  'bundler-audit':       '../lib/filters/bundler_audit',
-  'docker-logs':         '../lib/filters/docker',
-  'docker-compose-logs': '../lib/filters/docker',
-  'rails-migrate':       '../lib/filters/rails',
-};
+process.stdout.write(render(combined, outcome));
+process.exit(outcome.code);
 
-const filterModule = filterMap[filterType];
+// ---------------------------------------------------------------------------
 
-if (!filterModule) {
-  process.stdout.write(combined);
-  process.exit(result.status ?? 0);
+// Traduz o resultado do spawn num veredito. Ausencia de status nunca vira 0.
+function describe(r) {
+  if (r.error && r.error.code === 'ETIMEDOUT') return fromTimeout();
+  if (typeof r.status === 'number') return fromStatus(r.status);
+  if (r.signal) return fromSignal(r.signal);
+  return fromSpawnFailure(r);
 }
 
-let filtered;
-try {
-  const filter = require(path.join(__dirname, filterModule));
-  filtered = filter.compress(combined, filterType);
-} catch {
-  // Filter error: fall back to raw output — never swallow results
-  process.stdout.write(combined);
-  process.exit(result.status ?? 0);
+function fromTimeout() {
+  return {
+    ok: false,
+    code: 124,
+    banner: `TIMEOUT: comando excedeu ${TIMEOUT_MS / 1000}s e foi morto. Saida parcial abaixo.`,
+  };
 }
 
-process.stdout.write(filtered);
-process.exit(result.status ?? 0);
+function fromStatus(status) {
+  return {
+    ok: status === 0,
+    code: status,
+    banner: status === 0 ? null : `EXIT ${status}`,
+  };
+}
+
+function fromSignal(signal) {
+  const code = 128 + (SIGNAL_NUMBERS[signal] ?? 15);
+  return { ok: false, code, banner: `KILLED por ${signal} (exit ${code})` };
+}
+
+// Nao conseguimos nem executar. Isso e falha, nao sucesso silencioso.
+function fromSpawnFailure(r) {
+  const why = r.error ? r.error.message : 'comando nao produziu status de saida';
+  return { ok: false, code: 1, banner: `FALHA AO EXECUTAR: ${why}` };
+}
+
+function render(raw, outcome) {
+  const body = applyFilter(raw, outcome);
+  if (outcome.banner === null) return body;
+
+  // O veredito vem do exit code e fica antes de qualquer resumo do filtro.
+  const hint = `(saida bruta: rode o comando sem o ps-filter, ou com PS_HOOKS_DISABLED=1)`;
+  return `${outcome.banner}\n${hint}\n\n${body}`;
+}
+
+function applyFilter(raw, outcome) {
+  const filter = FILTERS[filterType];
+  if (!filter) return raw;
+
+  try {
+    const compressed = filter.compress(raw, filterType, outcome);
+
+    // Filtro que nao consegue explicar a falha nao pode esconder a saida bruta.
+    if (!outcome.ok && !compressed.trim()) return raw;
+
+    return compressed;
+  } catch {
+    // Filter error: fall back to raw output - never swallow results
+    return raw;
+  }
+}
