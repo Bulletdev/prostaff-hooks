@@ -1,5 +1,5 @@
 ---
-name: ps-check
+name: check
 description: Roda brakeman + rubocop no ProStaff API e reporta os resultados em formato comprimido, com os criterios de aprovacao do projeto.
 ---
 

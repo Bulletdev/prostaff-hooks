@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "ps",
+  "displayName": "ProStaff Hooks",
+  "version": "0.3.0",
+  "description": "Comprime saida de CLI, injeta contexto de dominio e gerencia modo de trabalho em sessoes do prostaff-api",
+  "author": {
+    "name": "Bulletdev"
+  },
+  "homepage": "https://github.com/Bulletdev/prostaff-hooks",
+  "repository": "https://github.com/Bulletdev/prostaff-hooks",
+  "license": "MIT",
+  "keywords": ["prostaff", "rails", "rspec", "rubocop", "brakeman"],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json"
+}
