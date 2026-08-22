@@ -1,0 +1,222 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-08-22 19:18:01.275 UTC [34] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-08-22 19:18:02.238 UTC [40] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-08-22 19:18:02.240 UTC [40] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-08-22 19:18:02.245 UTC [43] LOG:  database system was shut down at 2026-08-22 19:18:01 UTC
+2026-08-22 19:18:02.251 UTC [40] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-08-22 19:18:02.462 UTC [40] LOG:  received fast shutdown request
+2026-08-22 19:18:02.468 UTC [40] LOG:  aborting any active transactions
+2026-08-22 19:18:02.470 UTC [40] LOG:  background worker "logical replication launcher" (PID 46) exited with exit code 1
+2026-08-22 19:18:02.471 UTC [41] LOG:  shutting down
+2026-08-22 19:18:02.473 UTC [41] LOG:  checkpoint starting: shutdown immediate
+2026-08-22 19:18:02.594 UTC [41] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.022 s, sync=0.083 s, total=0.123 s; sync files=301, longest=0.066 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D70, redo lsn=0/1925D70
+2026-08-22 19:18:02.602 UTC [40] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-08-22 19:18:02.698 UTC [1] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-08-22 19:18:02.698 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-08-22 19:18:02.698 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-08-22 19:18:02.704 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-08-22 19:18:02.713 UTC [56] LOG:  database system was shut down at 2026-08-22 19:18:02 UTC
+2026-08-22 19:18:02.726 UTC [1] LOG:  database system is ready to accept connections
+2026-08-22 19:18:40.514 UTC [68] ERROR:  extension "supabase_vault" is not available
+2026-08-22 19:18:40.514 UTC [68] DETAIL:  Could not open extension control file "/usr/local/share/postgresql/extension/supabase_vault.control": No such file or directory.
+2026-08-22 19:18:40.514 UTC [68] HINT:  The extension must first be installed on the system where PostgreSQL is running.
+2026-08-22 19:18:40.514 UTC [68] STATEMENT:  CREATE EXTENSION IF NOT EXISTS "supabase_vault"
+2026-08-22 19:18:53.317 UTC [72] ERROR:  schema "auth" already exists
+2026-08-22 19:18:53.317 UTC [72] STATEMENT:  CREATE SCHEMA "auth"
+2026-08-22 19:18:53.318 UTC [72] ERROR:  schema "extensions" already exists
+2026-08-22 19:18:53.318 UTC [72] STATEMENT:  CREATE SCHEMA "extensions"
+2026-08-22 19:18:53.320 UTC [72] ERROR:  schema "graphql" already exists
+2026-08-22 19:18:53.320 UTC [72] STATEMENT:  CREATE SCHEMA "graphql"
+2026-08-22 19:18:53.321 UTC [72] ERROR:  schema "graphql_public" already exists
+2026-08-22 19:18:53.321 UTC [72] STATEMENT:  CREATE SCHEMA "graphql_public"
+2026-08-22 19:18:53.322 UTC [72] ERROR:  schema "pgbouncer" already exists
+2026-08-22 19:18:53.322 UTC [72] STATEMENT:  CREATE SCHEMA "pgbouncer"
+2026-08-22 19:18:53.323 UTC [72] ERROR:  schema "realtime" already exists
+2026-08-22 19:18:53.323 UTC [72] STATEMENT:  CREATE SCHEMA "realtime"
+2026-08-22 19:18:53.324 UTC [72] ERROR:  schema "storage" already exists
+2026-08-22 19:18:53.324 UTC [72] STATEMENT:  CREATE SCHEMA "storage"
+2026-08-22 19:18:53.326 UTC [72] ERROR:  schema "supabase_migrations" already exists
+2026-08-22 19:18:53.326 UTC [72] STATEMENT:  CREATE SCHEMA "supabase_migrations"
+2026-08-22 19:18:53.327 UTC [72] ERROR:  schema "vault" already exists
+2026-08-22 19:18:53.327 UTC [72] STATEMENT:  CREATE SCHEMA "vault"
+2026-08-22 19:18:53.346 UTC [72] ERROR:  extension "supabase_vault" is not available
+2026-08-22 19:18:53.346 UTC [72] DETAIL:  Could not open extension control file "/usr/local/share/postgresql/extension/supabase_vault.control": No such file or directory.
+2026-08-22 19:18:53.346 UTC [72] HINT:  The extension must first be installed on the system where PostgreSQL is running.
+2026-08-22 19:18:53.346 UTC [72] STATEMENT:  CREATE EXTENSION IF NOT EXISTS "supabase_vault"
+2026-08-22 19:19:36.189 UTC [80] ERROR:  schema "auth" already exists
+2026-08-22 19:19:36.189 UTC [80] STATEMENT:  CREATE SCHEMA "auth"
+2026-08-22 19:19:36.190 UTC [80] ERROR:  schema "extensions" already exists
+2026-08-22 19:19:36.190 UTC [80] STATEMENT:  CREATE SCHEMA "extensions"
+2026-08-22 19:19:36.192 UTC [80] ERROR:  schema "graphql" already exists
+2026-08-22 19:19:36.192 UTC [80] STATEMENT:  CREATE SCHEMA "graphql"
+2026-08-22 19:19:36.193 UTC [80] ERROR:  schema "graphql_public" already exists
+2026-08-22 19:19:36.193 UTC [80] STATEMENT:  CREATE SCHEMA "graphql_public"
+2026-08-22 19:19:36.194 UTC [80] ERROR:  schema "pgbouncer" already exists
+2026-08-22 19:19:36.194 UTC [80] STATEMENT:  CREATE SCHEMA "pgbouncer"
+2026-08-22 19:19:36.195 UTC [80] ERROR:  schema "realtime" already exists
+2026-08-22 19:19:36.195 UTC [80] STATEMENT:  CREATE SCHEMA "realtime"
+2026-08-22 19:19:36.196 UTC [80] ERROR:  schema "storage" already exists
+2026-08-22 19:19:36.196 UTC [80] STATEMENT:  CREATE SCHEMA "storage"
+2026-08-22 19:19:36.197 UTC [80] ERROR:  schema "supabase_migrations" already exists
+2026-08-22 19:19:36.197 UTC [80] STATEMENT:  CREATE SCHEMA "supabase_migrations"
+2026-08-22 19:19:36.198 UTC [80] ERROR:  schema "vault" already exists
+2026-08-22 19:19:36.198 UTC [80] STATEMENT:  CREATE SCHEMA "vault"
+2026-08-22 19:19:36.217 UTC [80] ERROR:  extension "supabase_vault" is not available
+2026-08-22 19:19:36.217 UTC [80] DETAIL:  Could not open extension control file "/usr/local/share/postgresql/extension/supabase_vault.control": No such file or directory.
+2026-08-22 19:19:36.217 UTC [80] HINT:  The extension must first be installed on the system where PostgreSQL is running.
+2026-08-22 19:19:36.217 UTC [80] STATEMENT:  CREATE EXTENSION IF NOT EXISTS "supabase_vault"
+2026-08-22 19:20:27.465 UTC [88] ERROR:  schema "auth" already exists
+2026-08-22 19:20:27.465 UTC [88] STATEMENT:  CREATE SCHEMA "auth"
+2026-08-22 19:20:27.467 UTC [88] ERROR:  schema "extensions" already exists
+2026-08-22 19:20:27.467 UTC [88] STATEMENT:  CREATE SCHEMA "extensions"
+2026-08-22 19:20:27.468 UTC [88] ERROR:  schema "graphql" already exists
+2026-08-22 19:20:27.468 UTC [88] STATEMENT:  CREATE SCHEMA "graphql"
+2026-08-22 19:20:27.469 UTC [88] ERROR:  schema "graphql_public" already exists
+2026-08-22 19:20:27.469 UTC [88] STATEMENT:  CREATE SCHEMA "graphql_public"
+2026-08-22 19:20:27.470 UTC [88] ERROR:  schema "pgbouncer" already exists
+2026-08-22 19:20:27.470 UTC [88] STATEMENT:  CREATE SCHEMA "pgbouncer"
+2026-08-22 19:20:27.471 UTC [88] ERROR:  schema "realtime" already exists
+2026-08-22 19:20:27.471 UTC [88] STATEMENT:  CREATE SCHEMA "realtime"
+2026-08-22 19:20:27.501 UTC [88] ERROR:  schema "storage" already exists
+2026-08-22 19:20:27.501 UTC [88] STATEMENT:  CREATE SCHEMA "storage"
+2026-08-22 19:20:27.502 UTC [88] ERROR:  schema "supabase_migrations" already exists
+2026-08-22 19:20:27.502 UTC [88] STATEMENT:  CREATE SCHEMA "supabase_migrations"
+2026-08-22 19:20:27.504 UTC [88] ERROR:  schema "vault" already exists
+2026-08-22 19:20:27.504 UTC [88] STATEMENT:  CREATE SCHEMA "vault"
+2026-08-22 19:20:27.523 UTC [88] ERROR:  extension "supabase_vault" is not available
+2026-08-22 19:20:27.523 UTC [88] DETAIL:  Could not open extension control file "/usr/local/share/postgresql/extension/supabase_vault.control": No such file or directory.
+2026-08-22 19:20:27.523 UTC [88] HINT:  The extension must first be installed on the system where PostgreSQL is running.
+2026-08-22 19:20:27.523 UTC [88] STATEMENT:  CREATE EXTENSION IF NOT EXISTS "supabase_vault"
+2026-08-22 19:21:04.130 UTC [96] ERROR:  schema "auth" already exists
+2026-08-22 19:21:04.130 UTC [96] STATEMENT:  CREATE SCHEMA "auth"
+2026-08-22 19:21:04.132 UTC [96] ERROR:  schema "extensions" already exists
+2026-08-22 19:21:04.132 UTC [96] STATEMENT:  CREATE SCHEMA "extensions"
+2026-08-22 19:21:04.133 UTC [96] ERROR:  schema "graphql" already exists
+2026-08-22 19:21:04.133 UTC [96] STATEMENT:  CREATE SCHEMA "graphql"
+2026-08-22 19:21:04.134 UTC [96] ERROR:  schema "graphql_public" already exists
+2026-08-22 19:21:04.134 UTC [96] STATEMENT:  CREATE SCHEMA "graphql_public"
+2026-08-22 19:21:04.136 UTC [96] ERROR:  schema "pgbouncer" already exists
+2026-08-22 19:21:04.136 UTC [96] STATEMENT:  CREATE SCHEMA "pgbouncer"
+2026-08-22 19:21:04.170 UTC [96] ERROR:  schema "realtime" already exists
+2026-08-22 19:21:04.170 UTC [96] STATEMENT:  CREATE SCHEMA "realtime"
+2026-08-22 19:21:04.172 UTC [96] ERROR:  schema "storage" already exists
+2026-08-22 19:21:04.172 UTC [96] STATEMENT:  CREATE SCHEMA "storage"
+2026-08-22 19:21:04.174 UTC [96] ERROR:  schema "supabase_migrations" already exists
+2026-08-22 19:21:04.174 UTC [96] STATEMENT:  CREATE SCHEMA "supabase_migrations"
+2026-08-22 19:21:04.176 UTC [96] ERROR:  schema "vault" already exists
+2026-08-22 19:21:04.176 UTC [96] STATEMENT:  CREATE SCHEMA "vault"
+2026-08-22 19:21:04.202 UTC [96] ERROR:  extension "supabase_vault" is not available
+2026-08-22 19:21:04.202 UTC [96] DETAIL:  Could not open extension control file "/usr/local/share/postgresql/extension/supabase_vault.control": No such file or directory.
+2026-08-22 19:21:04.202 UTC [96] HINT:  The extension must first be installed on the system where PostgreSQL is running.
+2026-08-22 19:21:04.202 UTC [96] STATEMENT:  CREATE EXTENSION IF NOT EXISTS "supabase_vault"
+2026-08-22 19:23:02.693 UTC [54] LOG:  checkpoint starting: time
+2026-08-22 19:24:33.712 UTC [54] LOG:  checkpoint complete: wrote 884 buffers (5.4%); 0 WAL file(s) added, 0 removed, 2 recycled; write=88.480 s, sync=1.349 s, total=91.020 s; sync files=6374, longest=0.794 s, average=0.001 s; distance=25994 kB, estimate=25994 kB; lsn=0/3288950, redo lsn=0/3288918
+2026-08-22 19:35:02.746 UTC [144] ERROR:  schema "auth" already exists
+2026-08-22 19:35:02.746 UTC [144] STATEMENT:  CREATE SCHEMA "auth"
+2026-08-22 19:35:02.747 UTC [144] ERROR:  schema "extensions" already exists
+2026-08-22 19:35:02.747 UTC [144] STATEMENT:  CREATE SCHEMA "extensions"
+2026-08-22 19:35:02.748 UTC [144] ERROR:  schema "graphql" already exists
+2026-08-22 19:35:02.748 UTC [144] STATEMENT:  CREATE SCHEMA "graphql"
+2026-08-22 19:35:02.750 UTC [144] ERROR:  schema "graphql_public" already exists
+2026-08-22 19:35:02.750 UTC [144] STATEMENT:  CREATE SCHEMA "graphql_public"
+2026-08-22 19:35:02.751 UTC [144] ERROR:  schema "pgbouncer" already exists
+2026-08-22 19:35:02.751 UTC [144] STATEMENT:  CREATE SCHEMA "pgbouncer"
+2026-08-22 19:35:02.752 UTC [144] ERROR:  schema "realtime" already exists
+2026-08-22 19:35:02.752 UTC [144] STATEMENT:  CREATE SCHEMA "realtime"
+2026-08-22 19:35:02.753 UTC [144] ERROR:  schema "storage" already exists
+2026-08-22 19:35:02.753 UTC [144] STATEMENT:  CREATE SCHEMA "storage"
+2026-08-22 19:35:02.754 UTC [144] ERROR:  schema "supabase_migrations" already exists
+2026-08-22 19:35:02.754 UTC [144] STATEMENT:  CREATE SCHEMA "supabase_migrations"
+2026-08-22 19:35:02.755 UTC [144] ERROR:  schema "vault" already exists
+2026-08-22 19:35:02.755 UTC [144] STATEMENT:  CREATE SCHEMA "vault"
+2026-08-22 19:35:02.776 UTC [144] ERROR:  extension "supabase_vault" is not available
+2026-08-22 19:35:02.776 UTC [144] DETAIL:  Could not open extension control file "/usr/local/share/postgresql/extension/supabase_vault.control": No such file or directory.
+2026-08-22 19:35:02.776 UTC [144] HINT:  The extension must first be installed on the system where PostgreSQL is running.
+2026-08-22 19:35:02.776 UTC [144] STATEMENT:  CREATE EXTENSION IF NOT EXISTS "supabase_vault"
+2026-08-22 19:35:22.606 UTC [147] ERROR:  canceling statement due to statement timeout
+2026-08-22 19:35:22.606 UTC [147] STATEMENT:  TRUNCATE TABLE "ai_champion_matrices", "ai_champion_vectors", "budget_allocations", "audit_logs", "champion_patch_stats", "draft_plans", "contracts", "fantasy_achievements", "fantasy_draft_plans", "draft_simulations", "expenses", "fantasy_matches", "fantasy_inbox_messages", "fantasy_news_items", "fantasy_roster_slots", "fantasy_scouts", "fantasy_pro_players", "fantasy_social_posts", "fantasy_press_conferences", "fantasy_seasons", "fantasy_sponsorships", "fantasy_trade_proposals", "fantasy_youth_prospects", "fantasy_staff", "fantasy_waitlists", "feedback_votes", "fantasy_users", "inhouses", "inhouse_queues", "market_registrations", "inhouse_queue_entries", "feedbacks", "goal_check_ins", "messages", "match_reports", "ml_prediction_logs", "matches", "password_reset_tokens", "notifications", "opponent_teams", "player_inhouse_ratings", "player_rank_snapshots", "player_match_stats", "roster_season_snapshots", "saved_builds", "schedules", "scouting_watchlists", "scrim_messages", "scrim_requests", "scrim_result_reports", "scouting_targets", "status_incidents", "scrims", "status_snapshots", "staff_members", "support_faqs", "tactical_boards", "team_checkins", "tournament_matches", "token_blacklists", "tournament_player_stats", "team_goals", "tournament_team_stats", "tournaments", "tournament_roster_snapshots", "tournament_teams", "users", "vod_analysis_jobs", "organizations", "availability_windows", "players", "champion_pools", "competitive_matches", "contract_bonuses", "fantasy_franchises", "fantasy_facilities", "inhouse_participations", "roster_season_slots", "status_incident_updates", "support_tickets", "support_ticket_messages", "vod_reviews", "vod_timestamps" RESTART IDENTITY restrict;
+2026-08-22 19:35:46.197 UTC [152] ERROR:  schema "auth" already exists
+2026-08-22 19:35:46.197 UTC [152] STATEMENT:  CREATE SCHEMA "auth"
+2026-08-22 19:35:46.199 UTC [152] ERROR:  schema "extensions" already exists
+2026-08-22 19:35:46.199 UTC [152] STATEMENT:  CREATE SCHEMA "extensions"
+2026-08-22 19:35:46.200 UTC [152] ERROR:  schema "graphql" already exists
+2026-08-22 19:35:46.200 UTC [152] STATEMENT:  CREATE SCHEMA "graphql"
+2026-08-22 19:35:46.201 UTC [152] ERROR:  schema "graphql_public" already exists
+2026-08-22 19:35:46.201 UTC [152] STATEMENT:  CREATE SCHEMA "graphql_public"
+2026-08-22 19:35:46.203 UTC [152] ERROR:  schema "pgbouncer" already exists
+2026-08-22 19:35:46.203 UTC [152] STATEMENT:  CREATE SCHEMA "pgbouncer"
+2026-08-22 19:35:46.204 UTC [152] ERROR:  schema "realtime" already exists
+2026-08-22 19:35:46.204 UTC [152] STATEMENT:  CREATE SCHEMA "realtime"
+2026-08-22 19:35:46.205 UTC [152] ERROR:  schema "storage" already exists
+2026-08-22 19:35:46.205 UTC [152] STATEMENT:  CREATE SCHEMA "storage"
+2026-08-22 19:35:46.207 UTC [152] ERROR:  schema "supabase_migrations" already exists
+2026-08-22 19:35:46.207 UTC [152] STATEMENT:  CREATE SCHEMA "supabase_migrations"
+2026-08-22 19:35:46.208 UTC [152] ERROR:  schema "vault" already exists
+2026-08-22 19:35:46.208 UTC [152] STATEMENT:  CREATE SCHEMA "vault"
+2026-08-22 19:35:46.230 UTC [152] ERROR:  extension "supabase_vault" is not available
+2026-08-22 19:35:46.230 UTC [152] DETAIL:  Could not open extension control file "/usr/local/share/postgresql/extension/supabase_vault.control": No such file or directory.
+2026-08-22 19:35:46.230 UTC [152] HINT:  The extension must first be installed on the system where PostgreSQL is running.
+2026-08-22 19:35:46.230 UTC [152] STATEMENT:  CREATE EXTENSION IF NOT EXISTS "supabase_vault"
+2026-08-22 19:36:17.425 UTC [160] ERROR:  schema "auth" already exists
+2026-08-22 19:36:17.425 UTC [160] STATEMENT:  CREATE SCHEMA "auth"
+2026-08-22 19:36:17.427 UTC [160] ERROR:  schema "extensions" already exists
+2026-08-22 19:36:17.427 UTC [160] STATEMENT:  CREATE SCHEMA "extensions"
+2026-08-22 19:36:17.428 UTC [160] ERROR:  schema "graphql" already exists
+2026-08-22 19:36:17.428 UTC [160] STATEMENT:  CREATE SCHEMA "graphql"
+2026-08-22 19:36:17.430 UTC [160] ERROR:  schema "graphql_public" already exists
+2026-08-22 19:36:17.430 UTC [160] STATEMENT:  CREATE SCHEMA "graphql_public"
+2026-08-22 19:36:17.431 UTC [160] ERROR:  schema "pgbouncer" already exists
+2026-08-22 19:36:17.431 UTC [160] STATEMENT:  CREATE SCHEMA "pgbouncer"
+2026-08-22 19:36:17.432 UTC [160] ERROR:  schema "realtime" already exists
+2026-08-22 19:36:17.432 UTC [160] STATEMENT:  CREATE SCHEMA "realtime"
+2026-08-22 19:36:17.433 UTC [160] ERROR:  schema "storage" already exists
+2026-08-22 19:36:17.433 UTC [160] STATEMENT:  CREATE SCHEMA "storage"
+2026-08-22 19:36:17.434 UTC [160] ERROR:  schema "supabase_migrations" already exists
+2026-08-22 19:36:17.434 UTC [160] STATEMENT:  CREATE SCHEMA "supabase_migrations"
+2026-08-22 19:36:17.435 UTC [160] ERROR:  schema "vault" already exists
+2026-08-22 19:36:17.435 UTC [160] STATEMENT:  CREATE SCHEMA "vault"
+2026-08-22 19:36:17.454 UTC [160] ERROR:  extension "supabase_vault" is not available
+2026-08-22 19:36:17.454 UTC [160] DETAIL:  Could not open extension control file "/usr/local/share/postgresql/extension/supabase_vault.control": No such file or directory.
+2026-08-22 19:36:17.454 UTC [160] HINT:  The extension must first be installed on the system where PostgreSQL is running.
+2026-08-22 19:36:17.454 UTC [160] STATEMENT:  CREATE EXTENSION IF NOT EXISTS "supabase_vault"
+2026-08-22 19:38:02.418 UTC [54] LOG:  checkpoint starting: time
+2026-08-22 19:39:33.779 UTC [54] LOG:  checkpoint complete: wrote 905 buffers (5.5%); 0 WAL file(s) added, 0 removed, 1 recycled; write=91.104 s, sync=0.199 s, total=91.362 s; sync files=4183, longest=0.018 s, average=0.001 s; distance=16524 kB, estimate=25047 kB; lsn=0/42AB9F8, redo lsn=0/42AB9C0

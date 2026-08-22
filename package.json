@@ -1,10 +1,11 @@
 {
   "name": "prostaff-hooks",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Claude Code hooks exclusivos para ProStaff API development",
   "private": true,
   "scripts": {
     "test": "node --test tests/",
+    "measure": "node tests/measure.js",
     "lint": "eslint . --max-warnings 0",
     "audit": "npm audit --audit-level=moderate",
     "semgrep": "semgrep scan --config=auto --error --exclude node_modules",
