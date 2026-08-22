@@ -28,6 +28,18 @@ const path = require('path');
 
 const [,, hooksDir, settingsFile] = process.argv;
 
+// nosemgrep: javascript.lang.security.audit.non-literal-require.non-literal-require
+// hooksDir e o diretorio deste proprio script, resolvido pelo bash com pwd.
+const { shellArg, scriptIn } = require(path.join(hooksDir, 'lib', 'shell.js'));
+
+// Script nosso que um comando ja gravado executa, com ou sem aspas.
+const ourScript = command => scriptIn(command, hooksDir);
+
+// Caminho que vai virar linha de comando precisa de aspas quando tem espaco.
+// Sem isso, um clone em `/tmp/ps hooks` gerava `node /tmp/ps hooks/hooks/...`,
+// que o shell le como dois argumentos: o hook nunca rodava e nada avisava.
+const cmd = rel => `node ${shellArg(`${hooksDir}/${rel}`)}`;
+
 let settings = {};
 if (fs.existsSync(settingsFile)) {
   const raw = fs.readFileSync(settingsFile, 'utf8');
@@ -47,21 +59,38 @@ if (fs.existsSync(settingsFile)) {
 
 settings.hooks = settings.hooks || {};
 
+// Deduplica pelo script que o comando executa, nao pela string inteira.
+//
+// Comparar a string fazia qualquer mudanca de formatacao virar uma segunda
+// entrada apontando para o mesmo arquivo, e o hook passava a rodar duas vezes
+// por evento. Foi o que aconteceria ao passar a citar os caminhos: toda
+// instalacao existente ganharia um par do proprio hook.
+//
+// Atualiza o comando no lugar, sem trocar a entrada inteira, para nao levar
+// junto hook alheio que alguem tenha mesclado na mesma entrada.
 function addHook(section, entry) {
-  settings.hooks[section] = settings.hooks[section] || [];
-  const sig = JSON.stringify(entry);
-  if (!settings.hooks[section].some(h => JSON.stringify(h) === sig)) {
-    settings.hooks[section].push(entry);
+  const list = settings.hooks[section] || (settings.hooks[section] = []);
+  const ours = entry.hooks[0].command;
+  const script = ourScript(ours);
+
+  for (const existing of list) {
+    const hook = (existing.hooks || []).find(h => ourScript(h.command) === script);
+    if (hook) {
+      hook.command = ours;
+      return;
+    }
   }
+
+  list.push(entry);
 }
 
 addHook('SessionStart', {
-  hooks: [{ type: 'command', command: `node ${hooksDir}/hooks/session-start.js` }],
+  hooks: [{ type: 'command', command: cmd('hooks/session-start.js') }],
 });
 
 addHook('PreToolUse', {
   matcher: 'Bash',
-  hooks: [{ type: 'command', command: `node ${hooksDir}/hooks/pre-tool-use.js` }],
+  hooks: [{ type: 'command', command: cmd('hooks/pre-tool-use.js') }],
 });
 
 // Nao ha hook de UserPromptSubmit. Os comandos /ps: sao skills do plugin: o
@@ -82,12 +111,13 @@ addHook('PreToolUse', {
 // RegExp` fazia o diretorio virar padrao: um `+` no caminho do clone virava
 // quantificador e a poda nao casava nada, sem erro e sem aviso, e um colchete
 // nao balanceado derrubava a instalacao inteira com SyntaxError.
+//
+// `ourScript` ja devolve so o que aponta para dentro deste diretorio, com ou
+// sem aspas. A extracao anterior parava no espaco, entao instalacao num
+// caminho com espaco tinha o orfao invisivel para a poda.
 function isOrphan(hook) {
-  const m = String(hook.command || '').match(/([^\s"']+\.js)/);
-  if (!m) return false;
-
-  const script = m[1];
-  return script.startsWith(`${hooksDir}/`) && !fs.existsSync(script);
+  const script = ourScript(hook.command);
+  return script !== null && !fs.existsSync(script);
 }
 
 function pruneOrphans() {
@@ -125,8 +155,19 @@ pruneOrphans();
 
 // A chave e statusLine com { type, command }. A versao anterior instruia
 // "statusCommand", que o runtime ignora, e o badge nunca aparecia.
+//
+// Statusline nossa e reescrita como os hooks, e por isso nao precisa de poda: o
+// registro morto e substituido em vez de removido. Antes ela era o unico
+// registro que o installer escrevia e nunca revisava, entao uma instalacao num
+// caminho com espaco ficava com o comando quebrado para sempre e reinstalar nao
+// consertava. Reescrever no lugar preserva chave alheia na mesma entrada.
+// Statusline de terceiro fica intacta, exista o script dela ou nao.
+const STATUSLINE = shellArg(`${hooksDir}/statusline.sh`);
+
 if (!settings.statusLine) {
-  settings.statusLine = { type: 'command', command: `${hooksDir}/statusline.sh` };
+  settings.statusLine = { type: 'command', command: STATUSLINE };
+} else if (ourScript(settings.statusLine.command) !== null) {
+  settings.statusLine.command = STATUSLINE;
 } else {
   console.log('statusLine ja configurado, mantido como esta.');
 }

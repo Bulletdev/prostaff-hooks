@@ -9,9 +9,15 @@
 
 const path = require('path');
 const { isProstaffProject } = require('../lib/project');
+const { shellArg } = require('../lib/shell');
 
 const ROOT = path.join(__dirname, '..');
-const PS_FILTER = path.join(ROOT, 'bin', 'ps-filter.js');
+
+// A reescrita vira linha de shell, entao o caminho precisa de aspas quando tem
+// espaco: um clone em `/tmp/ps hooks` produzia `node /tmp/ps hooks/bin/...`, o
+// shell lia dois argumentos e o comando do usuario morria com "Cannot find
+// module" em vez de rodar.
+const PS_FILTER = shellArg(path.join(ROOT, 'bin', 'ps-filter.js'));
 
 if (require.main === module) main();
 

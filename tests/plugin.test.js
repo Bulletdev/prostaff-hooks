@@ -158,3 +158,28 @@ describe('bin/ps-domain.js, que as skills chamam', () => {
     assert.match(run('cli-sess-vazia').out, /ainda nao detectado/);
   });
 });
+
+describe('arvore de arquivos na documentacao', () => {
+  // As duas arvores tinham envelhecido caladas: nenhuma listava `domain-store`,
+  // `project`, `outcome` nem `bundler_audit`, e as duas mostravam uma skill so
+  // quando ja eram quatro. Documento que descreve estrutura errada custa mais
+  // que documento nenhum, porque parece certo.
+  const arquivos = fs.readdirSync(path.join(ROOT, 'lib'))
+    .filter(f => f.endsWith('.js'));
+
+  for (const doc of ['README.md', 'PRD.md']) {
+    test(`${doc} lista todo modulo de lib/`, () => {
+      const texto = fs.readFileSync(path.join(ROOT, doc), 'utf8');
+      for (const arquivo of arquivos) {
+        assert.ok(texto.includes(arquivo), `${doc} nao menciona lib/${arquivo}`);
+      }
+    });
+
+    test(`${doc} lista toda skill`, () => {
+      const texto = fs.readFileSync(path.join(ROOT, doc), 'utf8');
+      for (const dir of Object.keys(COMANDOS)) {
+        assert.ok(texto.includes(dir), `${doc} nao menciona skills/${dir}`);
+      }
+    });
+  }
+});

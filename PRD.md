@@ -107,18 +107,27 @@ prostaff-hooks/
 │   ├── session-start.js      # Detecta dominio, injeta contexto minimo
 │   └── hooks.json            # Registro dos hooks no manifesto do plugin
 ├── bin/
-│   └── ps-filter.js          # CLI: executa cmd + aplica filtro
+│   ├── ps-filter.js          # CLI: executa cmd + aplica filtro
+│   └── ps-domain.js          # CLI: le ou define o dominio da sessao
 ├── lib/
 │   ├── domain-detector.js    # git status -> dominio
+│   ├── domain-store.js       # dominio da sessao em disco
+│   ├── domains.js            # lista de dominios validos
+│   ├── project.js            # raiz do projeto, versao do Rails pelo lockfile
+│   ├── shell.js              # quoting de caminho em linha de comando
 │   └── filters/
 │       ├── rspec.js          # Failures + summary
 │       ├── brakeman.js       # HIGH/CRITICAL only
 │       ├── rubocop.js        # Grouped by cop, top 10
+│       ├── bundler_audit.js  # Advisories por gem
 │       ├── docker.js         # Last 30 meaningful lines
-│       └── rails.js          # Migrations run + errors
-└── skills/
-    └── ps-check/
-        └── SKILL.md
+│       ├── rails.js          # Migrations run + errors
+│       └── outcome.js        # Veredito por exit code, nao por texto
+└── skills/                   # Comandos /ps: do plugin
+    ├── ps-help/SKILL.md
+    ├── ps-domain/SKILL.md
+    ├── ps-check/SKILL.md
+    └── ps-full/SKILL.md
 ```
 
 ## Diferenciais vs RTK e Caveman
