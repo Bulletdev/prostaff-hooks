@@ -1,0 +1,1639 @@
+-- create_schema("auth")
+   -> 0.0472s
+-- create_schema("extensions")
+   -> 0.0022s
+-- create_schema("graphql")
+   -> 0.0017s
+-- create_schema("graphql_public")
+   -> 0.0017s
+-- create_schema("pgbouncer")
+   -> 0.0015s
+-- create_schema("realtime")
+   -> 0.0015s
+-- create_schema("storage")
+   -> 0.0016s
+-- create_schema("supabase_migrations")
+   -> 0.0013s
+-- create_schema("vault")
+   -> 0.0012s
+-- enable_extension("pg_stat_statements")
+   -> 0.0096s
+-- enable_extension("pgcrypto")
+   -> 0.0067s
+-- enable_extension("plpgsql")
+   -> 0.0063s
+-- enable_extension("supabase_vault")
+   -> 0.0012s
+-- enable_extension("uuid-ossp")
+   -> 0.0062s
+-- create_table("ai_champion_matrices", {id: :uuid, default: #<Proc:0x00007f6f28a40a08 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:31 (lambda)>, force: :cascade})
+   -> 0.1110s
+-- create_table("ai_champion_vectors", {id: :uuid, default: #<Proc:0x00007f6f28a34de8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:45 (lambda)>, force: :cascade})
+   -> 0.0467s
+-- create_table("audit_logs", {id: :uuid, default: #<Proc:0x00007f6f28a31e68 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:54 (lambda)>, force: :cascade})
+   -> 0.1264s
+-- create_table("availability_windows", {id: :uuid, default: #<Proc:0x00007f6f28a100d8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:75 (lambda)>, force: :cascade})
+   -> 0.0776s
+-- create_table("budget_allocations", {id: :uuid, default: #<Proc:0x00007f6f2b7e2e98 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:96 (lambda)>, force: :cascade})
+   -> 0.0366s
+-- create_table("champion_patch_stats", {id: :uuid, default: #<Proc:0x00007f6f2b846c90 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:114 (lambda)>, force: :cascade})
+   -> 0.0349s
+-- create_table("champion_pools", {id: :uuid, default: #<Proc:0x00007f6f2b8f2630 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:136 (lambda)>, force: :cascade})
+   -> 0.0496s
+-- create_table("competitive_matches", {id: :uuid, default: #<Proc:0x00007f6f2b9584a8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:159 (lambda)>, force: :cascade})
+   -> 0.0669s
+-- create_table("contract_bonuses", {id: :uuid, default: #<Proc:0x00007f6f2d419418 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:196 (lambda)>, force: :cascade})
+   -> 0.0442s
+-- create_table("contracts", {id: :uuid, default: #<Proc:0x00007f6f2d55ddd8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:221 (lambda)>, force: :cascade})
+   -> 0.0719s
+-- create_table("draft_plans", {force: :cascade})
+   -> 0.0590s
+-- create_table("draft_simulations", {id: :uuid, default: #<Proc:0x00007f6f2ba4dcf0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:278 (lambda)>, force: :cascade})
+   -> 0.0419s
+-- create_table("expenses", {id: :uuid, default: #<Proc:0x00007f6f2ba7be70 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:301 (lambda)>, force: :cascade})
+   -> 0.0577s
+-- create_table("fantasy_achievements", {id: :uuid, default: #<Proc:0x00007f6f2ba96bd0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:328 (lambda)>, force: :cascade})
+   -> 0.0327s
+-- create_table("fantasy_draft_plans", {id: :uuid, default: #<Proc:0x00007f6f2babcd80 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:341 (lambda)>, force: :cascade})
+   -> 0.0326s
+-- create_table("fantasy_facilities", {id: :uuid, default: #<Proc:0x00007f6f2ad5cb18 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:354 (lambda)>, force: :cascade})
+   -> 0.0221s
+-- create_table("fantasy_franchises", {id: :uuid, default: #<Proc:0x00007f6f2ad527a8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:363 (lambda)>, force: :cascade})
+   -> 0.0438s
+-- create_table("fantasy_inbox_messages", {id: :uuid, default: #<Proc:0x00007f6f2ada2730 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:380 (lambda)>, force: :cascade})
+   -> 0.0233s
+-- create_table("fantasy_matches", {id: :uuid, default: #<Proc:0x00007f6f2adb44f8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:394 (lambda)>, force: :cascade})
+   -> 0.0535s
+-- create_table("fantasy_news_items", {id: :uuid, default: #<Proc:0x00007f6f2add6670 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:423 (lambda)>, force: :cascade})
+   -> 0.0270s
+-- create_table("fantasy_press_conferences", {id: :uuid, default: #<Proc:0x00007f6f2add0f68 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:436 (lambda)>, force: :cascade})
+   -> 0.0229s
+-- create_table("fantasy_pro_players", {id: :uuid, default: #<Proc:0x00007f6f2ab14108 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:447 (lambda)>, force: :cascade})
+   -> 0.0518s
+-- create_table("fantasy_roster_slots", {id: :uuid, default: #<Proc:0x00007f6f2ab4a528 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:470 (lambda)>, force: :cascade})
+   -> 0.0389s
+-- create_table("fantasy_scouts", {id: :uuid, default: #<Proc:0x00007f6f2acbc370 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:489 (lambda)>, force: :cascade})
+   -> 0.0223s
+-- create_table("fantasy_seasons", {id: :uuid, default: #<Proc:0x00007f6f2acd76c0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:501 (lambda)>, force: :cascade})
+   -> 0.0260s
+-- create_table("fantasy_social_posts", {id: :uuid, default: #<Proc:0x00007f6f2ad0bd58 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:513 (lambda)>, force: :cascade})
+   -> 0.0235s
+-- create_table("fantasy_sponsorships", {id: :uuid, default: #<Proc:0x00007f6f2a87be78 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:525 (lambda)>, force: :cascade})
+   -> 0.0310s
+-- create_table("fantasy_staff", {id: :uuid, default: #<Proc:0x00007f6f2a8719c8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:538 (lambda)>, force: :cascade})
+   -> 0.0325s
+-- create_table("fantasy_trade_proposals", {id: :uuid, default: #<Proc:0x00007f6f2a898f00 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:551 (lambda)>, force: :cascade})
+   -> 0.0603s
+-- create_table("fantasy_users", {id: :uuid, default: #<Proc:0x00007f6f2a8afae8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:567 (lambda)>, force: :cascade})
+   -> 0.0402s
+-- create_table("fantasy_waitlists", {force: :cascade})
+   -> 0.0388s
+-- create_table("fantasy_youth_prospects", {id: :uuid, default: #<Proc:0x00007f6f2a8d6d28 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:590 (lambda)>, force: :cascade})
+   -> 0.0305s
+-- create_table("feedback_votes", {force: :cascade})
+   -> 0.0351s
+-- create_table("feedbacks", {force: :cascade})
+   -> 0.0664s
+-- create_table("goal_check_ins", {id: :uuid, default: #<Proc:0x00007f6f2a5a3110 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:632 (lambda)>, force: :cascade})
+   -> 0.0443s
+-- create_table("inhouse_participations", {id: :uuid, default: #<Proc:0x00007f6f2a7db130 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:646 (lambda)>, force: :cascade})
+   -> 0.0535s
+-- create_table("inhouse_queue_entries", {id: :uuid, default: #<Proc:0x00007f6f2a7d14a0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:665 (lambda)>, force: :cascade})
+   -> 0.0546s
+-- create_table("inhouse_queues", {id: :uuid, default: #<Proc:0x00007f6f2a7f4810 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:680 (lambda)>, force: :cascade})
+   -> 0.0329s
+-- create_table("inhouses", {id: :uuid, default: #<Proc:0x00007f6f2a5014a0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:690 (lambda)>, force: :cascade})
+   -> 0.0409s
+-- create_table("market_registrations", {id: :uuid, default: #<Proc:0x00007f6f2a5397b0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:706 (lambda)>, force: :cascade})
+   -> 0.0406s
+-- create_table("match_reports", {id: :uuid, default: #<Proc:0x00007f6f2a54b708 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:730 (lambda)>, force: :cascade})
+   -> 0.0500s
+-- create_table("matches", {id: :uuid, default: #<Proc:0x00007f6f2a56e488 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:750 (lambda)>, force: :cascade})
+   -> 0.1066s
+-- create_table("messages", {id: :uuid, default: #<Proc:0x00007f6f2a4786c8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:794 (lambda)>, force: :cascade})
+   -> 0.0836s
+-- create_table("ml_prediction_logs", {id: :uuid, default: #<Proc:0x00007f6f291a7760 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:816 (lambda)>, force: :cascade})
+   -> 0.0286s
+-- create_table("notifications", {id: :uuid, default: #<Proc:0x00007f6f291a1090 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:834 (lambda)>, force: :cascade})
+   -> 0.0405s
+-- create_table("opponent_teams", {id: :uuid, default: #<Proc:0x00007f6f290516b8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:856 (lambda)>, force: :cascade})
+   -> 0.0568s
+-- create_table("organizations", {id: :uuid, default: #<Proc:0x00007f6f28fb4660 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:882 (lambda)>, force: :cascade})
+   -> 0.1139s
+-- create_table("password_reset_tokens", {id: :uuid, default: #<Proc:0x00007f6f28e717d0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:910 (lambda)>, force: :cascade})
+   -> 0.0521s
+-- create_table("player_inhouse_ratings", {id: :uuid, default: #<Proc:0x00007f6f28de73f0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:928 (lambda)>, force: :cascade})
+   -> 0.0488s
+-- create_table("player_match_stats", {id: :uuid, default: #<Proc:0x00007f6f28b4d608 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:945 (lambda)>, force: :cascade})
+   -> 0.1293s
+-- create_table("player_rank_snapshots", {id: :uuid, default: #<Proc:0x00007f6f28a1f0d8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1023 (lambda)>, force: :cascade})
+   -> 0.0469s
+-- create_table("players", {id: :uuid, default: #<Proc:0x00007f6f28a191d8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1039 (lambda)>, force: :cascade})
+   -> 0.4584s
+-- create_table("roster_season_slots", {id: :uuid, default: #<Proc:0x00007f6f28a63878 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1122 (lambda)>, force: :cascade})
+   -> 0.1426s
+-- create_table("roster_season_snapshots", {id: :uuid, default: #<Proc:0x00007f6f28a7f668 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1134 (lambda)>, force: :cascade})
+   -> 0.1540s
+-- create_table("saved_builds", {id: :uuid, default: #<Proc:0x00007f6f28a7b888 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1146 (lambda)>, force: :cascade})
+   -> 0.2616s
+-- create_table("schedules", {id: :uuid, default: #<Proc:0x00007f6f28aa0fc0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1181 (lambda)>, force: :cascade})
+   -> 0.3522s
+-- create_table("scouting_targets", {id: :uuid, default: #<Proc:0x00007f6f28aa1f38 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1220 (lambda)>, force: :cascade})
+   -> 0.2082s
+-- create_table("scouting_watchlists", {id: :uuid, default: #<Proc:0x00007f6f28aebca0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1261 (lambda)>, force: :cascade})
+   -> 0.4017s
+-- create_table("scrim_messages", {id: :uuid, default: #<Proc:0x00007f6f28ae2ee8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1283 (lambda)>, force: :cascade})
+   -> 0.1838s
+-- create_table("scrim_requests", {id: :uuid, default: #<Proc:0x00007f6f28b0de18 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1298 (lambda)>, force: :cascade})
+   -> 0.2463s
+-- create_table("scrim_result_reports", {id: :uuid, default: #<Proc:0x00007f6f28b024f0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1321 (lambda)>, force: :cascade})
+   -> 0.1594s
+-- create_table("scrims", {id: :uuid, default: #<Proc:0x00007f6f28b1bc98 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1337 (lambda)>, force: :cascade})
+   -> 0.6713s
+-- create_table("staff_members", {id: :uuid, default: #<Proc:0x00007f6f28b2b990 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1371 (lambda)>, force: :cascade})
+   -> 0.2263s
+-- create_table("status_incident_updates", {id: :uuid, default: #<Proc:0x00007f6f28b21120 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1394 (lambda)>, force: :cascade})
+   -> 0.2875s
+-- create_table("status_incidents", {id: :uuid, default: #<Proc:0x00007f6f28d6c538 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1404 (lambda)>, force: :cascade})
+   -> 0.1840s
+-- create_table("status_snapshots", {id: :uuid, default: #<Proc:0x00007f6f28d60a58 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1421 (lambda)>, force: :cascade})
+   -> 0.1379s
+-- create_table("support_faqs", {id: :uuid, default: #<Proc:0x00007f6f28d8ab28 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1432 (lambda)>, force: :cascade})
+   -> 0.2813s
+-- create_table("support_ticket_messages", {id: :uuid, default: #<Proc:0x00007f6f28e0f698 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1452 (lambda)>, force: :cascade})
+   -> 0.3867s
+-- create_table("support_tickets", {id: :uuid, default: #<Proc:0x00007f6f28e06d40 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1467 (lambda)>, force: :cascade})
+   -> 0.3926s
+-- create_table("tactical_boards", {force: :cascade})
+   -> 0.2065s
+-- create_table("team_checkins", {id: :uuid, default: #<Proc:0x00007f6f28ea5918 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1517 (lambda)>, force: :cascade})
+   -> 0.1465s
+-- create_table("team_goals", {id: :uuid, default: #<Proc:0x00007f6f28ecde90 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1530 (lambda)>, force: :cascade})
+   -> 0.3181s
+-- create_table("token_blacklists", {id: :uuid, default: #<Proc:0x00007f6f28f15cb8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1567 (lambda)>, force: :cascade})
+   -> 0.1217s
+-- create_table("tournament_matches", {id: :uuid, default: #<Proc:0x00007f6f28f12310 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1576 (lambda)>, force: :cascade})
+   -> 0.3780s
+-- create_table("tournament_player_stats", {force: :cascade})
+   -> 0.2074s
+-- create_table("tournament_roster_snapshots", {id: :uuid, default: #<Proc:0x00007f6f28f5a610 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1629 (lambda)>, force: :cascade})
+   -> 0.1275s
+-- create_table("tournament_team_stats", {force: :cascade})
+   -> 0.1313s
+-- create_table("tournament_teams", {id: :uuid, default: #<Proc:0x00007f6f28fda978 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1657 (lambda)>, force: :cascade})
+   -> 0.1044s
+-- create_table("tournaments", {id: :uuid, default: #<Proc:0x00007f6f28fd2ea8 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1677 (lambda)>, force: :cascade})
+   -> 0.1035s
+-- create_table("users", {id: :uuid, default: #<Proc:0x00007f6f28fe6b38 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1698 (lambda)>, force: :cascade})
+   -> 0.1568s
+-- create_table("vod_analysis_jobs", {id: :uuid, default: #<Proc:0x00007f6f2908e7c0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1723 (lambda)>, force: :cascade})
+   -> 0.0744s
+-- create_table("vod_reviews", {id: :uuid, default: #<Proc:0x00007f6f290833c0 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1736 (lambda)>, force: :cascade})
+   -> 0.1272s
+-- create_table("vod_timestamps", {id: :uuid, default: #<Proc:0x00007f6f2911f950 /home/bullet/PROJETOS/prostaff-api/db/schema.rb:1765 (lambda)>, force: :cascade})
+   -> 0.1486s
+-- add_foreign_key("audit_logs", "organizations")
+   -> 0.0148s
+-- add_foreign_key("audit_logs", "users")
+   -> 0.0118s
+-- add_foreign_key("availability_windows", "organizations")
+   -> 0.0074s
+-- add_foreign_key("budget_allocations", "organizations", {name: "fk_budget_allocs_organization"})
+   -> 0.0095s
+-- add_foreign_key("budget_allocations", "users", {column: "created_by_id", name: "fk_budget_allocs_created_by"})
+   -> 0.0038s
+-- add_foreign_key("champion_pools", "players")
+   -> 0.0176s
+-- add_foreign_key("competitive_matches", "matches")
+   -> 0.0069s
+-- add_foreign_key("competitive_matches", "opponent_teams")
+   -> 0.0097s
+-- add_foreign_key("competitive_matches", "organizations")
+   -> 0.0055s
+-- add_foreign_key("contract_bonuses", "contracts", {name: "fk_contract_bonuses_contract"})
+   -> 0.0058s
+-- add_foreign_key("contract_bonuses", "organizations", {name: "fk_contract_bonuses_organization"})
+   -> 0.0082s
+-- add_foreign_key("contracts", "contracts", {column: "renewed_from_id", name: "fk_contracts_renewed_from"})
+   -> 0.0062s
+-- add_foreign_key("contracts", "organizations", {name: "fk_contracts_organization"})
+   -> 0.0071s
+-- add_foreign_key("contracts", "players", {name: "fk_contracts_player"})
+   -> 0.0068s
+-- add_foreign_key("contracts", "staff_members")
+   -> 0.0057s
+-- add_foreign_key("contracts", "users", {column: "created_by_id", name: "fk_contracts_created_by"})
+   -> 0.0057s
+-- add_foreign_key("contracts", "users", {column: "updated_by_id", name: "fk_contracts_updated_by"})
+   -> 0.0041s
+-- add_foreign_key("draft_plans", "organizations")
+   -> 0.0104s
+-- add_foreign_key("draft_plans", "users", {column: "created_by_id"})
+   -> 0.0072s
+-- add_foreign_key("draft_plans", "users", {column: "updated_by_id"})
+   -> 0.0032s
+-- add_foreign_key("draft_simulations", "organizations", {on_delete: :cascade})
+   -> 0.0073s
+-- add_foreign_key("expenses", "budget_allocations", {name: "fk_expenses_budget_allocation"})
+   -> 0.0075s
+-- add_foreign_key("expenses", "organizations", {name: "fk_expenses_organization"})
+   -> 0.0068s
+-- add_foreign_key("expenses", "players", {name: "fk_expenses_player"})
+   -> 0.0052s
+-- add_foreign_key("expenses", "users", {column: "approved_by_id", name: "fk_expenses_approved_by"})
+   -> 0.0055s
+-- add_foreign_key("expenses", "users", {column: "created_by_id", name: "fk_expenses_created_by"})
+   -> 0.0113s
+-- add_foreign_key("fantasy_facilities", "fantasy_franchises", {on_delete: :cascade})
+   -> 0.0047s
+-- add_foreign_key("fantasy_franchises", "fantasy_users", {on_delete: :cascade})
+   -> 0.0059s
+-- add_foreign_key("fantasy_inbox_messages", "fantasy_franchises", {on_delete: :cascade})
+   -> 0.0066s
+-- add_foreign_key("fantasy_matches", "fantasy_seasons", {on_delete: :cascade})
+   -> 0.0084s
+-- add_foreign_key("fantasy_press_conferences", "fantasy_franchises", {on_delete: :cascade})
+   -> 0.0060s
+-- add_foreign_key("fantasy_press_conferences", "fantasy_matches", {on_delete: :cascade})
+   -> 0.0038s
+-- add_foreign_key("fantasy_roster_slots", "fantasy_franchises", {on_delete: :cascade})
+   -> 0.0086s
+-- add_foreign_key("fantasy_roster_slots", "fantasy_pro_players", {on_delete: :cascade})
+   -> 0.0068s
+-- add_foreign_key("fantasy_scouts", "fantasy_franchises", {on_delete: :cascade})
+   -> 0.0044s
+-- add_foreign_key("fantasy_scouts", "fantasy_pro_players")
+   -> 0.0067s
+-- add_foreign_key("fantasy_social_posts", "fantasy_franchises", {on_delete: :cascade})
+   -> 0.0051s
+-- add_foreign_key("fantasy_staff", "fantasy_franchises", {on_delete: :cascade})
+   -> 0.0072s
+-- add_foreign_key("fantasy_trade_proposals", "fantasy_franchises", {column: "proposer_franchise_id"})
+   -> 0.0046s
+-- add_foreign_key("fantasy_trade_proposals", "fantasy_franchises", {column: "target_franchise_id"})
+   -> 0.0074s
+-- add_foreign_key("fantasy_trade_proposals", "fantasy_pro_players", {column: "offered_player_id"})
+   -> 0.0064s
+-- add_foreign_key("fantasy_trade_proposals", "fantasy_pro_players", {column: "requested_player_id"})
+   -> 0.0057s
+-- add_foreign_key("fantasy_youth_prospects", "fantasy_franchises", {on_delete: :cascade})
+   -> 0.0085s
+-- add_foreign_key("feedback_votes", "feedbacks")
+   -> 0.0100s
+-- add_foreign_key("feedback_votes", "users")
+   -> 0.0040s
+-- add_foreign_key("feedbacks", "organizations")
+   -> 0.0065s
+-- add_foreign_key("feedbacks", "users")
+   -> 0.0060s
+-- add_foreign_key("goal_check_ins", "team_goals")
+   -> 0.0066s
+-- add_foreign_key("inhouse_participations", "inhouses")
+   -> 0.0115s
+-- add_foreign_key("inhouse_participations", "players")
+   -> 0.0067s
+-- add_foreign_key("inhouse_queue_entries", "inhouse_queues")
+   -> 0.0049s
+-- add_foreign_key("inhouse_queue_entries", "players")
+   -> 0.0063s
+-- add_foreign_key("inhouse_queues", "organizations")
+   -> 0.0066s
+-- add_foreign_key("inhouse_queues", "users", {column: "created_by_user_id"})
+   -> 0.0073s
+-- add_foreign_key("inhouses", "organizations")
+   -> 0.0037s
+-- add_foreign_key("inhouses", "players", {column: "blue_captain_id"})
+   -> 0.0046s
+-- add_foreign_key("inhouses", "players", {column: "red_captain_id"})
+   -> 0.0035s
+-- add_foreign_key("inhouses", "users", {column: "created_by_user_id"})
+   -> 0.0083s
+-- add_foreign_key("market_registrations", "scouting_targets")
+   -> 0.0053s
+-- add_foreign_key("match_reports", "tournament_matches")
+   -> 0.0084s
+-- add_foreign_key("match_reports", "tournament_teams")
+   -> 0.0086s
+-- add_foreign_key("match_reports", "users", {column: "reported_by_user_id"})
+   -> 0.0069s
+-- add_foreign_key("matches", "organizations")
+   -> 0.0077s
+-- add_foreign_key("messages", "organizations")
+   -> 0.0080s
+-- add_foreign_key("notifications", "users")
+   -> 0.0051s
+-- add_foreign_key("password_reset_tokens", "players", {on_delete: :cascade})
+   -> 0.0059s
+-- add_foreign_key("password_reset_tokens", "users")
+   -> 0.0035s
+-- add_foreign_key("player_inhouse_ratings", "organizations")
+   -> 0.0063s
+-- add_foreign_key("player_inhouse_ratings", "players")
+   -> 0.0057s
+-- add_foreign_key("player_match_stats", "matches")
+   -> 0.0082s
+-- add_foreign_key("player_match_stats", "players")
+   -> 0.0090s
+-- add_foreign_key("player_rank_snapshots", "players")
+   -> 0.0098s
+-- add_foreign_key("players", "organizations")
+   -> 0.0041s
+-- add_foreign_key("players", "organizations", {column: "previous_organization_id", on_delete: :nullify})
+   -> 0.0080s
+-- add_foreign_key("players", "scouting_targets", {column: "scouted_from_id", on_delete: :nullify})
+   -> 0.0038s
+-- add_foreign_key("roster_season_slots", "players")
+   -> 0.0068s
+-- add_foreign_key("roster_season_slots", "roster_season_snapshots")
+   -> 0.0045s
+-- add_foreign_key("roster_season_snapshots", "organizations")
+   -> 0.0065s
+-- add_foreign_key("roster_season_snapshots", "users", {column: "created_by_id"})
+   -> 0.0033s
+-- add_foreign_key("saved_builds", "organizations")
+   -> 0.0069s
+-- add_foreign_key("saved_builds", "users", {column: "created_by_id"})
+   -> 0.0064s
+-- add_foreign_key("schedules", "matches")
+   -> 0.0100s
+-- add_foreign_key("schedules", "organizations")
+   -> 0.0056s
+-- add_foreign_key("schedules", "scrims", {on_delete: :cascade})
+   -> 0.0094s
+-- add_foreign_key("schedules", "users", {column: "created_by_id"})
+   -> 0.0050s
+-- add_foreign_key("scouting_watchlists", "organizations")
+   -> 0.0049s
+-- add_foreign_key("scouting_watchlists", "scouting_targets")
+   -> 0.0050s
+-- add_foreign_key("scouting_watchlists", "users", {column: "added_by_id"})
+   -> 0.0042s
+-- add_foreign_key("scouting_watchlists", "users", {column: "assigned_to_id"})
+   -> 0.0034s
+-- add_foreign_key("scrim_messages", "organizations")
+   -> 0.0060s
+-- add_foreign_key("scrim_messages", "scrims")
+   -> 0.0045s
+-- add_foreign_key("scrim_messages", "users")
+   -> 0.0038s
+-- add_foreign_key("scrim_requests", "organizations", {column: "requesting_organization_id"})
+   -> 0.0085s
+-- add_foreign_key("scrim_requests", "organizations", {column: "target_organization_id"})
+   -> 0.0037s
+-- add_foreign_key("scrim_result_reports", "organizations")
+   -> 0.0040s
+-- add_foreign_key("scrim_result_reports", "scrim_requests")
+   -> 0.0033s
+-- add_foreign_key("scrims", "matches")
+   -> 0.0061s
+-- add_foreign_key("scrims", "opponent_teams")
+   -> 0.0049s
+-- add_foreign_key("scrims", "organizations")
+   -> 0.0049s
+-- add_foreign_key("staff_members", "organizations")
+   -> 0.0071s
+-- add_foreign_key("status_incident_updates", "status_incidents")
+   -> 0.0062s
+-- add_foreign_key("status_incident_updates", "users", {column: "created_by_user_id"})
+   -> 0.0042s
+-- add_foreign_key("status_incidents", "users", {column: "created_by_user_id"})
+   -> 0.0037s
+-- add_foreign_key("support_ticket_messages", "support_tickets")
+   -> 0.0058s
+-- add_foreign_key("support_ticket_messages", "users")
+   -> 0.0051s
+-- add_foreign_key("support_tickets", "organizations")
+   -> 0.0033s
+-- add_foreign_key("support_tickets", "users")
+   -> 0.0061s
+-- add_foreign_key("support_tickets", "users", {column: "assigned_to_id"})
+   -> 0.0036s
+-- add_foreign_key("tactical_boards", "matches")
+   -> 0.0121s
+-- add_foreign_key("tactical_boards", "organizations")
+   -> 0.0042s
+-- add_foreign_key("tactical_boards", "scrims")
+   -> 0.0072s
+-- add_foreign_key("tactical_boards", "users", {column: "created_by_id"})
+   -> 0.0079s
+-- add_foreign_key("tactical_boards", "users", {column: "updated_by_id"})
+   -> 0.0186s
+-- add_foreign_key("team_checkins", "tournament_matches")
+   -> 0.0079s
+-- add_foreign_key("team_checkins", "tournament_teams")
+   -> 0.0142s
+-- add_foreign_key("team_checkins", "users", {column: "checked_in_by_id"})
+   -> 0.0039s
+-- add_foreign_key("team_goals", "organizations")
+   -> 0.0066s
+-- add_foreign_key("team_goals", "players")
+   -> 0.0041s
+-- add_foreign_key("team_goals", "users", {column: "assigned_to_id"})
+   -> 0.0078s
+-- add_foreign_key("team_goals", "users", {column: "created_by_id"})
+   -> 0.0050s
+-- add_foreign_key("tournament_matches", "tournament_teams", {column: "loser_id"})
+   -> 0.0190s
+-- add_foreign_key("tournament_matches", "tournament_teams", {column: "team_a_id"})
+   -> 0.0106s
+-- add_foreign_key("tournament_matches", "tournament_teams", {column: "team_b_id"})
+   -> 0.0041s
+-- add_foreign_key("tournament_matches", "tournament_teams", {column: "winner_id"})
+   -> 0.0035s
+-- add_foreign_key("tournament_matches", "tournaments")
+   -> 0.0047s
+-- add_foreign_key("tournament_roster_snapshots", "players")
+   -> 0.0049s
+-- add_foreign_key("tournament_roster_snapshots", "tournament_teams")
+   -> 0.0032s
+-- add_foreign_key("tournament_teams", "organizations")
+   -> 0.0057s
+-- add_foreign_key("tournament_teams", "tournaments")
+   -> 0.0130s
+-- add_foreign_key("users", "organizations")
+   -> 0.0052s
+-- add_foreign_key("vod_analysis_jobs", "vod_reviews")
+   -> 0.0048s
+-- add_foreign_key("vod_reviews", "matches")
+   -> 0.0042s
+-- add_foreign_key("vod_reviews", "organizations")
+   -> 0.0043s
+-- add_foreign_key("vod_reviews", "users", {column: "reviewer_id"})
+   -> 0.0032s
+-- add_foreign_key("vod_timestamps", "players", {column: "target_player_id"})
+   -> 0.0100s
+-- add_foreign_key("vod_timestamps", "users", {column: "created_by_id"})
+   -> 0.0063s
+-- add_foreign_key("vod_timestamps", "vod_reviews")
+   -> 0.0060s
+DEPRECATION WARNING: swagger_root= is deprecated and will be removed from rswag-specs 3.0 (use openapi_root= instead) (called from block in <top (required)> at /home/bullet/PROJETOS/prostaff-api/spec/swagger_helper.rb:7)
+DEPRECATION WARNING: swagger_docs= is deprecated and will be removed from rswag-specs 3.0 (use openapi_specs= instead) (called from block in <top (required)> at /home/bullet/PROJETOS/prostaff-api/spec/swagger_helper.rb:10)
+DEPRECATION WARNING: swagger_format= is deprecated and will be removed from rswag-specs 3.0 (use openapi_format= instead) (called from block in <top (required)> at /home/bullet/PROJETOS/prostaff-api/spec/swagger_helper.rb:231)
+
+Randomized with seed 8674
+....................2026-08-22T21:19:22.787Z pid=364035 tid=7rmr INFO: Sidekiq 7.3.9 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://localhost:6380/1"}
+....................................................................................SyncMatchJob: Starting sync for BR1_NOTFOUND (force_update: false)
+SyncMatchJob: FATAL ERROR in get_match_details: RiotApiService::NotFoundError - Match not found
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:188:in 'block in RSpec::Mocks::MessageExpectation#and_raise'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:797:in 'block in RSpec::Mocks::Implementation#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:796:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:796:in 'RSpec::Mocks::Implementation#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:654:in 'RSpec::Mocks::MessageExpectation::ImplementationDetails#invoke_incrementing_actual_calls_by'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:482:in 'RSpec::Mocks::MessageExpectation::ImplementationDetails#invoke'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/proxy.rb:206:in 'RSpec::Mocks::Proxy#message_received'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/method_double.rb:98:in 'RSpec::Mocks::MethodDouble#proxy_method_invoked'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/verifying_proxy.rb:161:in 'RSpec::Mocks::VerifyingMethodDouble#proxy_method_invoked'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/method_double.rb:74:in 'block (2 levels) in define_proxy_method'
+/home/bullet/PROJETOS/prostaff-api/app/modules/matches/jobs/sync_match_job.rb:22:in 'Matches::SyncMatchJob#perform'
+/home/bullet/PROJETOS/prostaff-api/spec/modules/matches/jobs/sync_match_job_spec.rb:213:in 'block (5 levels) in <top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-expectations-3.13.5/lib/rspec/matchers/built_in/raise_error.rb:63:in 'RSpec::Matchers::BuiltIn::RaiseError#matches?'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-expectations-3.13.5/lib/rspec/matchers/built_in/raise_error.rb:85:in 'RSpec::Matchers::BuiltIn::RaiseError#does_not_match?'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-expectations-3.13.5/lib/rspec/expectations/handler.rb:89:in 'RSpec::Expectations::NegativeExpectationHandler.does_not_match?'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-expectations-3.13.5/lib/rspec/expectations/handler.rb:78:in 'block in RSpec::Expectations::NegativeExpectationHandler.handle_matcher'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-expectations-3.13.5/lib/rspec/expectations/handler.rb:26:in 'RSpec::Expectations::ExpectationHelper.with_matcher'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-expectations-3.13.5/lib/rspec/expectations/handler.rb:75:in 'RSpec::Expectations::NegativeExpectationHandler.handle_matcher'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-expectations-3.13.5/lib/rspec/expectations/expectation_target.rb:78:in 'RSpec::Expectations::ExpectationTarget::InstanceMethods#not_to'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-expectations-3.13.5/lib/rspec/expectations/expectation_target.rb:144:in 'RSpec::Expectations::BlockExpectationTarget#not_to'
+/home/bullet/PROJETOS/prostaff-api/spec/modules/matches/jobs/sync_match_job_spec.rb:214:in 'block (4 levels) in <top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:626:in 'block in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-rails-8.0.4/lib/rspec/rails/adapters.rb:75:in 'block (2 levels) in <module:MinitestLifecycleAdapter>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'BasicObject#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'RSpec::Core::Example#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:390:in 'RSpec::Core::Hooks::AroundHook#execute_with'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:628:in 'block (2 levels) in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/webmock-3.25.1/lib/webmock/rspec.rb:39:in 'block (2 levels) in <top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'BasicObject#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'RSpec::Core::Example#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:390:in 'RSpec::Core::Hooks::AroundHook#execute_with'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:628:in 'block (2 levels) in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:629:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:649:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:45:in 'RSpec::Core::Runner.invoke'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/exe/rspec:4:in '<top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/bin/rspec:25:in 'Kernel#load'
+/home/bullet/.rbenv/versions/3.4.8/bin/rspec:25:in '<top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:59:in 'Kernel.load'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:59:in 'Bundler::CLI::Exec#kernel_load'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:23:in 'Bundler::CLI::Exec#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:452:in 'Bundler::CLI#exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/command.rb:28:in 'Bundler::Thor::Command#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/invocation.rb:127:in 'Bundler::Thor::Invocation#invoke_command'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor.rb:538:in 'Bundler::Thor.dispatch'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:35:in 'Bundler::CLI.dispatch'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/base.rb:584:in 'Bundler::Thor::Base::ClassMethods#start'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:29:in 'Bundler::CLI.start'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/bundler-2.6.9/exe/bundle:28:in 'block in <top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/friendly_errors.rb:117:in 'Bundler.with_friendly_errors'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/bundler-2.6.9/exe/bundle:20:in '<top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/bin/bundle:25:in 'Kernel#load'
+/home/bullet/.rbenv/versions/3.4.8/bin/bundle:25:in '<main>'
+.SyncMatchJob: Starting sync for BR1_NOTFOUND (force_update: false)
+SyncMatchJob: FATAL ERROR in get_match_details: RiotApiService::NotFoundError - Match not found
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:188:in 'block in RSpec::Mocks::MessageExpectation#and_raise'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:797:in 'block in RSpec::Mocks::Implementation#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:796:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:796:in 'RSpec::Mocks::Implementation#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:654:in 'RSpec::Mocks::MessageExpectation::ImplementationDetails#invoke_incrementing_actual_calls_by'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/message_expectation.rb:482:in 'RSpec::Mocks::MessageExpectation::ImplementationDetails#invoke'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/proxy.rb:206:in 'RSpec::Mocks::Proxy#message_received'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/method_double.rb:98:in 'RSpec::Mocks::MethodDouble#proxy_method_invoked'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/verifying_proxy.rb:161:in 'RSpec::Mocks::VerifyingMethodDouble#proxy_method_invoked'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-mocks-3.13.5/lib/rspec/mocks/method_double.rb:74:in 'block (2 levels) in define_proxy_method'
+/home/bullet/PROJETOS/prostaff-api/app/modules/matches/jobs/sync_match_job.rb:22:in 'Matches::SyncMatchJob#perform'
+/home/bullet/PROJETOS/prostaff-api/spec/modules/matches/jobs/sync_match_job_spec.rb:218:in 'block (4 levels) in <top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:626:in 'block in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-rails-8.0.4/lib/rspec/rails/adapters.rb:75:in 'block (2 levels) in <module:MinitestLifecycleAdapter>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'BasicObject#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'RSpec::Core::Example#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:390:in 'RSpec::Core::Hooks::AroundHook#execute_with'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:628:in 'block (2 levels) in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/webmock-3.25.1/lib/webmock/rspec.rb:39:in 'block (2 levels) in <top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'BasicObject#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'RSpec::Core::Example#instance_exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:390:in 'RSpec::Core::Hooks::AroundHook#execute_with'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:628:in 'block (2 levels) in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:629:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:649:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'Array#map'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:45:in 'RSpec::Core::Runner.invoke'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/exe/rspec:4:in '<top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/bin/rspec:25:in 'Kernel#load'
+/home/bullet/.rbenv/versions/3.4.8/bin/rspec:25:in '<top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:59:in 'Kernel.load'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:59:in 'Bundler::CLI::Exec#kernel_load'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:23:in 'Bundler::CLI::Exec#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:452:in 'Bundler::CLI#exec'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/command.rb:28:in 'Bundler::Thor::Command#run'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/invocation.rb:127:in 'Bundler::Thor::Invocation#invoke_command'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor.rb:538:in 'Bundler::Thor.dispatch'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:35:in 'Bundler::CLI.dispatch'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/base.rb:584:in 'Bundler::Thor::Base::ClassMethods#start'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:29:in 'Bundler::CLI.start'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/bundler-2.6.9/exe/bundle:28:in 'block in <top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/friendly_errors.rb:117:in 'Bundler.with_friendly_errors'
+/home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/bundler-2.6.9/exe/bundle:20:in '<top (required)>'
+/home/bullet/.rbenv/versions/3.4.8/bin/bundle:25:in 'Kernel#load'
+/home/bullet/.rbenv/versions/3.4.8/bin/bundle:25:in '<main>'
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match exists but needs update, updating...
+SyncMatchJob: Match and stats updated
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match record created
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match record created
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match record created
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match record created
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match record created
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match record created
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match record created
+.SyncMatchJob: Starting sync for BR1_12345678 (force_update: false)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match already exists and is up to date
+..SyncMatchJob: Starting sync for BR1_12345678 (force_update: true)
+SyncMatchJob: Match data fetched
+SyncMatchJob: Match exists but needs update, updating...
+SyncMatchJob: Match and stats updated
+...................................................................................................................................................F..............................................................................................................................................WARNING: Using `expect { }.not_to raise_error(SpecificErrorClass)` risks false positives, since literally any other error would cause the expectation to pass, including those raised by Ruby (e.g. `NoMethodError`, `NameError` and `ArgumentError`), meaning the code you are intending to test may not even get reached. Instead consider using `expect { }.not_to raise_error` or `expect { }.to raise_error(DifferentSpecificErrorClass)`. This message can be suppressed by setting: `RSpec::Expectations.configuration.on_potential_false_positives = :nothing`. Called from /home/bullet/PROJETOS/prostaff-api/spec/configuration/horizontal_scaling_spec.rb:21:in 'block (3 levels) in <top (required)>'.
+...............................................................................................................FFFFFF........................................................................................................................................................................FFFFFFFFFFF.........................................................................................................................................................................................................................................................................................................................................*.*......*..................................................................................................................................................................................................................................................................................................................................................................................................................F...F....................................................................................................................................................FFFFFFFFFFFFF.........................................................................................................................F...........................................................................................................................................................................................................................................................................................................................................................FFFF.................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................FFFF......................................................................................................................................................................................................................................................................................................................................................................................................................F..................................................................................................................................................................................................................................
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) ProMatchPolicy for a coach can import matches
+     # Temporarily skipped with xit
+     # ./spec/policies/pro_match_policy_spec.rb:44
+
+  2) ProMatchPolicy for an admin cannot import matches
+     # Temporarily skipped with xit
+     # ./spec/policies/pro_match_policy_spec.rb:58
+
+  3) ProMatchPolicy for a viewer cannot import matches
+     # Temporarily skipped with xit
+     # ./spec/policies/pro_match_policy_spec.rb:72
+
+Failures:
+
+  1) Players API /api/v1/players/{id} get player found returns a 200 response
+     Failure/Error:
+       raise UnexpectedResponse,
+             "Expected response body to match schema: #{errors.join("\n")}\n" \
+             "Response body: #{JSON.pretty_generate(JSON.parse(body))}"
+
+     Rswag::Specs::UnexpectedResponse:
+       Expected response body to match schema: The property '#/data/player' did not contain a required property of 'id' in schema 2ffbcc8f-ba0f-5d5b-a1e3-6043e935ee06#
+       The property '#/data/player' did not contain a required property of 'summoner_name' in schema 2ffbcc8f-ba0f-5d5b-a1e3-6043e935ee06#
+       The property '#/data/player' did not contain a required property of 'role' in schema 2ffbcc8f-ba0f-5d5b-a1e3-6043e935ee06#
+       The property '#/data/player' did not contain a required property of 'status' in schema 2ffbcc8f-ba0f-5d5b-a1e3-6043e935ee06#
+       Response body: {
+         "data": {
+           "player": {
+             "player": {
+               "id": "bb8ae103-9f5a-48e0-abd0-6ca17bcc5818",
+               "active_contract": null,
+               "age": 28,
+               "avatar_url": null,
+               "birth_date": "1997-10-07",
+               "contract_status": "No contract",
+               "country": "BR",
+               "created_at": "2026-08-22T21:19:31.920Z",
+               "current_rank": "Grandmaster IV (22 LP)",
+               "deleted_at": null,
+               "flex_queue_lp": null,
+               "flex_queue_rank": null,
+               "flex_queue_tier": null,
+               "instagram_handle": null,
+               "jersey_number": 90,
+               "kick_url": null,
+               "last_login_at": null,
+               "last_sync_at": null,
+               "line": "main",
+               "main_champions": [],
+               "needs_sync": true,
+               "notes": null,
+               "organization": {
+                 "id": "c4e2e6ef-b75b-4d01-99c8-210c56019d64",
+                 "created_at": "2026-08-22T21:19:31.911Z",
+                 "enabled_lines": [
+                   "main"
+                 ],
+                 "features": {
+                   "can_access_scrims": true,
+                   "can_access_competitive_data": true,
+                   "can_access_predictive_analytics": true,
+                   "available_features": [
+                     "vod_reviews",
+                     "champion_pools",
+                     "schedules",
+                     "scrims",
+                     "draft_analysis",
+                     "team_composition",
+                     "opponent_database",
+                     "competitive_data",
+                     "predictive_analytics",
+                     "meta_analysis",
+                     "patch_impact",
+                     "player_form_tracking",
+                     "contracts_basic",
+                     "contracts_full",
+                     "budget_tracker",
+                     "salary_summary",
+                     "export"
+                   ],
+                   "available_data_sources": [
+                     "soloq",
+                     "scrims",
+                     "official_competitive",
+                     "international"
+                   ],
+                   "available_analytics": [
+                     "basic",
+                     "advanced",
+                     "predictive",
+                     "meta_analysis"
+                   ]
+                 },
+                 "limits": {
+                   "max_players": 50,
+                   "max_matches_per_month": null,
+                   "current_players": 1,
+                   "current_monthly_matches": 0,
+                   "players_remaining": 49,
+                   "matches_remaining": null
+                 },
+                 "logo_url": null,
+                 "name": "Evil Geniuses 351",
+                 "region": "NA",
+                 "region_display": "North America",
+                 "settings": {},
+                 "slug": "evil-geniuses-351",
+                 "statistics": {
+                   "total_players": 1,
+                   "active_players": 1,
+                   "total_matches": 0,
+                   "recent_matches": 0,
+                   "total_users": 1
+                 },
+                 "subscription_display": "Free (Trial)",
+                 "subscription_plan": "free",
+                 "subscription_status": "trial",
+                 "team_tag": null,
+                 "tier": "tier_1_professional",
+                 "tier_display": "Tier 1 professional",
+                 "trial_expires_at": "2026-09-05T21:19:31.911Z",
+                 "trial_info": {
+                   "on_trial": true,
+                   "trial_expired": false,
+                   "days_remaining": 14,
+                   "has_active_access": true
+                 },
+                 "trial_started_at": "2026-08-22T21:19:31.911Z",
+                 "updated_at": "2026-08-22T21:19:31.911Z"
+               },
+               "peak_rank": "No peak recorded",
+               "peak_season": null,
+               "peak_tier": null,
+               "player_access_enabled": false,
+               "player_email": null,
+               "professional_name": null,
+               "profile_icon_id": null,
+               "real_name": "Elsa King",
+               "removed_reason": null,
+               "riot_puuid": null,
+               "riot_summoner_id": null,
+               "role": "mid",
+               "social_links": {},
+               "solo_queue_losses": 478,
+               "solo_queue_lp": 22,
+               "solo_queue_rank": "IV",
+               "solo_queue_tier": "GRANDMASTER",
+               "solo_queue_wins": 306,
+               "status": "active",
+               "summoner_name": "f0rest",
+               "sync_status": null,
+               "twitch_channel": null,
+               "twitter_handle": null,
+               "updated_at": "2026-08-22T21:19:31.920Z",
+               "win_rate": 39.0
+             }
+           },
+           "oe_stats": null,
+           "oe_history_count": 0
+         }
+       }
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rswag-specs-2.16.0/lib/rswag/specs/response_validator.rb:70:in 'Rswag::Specs::ResponseValidator#validate_body!'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rswag-specs-2.16.0/lib/rswag/specs/response_validator.rb:20:in 'Rswag::Specs::ResponseValidator#validate!'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rswag-specs-2.16.0/lib/rswag/specs/example_helpers.rb:30:in 'Rswag::Specs::ExampleHelpers#assert_response_matches_metadata'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rswag-specs-2.16.0/lib/rswag/specs/example_group_helpers.rb:144:in 'block in Rswag::Specs::ExampleGroupHelpers#run_test!'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:626:in 'block in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-rails-8.0.4/lib/rspec/rails/adapters.rb:75:in 'block (2 levels) in <module:MinitestLifecycleAdapter>'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'BasicObject#instance_exec'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'RSpec::Core::Example#instance_exec'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:390:in 'RSpec::Core::Hooks::AroundHook#execute_with'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:628:in 'block (2 levels) in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/webmock-3.25.1/lib/webmock/rspec.rb:39:in 'block (2 levels) in <top (required)>'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'BasicObject#instance_exec'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'RSpec::Core::Example#instance_exec'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:390:in 'RSpec::Core::Hooks::AroundHook#execute_with'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:628:in 'block (2 levels) in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:629:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:649:in 'Array#map'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'Array#map'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:45:in 'RSpec::Core::Runner.invoke'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/exe/rspec:4:in '<top (required)>'
+     # /home/bullet/.rbenv/versions/3.4.8/bin/rspec:25:in 'Kernel#load'
+     # /home/bullet/.rbenv/versions/3.4.8/bin/rspec:25:in '<top (required)>'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:59:in 'Kernel.load'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:59:in 'Bundler::CLI::Exec#kernel_load'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:23:in 'Bundler::CLI::Exec#run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:452:in 'Bundler::CLI#exec'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/command.rb:28:in 'Bundler::Thor::Command#run'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/invocation.rb:127:in 'Bundler::Thor::Invocation#invoke_command'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor.rb:538:in 'Bundler::Thor.dispatch'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:35:in 'Bundler::CLI.dispatch'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/base.rb:584:in 'Bundler::Thor::Base::ClassMethods#start'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:29:in 'Bundler::CLI.start'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/bundler-2.6.9/exe/bundle:28:in 'block in <top (required)>'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/friendly_errors.rb:117:in 'Bundler.with_friendly_errors'
+     # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/bundler-2.6.9/exe/bundle:20:in '<top (required)>'
+     # /home/bullet/.rbenv/versions/3.4.8/bin/bundle:25:in 'Kernel#load'
+     # /home/bullet/.rbenv/versions/3.4.8/bin/bundle:25:in '<main>'
+     # 
+     #   Showing full backtrace because every line was filtered out.
+     #   See docs for RSpec::Configuration#backtrace_exclusion_patterns and
+     #   RSpec::Configuration#backtrace_inclusion_patterns for more information.
+
+  2) DiscordDmService.notify_new_invite when bot webhook is not configured skips without raising
+     Failure/Error: create(:user, :admin, organization: target_org, discord_user_id: 'test-discord-uid-1')
+
+     ActiveRecord::RecordInvalid:
+       Validation failed: Discord user must be a valid Discord user ID (17–20 digits)
+     # ./spec/services/discord_dm_service_spec.rb:16:in 'block (2 levels) in <top (required)>'
+
+  3) DiscordDmService.notify_new_invite when bot webhook is configured sends a DM to target org admins and does not raise
+     Failure/Error: create(:user, :admin, organization: target_org, discord_user_id: 'test-discord-uid-1')
+
+     ActiveRecord::RecordInvalid:
+       Validation failed: Discord user must be a valid Discord user ID (17–20 digits)
+     # ./spec/services/discord_dm_service_spec.rb:16:in 'block (2 levels) in <top (required)>'
+
+  4) DiscordDmService.notify_new_invite when bot webhook is configured posts to the bot webhook endpoint
+     Failure/Error: create(:user, :admin, organization: target_org, discord_user_id: 'test-discord-uid-1')
+
+     ActiveRecord::RecordInvalid:
+       Validation failed: Discord user must be a valid Discord user ID (17–20 digits)
+     # ./spec/services/discord_dm_service_spec.rb:16:in 'block (2 levels) in <top (required)>'
+
+  5) DiscordDmService.notify_new_invite when bot webhook call fails does not raise (rescues internally)
+     Failure/Error: create(:user, :admin, organization: target_org, discord_user_id: 'test-discord-uid-1')
+
+     ActiveRecord::RecordInvalid:
+       Validation failed: Discord user must be a valid Discord user ID (17–20 digits)
+     # ./spec/services/discord_dm_service_spec.rb:16:in 'block (2 levels) in <top (required)>'
+
+  6) DiscordDmService.notify_accepted when bot webhook is configured does not raise
+     Failure/Error: create(:user, :admin, organization: target_org, discord_user_id: 'test-discord-uid-1')
+
+     ActiveRecord::RecordInvalid:
+       Validation failed: Discord user must be a valid Discord user ID (17–20 digits)
+     # ./spec/services/discord_dm_service_spec.rb:16:in 'block (2 levels) in <top (required)>'
+
+  7) DiscordDmService.notify_declined when bot webhook is configured does not raise
+     Failure/Error: create(:user, :admin, organization: target_org, discord_user_id: 'test-discord-uid-1')
+
+     ActiveRecord::RecordInvalid:
+       Validation failed: Discord user must be a valid Discord user ID (17–20 digits)
+     # ./spec/services/discord_dm_service_spec.rb:16:in 'block (2 levels) in <top (required)>'
+
+  8) DraftAnalyzer.call returns synergy_scores as a hash
+     Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+     RedisClient::CannotConnectError:
+       Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+     # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+     # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+     # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+     # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+     # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+     # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+     # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+     # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+     # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:25:in 'block (3 levels) in <top (required)>'
+     # ------------------
+     # --- Caused by: ---
+     # Errno::ECONNREFUSED:
+     #   Connection refused - connect(2) for 127.0.0.1:6380
+     #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  9) DraftAnalyzer.call returns counter_scores as a hash
+     Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+     RedisClient::CannotConnectError:
+       Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+     # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+     # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+     # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+     # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+     # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+     # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+     # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+     # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+     # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:29:in 'block (3 levels) in <top (required)>'
+     # ------------------
+     # --- Caused by: ---
+     # Errno::ECONNREFUSED:
+     #   Connection refused - connect(2) for 127.0.0.1:6380
+     #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  10) DraftAnalyzer.call has synergy pairs for all intra-team combinations
+      Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:34:in 'block (3 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  11) DraftAnalyzer.call has counter pairs for all cross-team matchups
+      Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:39:in 'block (3 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  12) DraftAnalyzer.call does not return suggested_picks for a full 5v5 draft
+      Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:47:in 'block (3 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  13) DraftAnalyzer.call returns win_probability between 0 and 1
+      Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:17:in 'block (3 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  14) DraftAnalyzer.call sets low_sample based on confidence threshold
+      Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:43:in 'block (3 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  15) DraftAnalyzer.call returns a Result struct
+      Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:13:in 'block (3 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  16) DraftAnalyzer.call returns confidence between 0 and 1
+      Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:21:in 'block (3 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  17) DraftAnalyzer.call when team_a has 4 picks returns top-3 suggested picks
+      Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:60:in 'block (4 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  18) DraftAnalyzer.call when team_a has 4 picks does not suggest already picked champions
+      Failure/Error: open_until = Sidekiq.redis { |r| r.call('GET', CIRCUIT_OPEN_UNTIL_KEY).to_i }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'MlServiceClient.check_circuit!'
+      # ./app/modules/ai_intelligence/services/ml_service_client.rb:73:in 'MlServiceClient.post'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:40:in 'MlDraftService#call'
+      # ./app/modules/ai_intelligence/services/ml_draft_service.rb:28:in 'MlDraftService.call'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:17:in 'DraftAnalyzer#analyze'
+      # ./app/modules/ai_intelligence/services/draft_analyzer.rb:10:in 'DraftAnalyzer.call'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:10:in 'block (3 levels) in <top (required)>'
+      # ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:66:in 'block (4 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/ai_intelligence/services/ml_service_client.rb:108:in 'block in MlServiceClient.check_circuit!'
+
+  19) ContractBonus metric_key validation is valid with a known metric key
+      Failure/Error: expect(bonus).to be_valid
+        expected #<ContractBonus id: nil, contract_id: "ee9a963b-6ae9-43c6-a891-ea62ffc60b35", organization_id: "7a9686f7-f1e4-4a86-a601-ca0e311f5beb", bonus_type: "performance", trigger: "Win rate >= 60% during the split", amount: 0.2e4, currency: "BRL", status: "pending", achieved_at: nil, paid_at: nil, notes: nil, created_at: nil, updated_at: nil, metric_key: "win_rate", comparator: nil, threshold: nil, evaluation_window: nil, window_start: nil, window_end: nil> to be valid, but got errors: Comparator is required when metric_key is set, Threshold is required when metric_key is set
+      # ./spec/models/contract_bonus_spec.rb:51:in 'block (3 levels) in <top (required)>'
+
+  20) ContractBonus metric_key validation accepts all keys declared in Goals::MetricRegistry
+      Failure/Error: expect(bonus).to be_valid, "expected registry key #{key} to be valid on ContractBonus"
+        expected registry key kda_ratio to be valid on ContractBonus
+      # ./spec/models/contract_bonus_spec.rb:63:in 'block (4 levels) in <top (required)>'
+      # ./spec/models/contract_bonus_spec.rb:61:in 'Hash#each_key'
+      # ./spec/models/contract_bonus_spec.rb:61:in 'block (3 levels) in <top (required)>'
+
+  21) CircuitBreakerService closed state (normal operation) increments failure count and re-raises on exception
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  22) CircuitBreakerService closed state (normal operation) executes the block and returns its value
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  23) CircuitBreakerService closed state (normal operation) resets failure count after a success
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  24) CircuitBreakerService closed state (normal operation) opens the circuit after reaching the failure threshold
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  25) CircuitBreakerService open state (tripped) includes the service name in the error message
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  26) CircuitBreakerService open state (tripped) raises CircuitOpenError without calling the block
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  27) CircuitBreakerService CircuitOpenError is a subclass of StandardError
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  28) CircuitBreakerService half-open state (recovery window) resets failures key on a successful probe
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  29) CircuitBreakerService half-open state (recovery window) re-opens the circuit when the probe fails
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  30) CircuitBreakerService half-open state (recovery window) closes the circuit on a successful probe
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  31) CircuitBreakerService half-open state (recovery window) allows the probe request through
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  32) CircuitBreakerService half-open state (recovery window) updates opened_at when re-opening from half-open
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  33) CircuitBreakerService.call delegates to a new instance
+      Failure/Error: r.call('DEL', "circuit_breaker:#{service_name}:failures")
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+      # ./spec/services/circuit_breaker_service_spec.rb:10:in 'block (2 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./spec/services/circuit_breaker_service_spec.rb:11:in 'block (3 levels) in <top (required)>'
+
+  34) Players API GET /api/v1/players/:id returns the player
+      Failure/Error: expect(json_response[:data][:player][:id]).to eq(player.id)
+
+        expected: "9b155cfb-dec6-4cc6-9021-727d6f7ff553"
+             got: nil
+
+        (compared using ==)
+      # ./spec/requests/api/v1/players_spec.rb:110:in 'block (3 levels) in <top (required)>'
+
+  35) POST /api/v1/ai/draft/analyze authenticated Tier 1 org returns top_counters as array
+      Failure/Error: expect(data['top_counters']).to be_an(Array)
+
+      NoMethodError:
+        undefined method '[]' for nil
+      # ./spec/requests/ai/draft_spec.rb:44:in 'block (3 levels) in <top (required)>'
+
+  36) POST /api/v1/ai/draft/analyze authenticated Tier 1 org returns win_probability between 0 and 1
+      Failure/Error: expect(data['win_probability']).to be_between(0.0, 1.0)
+
+      NoMethodError:
+        undefined method '[]' for nil
+      # ./spec/requests/ai/draft_spec.rb:32:in 'block (3 levels) in <top (required)>'
+
+  37) POST /api/v1/ai/draft/analyze authenticated Tier 1 org returns 200 with correct schema
+      Failure/Error: expect(response).to have_http_status(:ok)
+        expected the response to have status code :ok (200) but it was :internal_server_error (500)
+      # ./spec/requests/ai/draft_spec.rb:20:in 'block (3 levels) in <top (required)>'
+
+  38) POST /api/v1/ai/draft/analyze authenticated Tier 1 org returns top_synergies as array
+      Failure/Error: expect(data['top_synergies']).to be_an(Array)
+
+      NoMethodError:
+        undefined method '[]' for nil
+      # ./spec/requests/ai/draft_spec.rb:38:in 'block (3 levels) in <top (required)>'
+
+  39) Scouting::SyncGcdJob#perform when scraper returns data for a league persists the correct player_external_name
+      Failure/Error:
+        MarketRegistration
+          .where(solo_queue_id: nil, tag_enriched: false)
+          .where(solo_queue_id_override: [nil, ''])
+          .find_each { |reg| Scouting::EnrichNullSoloQueueJob.perform_async(reg.id) }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'block in Scouting::SyncGcdJob#enqueue_null_enrichment'
+      # ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'Scouting::SyncGcdJob#enqueue_null_enrichment'
+      # ./app/modules/scouting/jobs/sync_gcd_job.rb:29:in 'Scouting::SyncGcdJob#perform'
+      # ./spec/jobs/scouting/sync_gcd_job_spec.rb:65:in 'block (4 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'block in Scouting::SyncGcdJob#enqueue_null_enrichment'
+
+  40) Scouting::SyncGcdJob#perform when scraper returns data for a league upserts records into market_registrations without raising
+      Failure/Error: expect { described_class.new.perform }.not_to raise_error
+
+        expected no Exception, got #<RedisClient::CannotConnectError: Connection refused - connect(2) for 127.0.0.1:6380> with backtrace:
+          # ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'block in Scouting::SyncGcdJob#enqueue_null_enrichment'
+          # ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'Scouting::SyncGcdJob#enqueue_null_enrichment'
+          # ./app/modules/scouting/jobs/sync_gcd_job.rb:29:in 'Scouting::SyncGcdJob#perform'
+          # ./spec/jobs/scouting/sync_gcd_job_spec.rb:56:in 'block (5 levels) in <top (required)>'
+          # ./spec/jobs/scouting/sync_gcd_job_spec.rb:56:in 'block (4 levels) in <top (required)>'
+      # ./spec/jobs/scouting/sync_gcd_job_spec.rb:56:in 'block (4 levels) in <top (required)>'
+
+  41) Scouting::SyncGcdJob#perform when scraper returns data for a league creates MarketRegistration records for returned players
+      Failure/Error:
+        MarketRegistration
+          .where(solo_queue_id: nil, tag_enriched: false)
+          .where(solo_queue_id_override: [nil, ''])
+          .find_each { |reg| Scouting::EnrichNullSoloQueueJob.perform_async(reg.id) }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'block in Scouting::SyncGcdJob#enqueue_null_enrichment'
+      # ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'Scouting::SyncGcdJob#enqueue_null_enrichment'
+      # ./app/modules/scouting/jobs/sync_gcd_job.rb:29:in 'Scouting::SyncGcdJob#perform'
+      # ./spec/jobs/scouting/sync_gcd_job_spec.rb:60:in 'block (5 levels) in <top (required)>'
+      # ./spec/jobs/scouting/sync_gcd_job_spec.rb:61:in 'block (4 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'block in Scouting::SyncGcdJob#enqueue_null_enrichment'
+
+  42) Scouting::SyncGcdJob#perform when scraper returns data for a league idempotently upserts on a second run without duplicating records
+      Failure/Error:
+        MarketRegistration
+          .where(solo_queue_id: nil, tag_enriched: false)
+          .where(solo_queue_id_override: [nil, ''])
+          .find_each { |reg| Scouting::EnrichNullSoloQueueJob.perform_async(reg.id) }
+
+      RedisClient::CannotConnectError:
+        Connection refused - connect(2) for 127.0.0.1:6380 (redis://localhost:6380/1)
+      # ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'block in Scouting::SyncGcdJob#enqueue_null_enrichment'
+      # ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'Scouting::SyncGcdJob#enqueue_null_enrichment'
+      # ./app/modules/scouting/jobs/sync_gcd_job.rb:29:in 'Scouting::SyncGcdJob#perform'
+      # ./spec/jobs/scouting/sync_gcd_job_spec.rb:71:in 'block (4 levels) in <top (required)>'
+      # ------------------
+      # --- Caused by: ---
+      # Errno::ECONNREFUSED:
+      #   Connection refused - connect(2) for 127.0.0.1:6380
+      #   ./app/modules/scouting/jobs/sync_gcd_job.rb:98:in 'block in Scouting::SyncGcdJob#enqueue_null_enrichment'
+
+  43) Rosters API /api/v1/rosters/hire/{scouting_target_id} post player hired returns a 201 response
+      Failure/Error:
+        raise UnexpectedResponse,
+          "Expected response code '#{response.code}' to match '#{expected}'\n" \
+            "Response body: #{response.body}"
+
+      Rswag::Specs::UnexpectedResponse:
+        Expected response code '422' to match '201'
+        Response body: {"error":{"code":"ROSTER_HIRE_ERROR","message":"unknown attribute 'contract_start_date' for Player."}}
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rswag-specs-2.16.0/lib/rswag/specs/response_validator.rb:28:in 'Rswag::Specs::ResponseValidator#validate_code!'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rswag-specs-2.16.0/lib/rswag/specs/response_validator.rb:18:in 'Rswag::Specs::ResponseValidator#validate!'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rswag-specs-2.16.0/lib/rswag/specs/example_helpers.rb:30:in 'Rswag::Specs::ExampleHelpers#assert_response_matches_metadata'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rswag-specs-2.16.0/lib/rswag/specs/example_group_helpers.rb:144:in 'block in Rswag::Specs::ExampleGroupHelpers#run_test!'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:263:in 'BasicObject#instance_exec'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:263:in 'block in RSpec::Core::Example#run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:511:in 'block in RSpec::Core::Example#with_around_and_singleton_context_hooks'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:468:in 'block in RSpec::Core::Example#with_around_example_hooks'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:486:in 'block in RSpec::Core::Hooks::HookCollections#run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:626:in 'block in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-rails-8.0.4/lib/rspec/rails/adapters.rb:75:in 'block (2 levels) in <module:MinitestLifecycleAdapter>'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'BasicObject#instance_exec'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'RSpec::Core::Example#instance_exec'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:390:in 'RSpec::Core::Hooks::AroundHook#execute_with'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:628:in 'block (2 levels) in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/webmock-3.25.1/lib/webmock/rspec.rb:39:in 'block (2 levels) in <top (required)>'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'BasicObject#instance_exec'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:457:in 'RSpec::Core::Example#instance_exec'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:390:in 'RSpec::Core::Hooks::AroundHook#execute_with'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:628:in 'block (2 levels) in RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:352:in 'RSpec::Core::Example::Procsy#call'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:629:in 'RSpec::Core::Hooks::HookCollections#run_around_example_hooks_for'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/hooks.rb:486:in 'RSpec::Core::Hooks::HookCollections#run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:468:in 'RSpec::Core::Example#with_around_example_hooks'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:511:in 'RSpec::Core::Example#with_around_and_singleton_context_hooks'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example.rb:259:in 'RSpec::Core::Example#run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:653:in 'block in RSpec::Core::ExampleGroup.run_examples'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:649:in 'Array#map'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:649:in 'RSpec::Core::ExampleGroup.run_examples'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:614:in 'RSpec::Core::ExampleGroup.run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'block in RSpec::Core::ExampleGroup.run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'Array#map'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/example_group.rb:615:in 'RSpec::Core::ExampleGroup.run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'block (3 levels) in RSpec::Core::Runner#run_specs'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'Array#map'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:121:in 'block (2 levels) in RSpec::Core::Runner#run_specs'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/configuration.rb:2097:in 'RSpec::Core::Configuration#with_suite_hooks'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:116:in 'block in RSpec::Core::Runner#run_specs'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/reporter.rb:74:in 'RSpec::Core::Reporter#report'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:115:in 'RSpec::Core::Runner#run_specs'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:89:in 'RSpec::Core::Runner#run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:71:in 'RSpec::Core::Runner.run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/lib/rspec/core/runner.rb:45:in 'RSpec::Core::Runner.invoke'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/rspec-core-3.13.5/exe/rspec:4:in '<top (required)>'
+      # /home/bullet/.rbenv/versions/3.4.8/bin/rspec:25:in 'Kernel#load'
+      # /home/bullet/.rbenv/versions/3.4.8/bin/rspec:25:in '<top (required)>'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:59:in 'Kernel.load'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:59:in 'Bundler::CLI::Exec#kernel_load'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli/exec.rb:23:in 'Bundler::CLI::Exec#run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:452:in 'Bundler::CLI#exec'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/command.rb:28:in 'Bundler::Thor::Command#run'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/invocation.rb:127:in 'Bundler::Thor::Invocation#invoke_command'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor.rb:538:in 'Bundler::Thor.dispatch'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:35:in 'Bundler::CLI.dispatch'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/vendor/thor/lib/thor/base.rb:584:in 'Bundler::Thor::Base::ClassMethods#start'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/cli.rb:29:in 'Bundler::CLI.start'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/bundler-2.6.9/exe/bundle:28:in 'block in <top (required)>'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/3.4.0/bundler/friendly_errors.rb:117:in 'Bundler.with_friendly_errors'
+      # /home/bullet/.rbenv/versions/3.4.8/lib/ruby/gems/3.4.0/gems/bundler-2.6.9/exe/bundle:20:in '<top (required)>'
+      # /home/bullet/.rbenv/versions/3.4.8/bin/bundle:25:in 'Kernel#load'
+      # /home/bullet/.rbenv/versions/3.4.8/bin/bundle:25:in '<main>'
+      # 
+      #   Showing full backtrace because every line was filtered out.
+      #   See docs for RSpec::Configuration#backtrace_exclusion_patterns and
+      #   RSpec::Configuration#backtrace_inclusion_patterns for more information.
+
+Top 10 slowest examples (28.03 seconds, 14.9% of total time):
+  PerformanceAnalyticsService#calculate_performance_data with 100 matches returns win_rate within [0, 100]
+    5.16 seconds ./spec/modules/analytics/services/performance_analytics_service_spec.rb:337
+  PerformanceAnalyticsService#calculate_performance_data with 100 matches returns avg_kda >= 0 with all data
+    4.7 seconds ./spec/modules/analytics/services/performance_analytics_service_spec.rb:342
+  PerformanceAnalyticsService#calculate_performance_data with 100 matches returns total_matches == 100
+    4.62 seconds ./spec/modules/analytics/services/performance_analytics_service_spec.rb:332
+  Scouting::SyncGcdJob#perform when the scraper is unavailable for one league logs a warning for the unavailable league
+    3.03 seconds ./spec/jobs/scouting/sync_gcd_job_spec.rb:121
+  Scouting::SyncGcdJob#perform when the scraper is unavailable for one league does not raise and isolates the error to the failing league
+    3.03 seconds ./spec/jobs/scouting/sync_gcd_job_spec.rb:117
+  PerformanceAnalyticsService#calculate_performance_data team overview invariants returns avg_deaths_per_game >= 0
+    1.86 seconds ./spec/modules/analytics/services/performance_analytics_service_spec.rb:136
+  PerformanceAnalyticsService#calculate_performance_data team overview invariants returns avg_kda >= 0
+    1.74 seconds ./spec/modules/analytics/services/performance_analytics_service_spec.rb:126
+  PerformanceAnalyticsService#calculate_performance_data team overview invariants returns win_rate == 70.0 with 7 wins out of 10
+    1.4 seconds ./spec/modules/analytics/services/performance_analytics_service_spec.rb:121
+  PerformanceAnalyticsService#calculate_performance_data team overview invariants returns total_matches == 10
+    1.27 seconds ./spec/modules/analytics/services/performance_analytics_service_spec.rb:146
+  PerformanceAnalyticsService#calculate_performance_data team overview invariants returns avg_assists_per_game >= 0
+    1.23 seconds ./spec/modules/analytics/services/performance_analytics_service_spec.rb:141
+
+Top 10 slowest example groups:
+  PerformanceAnalyticsService
+    0.86268 seconds average (29.33 seconds / 34 examples) ./spec/modules/analytics/services/performance_analytics_service_spec.rb:5
+  Scouting::SyncGcdJob
+    0.62195 seconds average (6.22 seconds / 10 examples) ./spec/jobs/scouting/sync_gcd_job_spec.rb:5
+  PlayerMatchStatSerializer
+    0.59914 seconds average (8.39 seconds / 14 examples) ./spec/serializers/player_match_stat_serializer_spec.rb:5
+  Analytics Domain Assertions
+    0.53483 seconds average (8.02 seconds / 15 examples) ./spec/requests/api/v1/analytics/domain_assertions_spec.rb:12
+  Analytics::Laning
+    0.18879 seconds average (3.02 seconds / 16 examples) ./spec/requests/api/v1/analytics/laning_spec.rb:5
+  Riot Data API
+    0.17445 seconds average (2.79 seconds / 16 examples) ./spec/integration/riot_data_spec.rb:5
+  VOD Timestamps API
+    0.16164 seconds average (2.1 seconds / 13 examples) ./spec/requests/api/v1/vod_timestamps_spec.rb:5
+  DraftSuggester
+    0.14403 seconds average (1.3 seconds / 9 examples) ./spec/modules/ai_intelligence/services/draft_suggester_spec.rb:5
+  BracketGeneratorService
+    0.13038 seconds average (1.17 seconds / 9 examples) ./spec/modules/tournaments/services/bracket_generator_service_spec.rb:5
+  Analytics::Teamfights
+    0.12984 seconds average (2.08 seconds / 16 examples) ./spec/requests/api/v1/analytics/teamfights_spec.rb:5
+
+Finished in 3 minutes 8.7 seconds (files took 18.05 seconds to load)
+3330 examples, 43 failures, 3 pending
+
+Failed examples:
+
+rspec ./spec/integration/players_spec.rb:115 # Players API /api/v1/players/{id} get player found returns a 200 response
+rspec ./spec/services/discord_dm_service_spec.rb:49 # DiscordDmService.notify_new_invite when bot webhook is not configured skips without raising
+rspec ./spec/services/discord_dm_service_spec.rb:34 # DiscordDmService.notify_new_invite when bot webhook is configured sends a DM to target org admins and does not raise
+rspec ./spec/services/discord_dm_service_spec.rb:38 # DiscordDmService.notify_new_invite when bot webhook is configured posts to the bot webhook endpoint
+rspec ./spec/services/discord_dm_service_spec.rb:60 # DiscordDmService.notify_new_invite when bot webhook call fails does not raise (rescues internally)
+rspec ./spec/services/discord_dm_service_spec.rb:73 # DiscordDmService.notify_accepted when bot webhook is configured does not raise
+rspec ./spec/services/discord_dm_service_spec.rb:86 # DiscordDmService.notify_declined when bot webhook is configured does not raise
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:24 # DraftAnalyzer.call returns synergy_scores as a hash
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:28 # DraftAnalyzer.call returns counter_scores as a hash
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:32 # DraftAnalyzer.call has synergy pairs for all intra-team combinations
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:37 # DraftAnalyzer.call has counter pairs for all cross-team matchups
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:46 # DraftAnalyzer.call does not return suggested_picks for a full 5v5 draft
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:16 # DraftAnalyzer.call returns win_probability between 0 and 1
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:42 # DraftAnalyzer.call sets low_sample based on confidence threshold
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:12 # DraftAnalyzer.call returns a Result struct
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:20 # DraftAnalyzer.call returns confidence between 0 and 1
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:59 # DraftAnalyzer.call when team_a has 4 picks returns top-3 suggested picks
+rspec ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:64 # DraftAnalyzer.call when team_a has 4 picks does not suggest already picked champions
+rspec ./spec/models/contract_bonus_spec.rb:49 # ContractBonus metric_key validation is valid with a known metric key
+rspec ./spec/models/contract_bonus_spec.rb:60 # ContractBonus metric_key validation accepts all keys declared in Goals::MetricRegistry
+rspec ./spec/services/circuit_breaker_service_spec.rb:43 # CircuitBreakerService closed state (normal operation) increments failure count and re-raises on exception
+rspec ./spec/services/circuit_breaker_service_spec.rb:25 # CircuitBreakerService closed state (normal operation) executes the block and returns its value
+rspec ./spec/services/circuit_breaker_service_spec.rb:30 # CircuitBreakerService closed state (normal operation) resets failure count after a success
+rspec ./spec/services/circuit_breaker_service_spec.rb:54 # CircuitBreakerService closed state (normal operation) opens the circuit after reaching the failure threshold
+rspec ./spec/services/circuit_breaker_service_spec.rb:85 # CircuitBreakerService open state (tripped) includes the service name in the error message
+rspec ./spec/services/circuit_breaker_service_spec.rb:77 # CircuitBreakerService open state (tripped) raises CircuitOpenError without calling the block
+rspec ./spec/services/circuit_breaker_service_spec.rb:156 # CircuitBreakerService CircuitOpenError is a subclass of StandardError
+rspec ./spec/services/circuit_breaker_service_spec.rb:121 # CircuitBreakerService half-open state (recovery window) resets failures key on a successful probe
+rspec ./spec/services/circuit_breaker_service_spec.rb:128 # CircuitBreakerService half-open state (recovery window) re-opens the circuit when the probe fails
+rspec ./spec/services/circuit_breaker_service_spec.rb:113 # CircuitBreakerService half-open state (recovery window) closes the circuit on a successful probe
+rspec ./spec/services/circuit_breaker_service_spec.rb:108 # CircuitBreakerService half-open state (recovery window) allows the probe request through
+rspec ./spec/services/circuit_breaker_service_spec.rb:137 # CircuitBreakerService half-open state (recovery window) updates opened_at when re-opening from half-open
+rspec ./spec/services/circuit_breaker_service_spec.rb:18 # CircuitBreakerService.call delegates to a new instance
+rspec ./spec/requests/api/v1/players_spec.rb:106 # Players API GET /api/v1/players/:id returns the player
+rspec ./spec/requests/ai/draft_spec.rb:41 # POST /api/v1/ai/draft/analyze authenticated Tier 1 org returns top_counters as array
+rspec ./spec/requests/ai/draft_spec.rb:29 # POST /api/v1/ai/draft/analyze authenticated Tier 1 org returns win_probability between 0 and 1
+rspec ./spec/requests/ai/draft_spec.rb:18 # POST /api/v1/ai/draft/analyze authenticated Tier 1 org returns 200 with correct schema
+rspec ./spec/requests/ai/draft_spec.rb:35 # POST /api/v1/ai/draft/analyze authenticated Tier 1 org returns top_synergies as array
+rspec ./spec/jobs/scouting/sync_gcd_job_spec.rb:64 # Scouting::SyncGcdJob#perform when scraper returns data for a league persists the correct player_external_name
+rspec ./spec/jobs/scouting/sync_gcd_job_spec.rb:55 # Scouting::SyncGcdJob#perform when scraper returns data for a league upserts records into market_registrations without raising
+rspec ./spec/jobs/scouting/sync_gcd_job_spec.rb:59 # Scouting::SyncGcdJob#perform when scraper returns data for a league creates MarketRegistration records for returned players
+rspec ./spec/jobs/scouting/sync_gcd_job_spec.rb:70 # Scouting::SyncGcdJob#perform when scraper returns data for a league idempotently upserts on a second run without duplicating records
+rspec ./spec/integration/rosters_spec.rb:104 # Rosters API /api/v1/rosters/hire/{scouting_target_id} post player hired returns a 201 response
+
+Randomized with seed 8674
+
+Coverage report generated for RSpec to /home/bullet/PROJETOS/prostaff-api/coverage.
+Line Coverage: 58.44% (10159 / 17384)
+Stopped processing SimpleCov as a previous error not related to SimpleCov has been detected

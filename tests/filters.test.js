@@ -248,6 +248,73 @@ describe('rails db:migrate', () => {
     const out = rails.compress('saida qualquer', 'outro-modo');
     assert.match(out, /saida qualquer/);
   });
+
+  // Monta um run de N migrations no formato que o rails imprime
+  const runDe = n => Array.from({ length: n }, (_, i) => {
+    const id = `2024100100000${i}`;
+    return [
+      `== ${id} Migration${i}: migrating ================================`,
+      `-- create_table(:tabela_${i})`,
+      '   -> 0.0100s',
+      `-- add_index(:tabela_${i}, :nome)`,
+      '   -> 0.0050s',
+      `== ${id} Migration${i}: migrated (0.0160s) =======================`,
+    ].join('\n');
+  }).join('\n\n');
+
+  test('run pequeno mantem o DDL inteiro', () => {
+    // Rodar uma ou duas migrations e o caso do dia a dia, e ali o DDL que
+    // rodou e a resposta, nao ruido.
+    const out = rails.compress(runDe(2), 'rails-migrate');
+
+    assert.match(out, /create_table\(:tabela_0\)/);
+    assert.match(out, /add_index\(:tabela_1, :nome\)/);
+    assert.match(out, /RAILS DB:MIGRATE: 2 migrations, 0 erros/);
+  });
+
+  test('run grande colapsa o corpo, mas nao esconde nenhuma migration', () => {
+    // Num banco zerado o prostaff-api roda 138 migrations e imprime 103 KB.
+    // Guardando todo `--` e todo `-> 0.0075s` a compressao dava 5,8%: o filtro
+    // era passthrough justamente onde a janela precisava dele.
+    const out = rails.compress(runDe(20), 'rails-migrate');
+
+    assert.match(out, /RAILS DB:MIGRATE: 20 migrations/);
+    assert.doesNotMatch(out, /create_table/);
+    assert.match(out, /2 linhas de DDL/);
+    assert.strictEqual((out.match(/^\d+ Migration\d+ /gm) || []).length, 20,
+      'colapsar o corpo nao pode sumir com a lista do que rodou');
+  });
+
+  test('a migration que nao terminou mantem o corpo mesmo em run grande', () => {
+    // Sem a linha de "migrated" ela quebrou, e e exatamente a que se quer ver.
+    const quebrada = [
+      runDe(20),
+      '== 20241002000000 MigrationQueQuebra: migrating ===============================',
+      '-- add_column(:players, :kda, :decimal)',
+      'StandardError: An error has occurred, all later migrations canceled',
+    ].join('\n');
+
+    const out = rails.compress(quebrada, 'rails-migrate');
+
+    assert.match(out, /MigrationQueQuebra \(NAO CONCLUIU\)/);
+    assert.match(out, /add_column\(:players, :kda, :decimal\)/);
+    assert.match(out, /\[ERROR\] StandardError/);
+  });
+
+  test('DDL que contem a palavra error nao vira erro', () => {
+    // Uma migration do prostaff-api cria um CHECK com
+    // `type IN ('info', 'error', ...)`. A linha inteira virava "[ERROR]" so
+    // por conter a palavra, e o cabecalho passava a contar erro que nao houve.
+    const out = rails.compress([
+      '== 20241001000001 AddCheck: migrating =========================================',
+      `-- execute("ALTER TABLE notifications ADD CONSTRAINT c CHECK (type IN ('info', 'error'));")`,
+      '   -> 0.0100s',
+      '== 20241001000001 AddCheck: migrated (0.0110s) ================================',
+    ].join('\n'), 'rails-migrate');
+
+    assert.match(out, /0 erros/);
+    assert.doesNotMatch(out, /\[ERROR\]/);
+  });
 });
 
 describe('docker logs', () => {
