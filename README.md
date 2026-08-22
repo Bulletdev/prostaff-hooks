@@ -339,20 +339,29 @@ prostaff-hooks/
 │   └── hooks.json                # registro dos hooks no plugin
 │
 ├── bin/
-│   └── ps-filter.js              # CLI: executa cmd original + aplica filtro
+│   ├── ps-filter.js              # CLI: executa cmd original + aplica filtro
+│   └── ps-domain.js              # CLI: le ou define o dominio da sessao
 │
 ├── lib/
 │   ├── domain-detector.js        # git status -> dominio (modulo isolado p/ testes)
+│   ├── domain-store.js           # dominio da sessao em disco
+│   ├── domains.js                # lista de dominios validos
+│   ├── project.js                # raiz do projeto e versao do Rails pelo lockfile
+│   ├── shell.js                  # quoting de caminho que vira linha de comando
 │   └── filters/
 │       ├── rspec.js              # Failures + summary
 │       ├── brakeman.js           # HIGH/MEDIUM apenas (parse JSON)
 │       ├── rubocop.js            # Agrupado por cop, top 10
+│       ├── bundler_audit.js      # Advisories por gem
 │       ├── docker.js             # Erros + ultimas 30 linhas significativas
-│       └── rails.js              # Migrations executadas + erros
+│       ├── rails.js              # Migrations executadas + erros
+│       └── outcome.js            # Veredito por exit code, nao por texto
 │
-└── skills/
-    └── ps-check/
-        └── SKILL.md              # Skill Claude Code para /ps:check
+└── skills/                       # Comandos /ps: do plugin
+    ├── ps-help/SKILL.md          # /ps:help
+    ├── ps-domain/SKILL.md        # /ps:domain
+    ├── ps-check/SKILL.md         # /ps:check
+    └── ps-full/SKILL.md          # /ps:full
 ```
 
 ---
