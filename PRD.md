@@ -43,15 +43,18 @@ Claude ve: "FAILURES (2):\n  1) PlayersController...\n\nSUMMARY: 45 examples, 2 
 | `bundle exec rubocop` | rubocop.js | 91% |
 | `docker compose logs` | docker.js | 81% |
 | `docker <container> logs` | docker.js | 81% |
-| `rails db:migrate` | rails.js | nao medido |
+| `rails db:migrate` | rails.js | 91% |
 
 Medido com `npm run measure`, contra saida real guardada em `tests/fixtures/`.
 Nao ha taxa unica: a saida comprimida tem tamanho quase constante, entao a
 reducao cresce com o tamanho da saida original. A faixa do rspec vai de uma
-suite pequena com quatro falhas ate uma suite que nao carrega e repete o mesmo
-erro por arquivo de spec.
+suite pequena com quatro falhas (44%) ate uma suite que nao carrega e repete o
+mesmo erro por arquivo de spec (99%), passando pela suite real do projeto, com
+43 falhas em 3330 exemplos (87%).
 
-O `rails db:migrate` fica sem numero ate existir um run real para medir.
+O numero do `rails db:migrate` e de um banco zerado, com 138 migrations. Rodar
+uma migration so nao comprime nada, de proposito: ate cinco migrations o DDL vai
+inteiro, porque ali ele e a resposta e nao ruido.
 
 **Ativacao**: so para sessoes cujo `transcript_path` inclui `prostaff-api`.
 

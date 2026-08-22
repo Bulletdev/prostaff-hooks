@@ -221,7 +221,9 @@ cobrando dois criterios: a reducao nao caiu **e** o sinal sobreviveu.
 |---|---:|---:|---:|
 | rspec, suite nao carrega (203 erros) | 194.551 | 1.604 | 99,2% |
 | rubocop, 61 offenses em 553 arquivos | 17.201 | 1.491 | 91,3% |
+| rails db:migrate, 138 migrations | 103.678 | 9.491 | 90,8% |
 | brakeman, 1 warning HIGH | 2.335 | 214 | 90,8% |
+| rspec, 43 falhas em 3330 exemplos | 129.707 | 16.585 | 87,2% |
 | docker logs, postgres em 222 linhas | 18.851 | 3.631 | 80,7% |
 | rspec, 4 falhas em 40 exemplos | 1.904 | 1.069 | 43,9% |
 
@@ -236,14 +238,17 @@ entao quanto maior a saida original, maior a reducao. Suite pequena que falha em
 quatro exemplos economiza pouco, porque nao havia muito a economizar. O ganho
 aparece onde doi, que e a saida de 190 KB.
 
-**`rails db:migrate` nao esta medido** porque nao consegui um run real (o banco
-nao sobe nesta maquina). Ficou sem numero em vez de com um numero inventado.
-
-> Estes numeros so existem porque a medicao encontrou tres filtros quebrados.
+> Estes numeros so existem porque a medicao encontrou quatro filtros quebrados.
 > Antes dela, o compressor do brakeman entregava 500 caracteres de metadata de
 > scan e escondia o unico warning HIGH do projeto, com otimos 76% de reducao. Um
 > filtro que apaga tudo reduz 100%: e por isso que o teste cobra o sinal junto
 > com a taxa.
+>
+> O `rails db:migrate` era o oposto: guardava toda linha de DDL e todo tempo por
+> operacao, entao num banco zerado reduzia 5,8% - passthrough justamente onde a
+> janela precisava dele. Agora o corpo de cada migration vira contagem quando o
+> run passa de cinco, e a migration que nao concluiu mantem o corpo inteiro,
+> porque e a que se quer ver.
 
 <details>
 <summary><kbd>▶ Exemplos de output comprimido</kbd></summary>
