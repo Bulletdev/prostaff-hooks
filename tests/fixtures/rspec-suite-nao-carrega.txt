@@ -1,0 +1,3481 @@
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/channels/application_cable/connection_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/channels/application_cable/connection_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/channels/direct_message_channel_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/channels/direct_message_channel_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/channels/draft_channel_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/channels/draft_channel_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/channels/scrim_chat_channel_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/channels/scrim_chat_channel_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/channels/team_channel_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/channels/team_channel_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/channels/tournament_channel_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/channels/tournament_channel_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/configuration/horizontal_scaling_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/configuration/horizontal_scaling_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/admin_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/admin_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/analytics_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/analytics_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/authentication_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/authentication_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/competitive_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/competitive_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/constants_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/constants_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/integration/dashboard_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/dashboard_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/matches_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/matches_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/messages_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/messages_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/notifications_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/notifications_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/players_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/players_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/profile_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/profile_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/riot_data_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/riot_data_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/riot_integration_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/riot_integration_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/rosters_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/rosters_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/schedules_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/schedules_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/scouting_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/scouting_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/integration/scrims_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/scrims_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/strategy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/strategy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/support_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/support_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/team_goals_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/team_goals_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/team_members_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/team_members_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/integration/vod_reviews_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/swagger_helper.rb:3:in '<top (required)>'
+# ./spec/integration/vod_reviews_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/analyze_vod_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/analyze_vod_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/audit_log_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/audit_log_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/cleanup_expired_tokens_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/cleanup_expired_tokens_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/discord_scrim_message_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/discord_scrim_message_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/goals/evaluate_goals_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/goals/evaluate_goals_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/index_document_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/index_document_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/jobs/inhouse_check_in_deadline_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/inhouse_check_in_deadline_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/manager/evaluate_bonuses_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/manager/evaluate_bonuses_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/ml_health_check_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/ml_health_check_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/remove_document_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/remove_document_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/riot_api_ping_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/riot_api_ping_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/rolling_auc_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/rolling_auc_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/scouting/sync_gcd_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/scouting/sync_gcd_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/scrim_result_reminder_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/scrim_result_reminder_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/status_snapshot_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/status_snapshot_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/jobs/sync_player_from_riot_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/jobs/sync_player_from_riot_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/audit_log_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/audit_log_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/competitive_match_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/competitive_match_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/models/concerns/upgradeable_password_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/concerns/upgradeable_password_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/contract_bonus_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/contract_bonus_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/goal_check_in_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/goal_check_in_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/inhouse_queue_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/inhouse_queue_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/inhouse_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/inhouse_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/market_registration_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/market_registration_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/match_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/match_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/message_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/message_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/notification_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/notification_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/organization_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/organization_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/password_reset_token_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/password_reset_token_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/player_match_stat_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/player_match_stat_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/models/player_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/player_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/roster_membership_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/roster_membership_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/saved_build_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/saved_build_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/schedule_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/schedule_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/scrim_message_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/scrim_message_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/scrim_result_report_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/scrim_result_report_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/scrim_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/scrim_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/team_goal_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/team_goal_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/token_blacklist_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/token_blacklist_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/user_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/user_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/vod_review_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/vod_review_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/models/vod_timestamp_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/models/vod_timestamp_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/modules/ai_intelligence/controllers/recommend_controller_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/ai_intelligence/controllers/recommend_controller_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/ai_intelligence/services/ai_recommendation_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/ai_intelligence/services/ai_recommendation_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/ai_intelligence/services/champion_matrix_builder_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/ai_intelligence/services/champion_matrix_builder_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/ai_intelligence/services/champion_vector_builder_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/ai_intelligence/services/champion_vector_builder_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/ai_intelligence/services/counter_calculator_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/ai_intelligence/services/counter_calculator_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/ai_intelligence/services/draft_analyzer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/ai_intelligence/services/draft_suggester_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/ai_intelligence/services/draft_suggester_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/ai_intelligence/services/synergy_calculator_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/ai_intelligence/services/synergy_calculator_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/ai_intelligence/services/win_probability_calculator_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/ai_intelligence/services/win_probability_calculator_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/analytics/services/performance_analytics_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/analytics/services/performance_analytics_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/competitive/jobs/sync_scraper_matches_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/competitive/jobs/sync_scraper_matches_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/modules/competitive/services/draft_comparator_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/competitive/services/draft_comparator_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/competitive/services/pandascore_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/competitive/services/pandascore_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/competitive/services/scraper_importer_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/competitive/services/scraper_importer_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/competitive/utilities/draft_analyzer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/competitive/utilities/draft_analyzer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/controllers/contracts_controller_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/controllers/contracts_controller_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/controllers/expenses_controller_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/controllers/expenses_controller_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/jobs/contract_expiry_alert_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/jobs/contract_expiry_alert_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/models/contract_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/models/contract_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/models/expense_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/models/expense_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/policies/contract_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/policies/contract_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/policies/expense_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/policies/expense_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/modules/manager/serializers/player_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/serializers/player_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/services/burn_rate_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/services/burn_rate_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/services/contract_renewal_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/services/contract_renewal_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/manager/services/salary_summary_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/manager/services/salary_summary_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/matches/jobs/import_player_matches_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/matches/jobs/import_player_matches_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/matches/jobs/sync_match_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/matches/jobs/sync_match_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/matchmaking/services/match_suggestion_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/matchmaking/services/match_suggestion_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/meta_intelligence/jobs/sync_champion_patch_stats_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/meta_intelligence/jobs/sync_champion_patch_stats_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/riot_integration/services/data_dragon_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/riot_integration/services/data_dragon_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/scouting/jobs/sync_scouting_target_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/scouting/jobs/sync_scouting_target_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/scouting/services/performance_aggregator_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/scouting/services/performance_aggregator_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/modules/scrims/services/scrim_analytics_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/scrims/services/scrim_analytics_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/support/jobs/ticket_notification_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/support/jobs/ticket_notification_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/support/services/chatbot_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/support/services/chatbot_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/tournaments/jobs/tournament_walkover_job_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/tournaments/jobs/tournament_walkover_job_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/tournaments/models/tournament_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/tournaments/models/tournament_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/tournaments/services/bracket_generator_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/tournaments/services/bracket_generator_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/tournaments/services/bracket_progression_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/tournaments/services/bracket_progression_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/modules/tournaments/services/match_confirmation_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/modules/tournaments/services/match_confirmation_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/draft_plan_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/draft_plan_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/feedback_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/feedback_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/inhouse_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/inhouse_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/inhouse_queue_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/inhouse_queue_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/policies/match_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/match_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/player_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/player_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/pro_match_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/pro_match_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/schedule_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/schedule_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/scouting_target_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/scouting_target_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/tactical_board_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/tactical_board_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/team_goal_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/team_goal_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/vod_review_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/vod_review_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/policies/vod_timestamp_policy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/policies/vod_timestamp_policy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/queries/match_filter_query_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/queries/match_filter_query_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/ai/draft_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/ai/draft_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/scouting/regions_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/scouting/regions_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/requests/api/v1/admin/organizations_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/admin/organizations_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/analytics/competitive_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/analytics/competitive_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/analytics/domain_assertions_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/analytics/domain_assertions_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/analytics/kda_trend_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/analytics/kda_trend_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/analytics/laning_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/analytics/laning_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/analytics/objectives_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/analytics/objectives_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/analytics/teamfights_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/analytics/teamfights_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/analytics/vision_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/analytics/vision_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/auth_boundary_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/auth_boundary_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/auth_missing_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/auth_missing_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/auth_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/auth_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/competitive/draft_comparison_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/competitive/draft_comparison_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/requests/api/v1/competitive/pro_matches_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/competitive/pro_matches_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/export_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/export_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/health_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/health_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/inhouses/inhouse_queues_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/inhouses/inhouse_queues_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/inhouses/inhouses_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/inhouses/inhouses_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/matchmaking/availability_windows_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/matchmaking/availability_windows_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/matchmaking/scrim_requests_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/matchmaking/scrim_requests_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/messages_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/messages_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/meta_intelligence_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/meta_intelligence_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/multi_tenancy_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/multi_tenancy_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/notifications_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/notifications_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/organizations_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/organizations_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/requests/api/v1/players_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/players_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/profile_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/profile_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/schedules_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/schedules_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/scrims/lobby_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/scrims/lobby_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/scrims/scrims_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/scrims/scrims_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/search_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/search_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/team_goals_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/team_goals_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/tier_authorization_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/tier_authorization_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/tournaments/tournament_matches_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/tournaments/tournament_matches_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/tournaments/tournaments_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/tournaments/tournaments_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/vod_reviews_analyze_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/vod_reviews_analyze_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/api/v1/vod_reviews_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/vod_reviews_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/requests/api/v1/vod_timestamps_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/api/v1/vod_timestamps_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/requests/internal/organizations_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/requests/internal/organizations_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/availability_window_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/availability_window_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/champion_pool_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/champion_pool_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/competitive_match_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/competitive_match_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/draft_comparison_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/draft_comparison_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/draft_plan_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/draft_plan_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/match_report_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/match_report_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/match_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/match_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/notification_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/notification_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/organization_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/organization_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/player_match_stat_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/player_match_stat_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/serializers/player_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/player_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/pro_match_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/pro_match_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/saved_build_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/saved_build_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/schedule_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/schedule_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/scouting_target_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/scouting_target_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/scrim_opponent_team_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/scrim_opponent_team_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/scrim_request_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/scrim_request_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/scrim_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/scrim_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/tactical_board_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/tactical_board_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/team_goal_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/team_goal_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/tournament_match_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/tournament_match_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/tournament_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/tournament_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/serializers/tournament_team_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/tournament_team_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/user_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/user_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/vod_review_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/vod_review_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/serializers/vod_timestamp_serializer_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/serializers/vod_timestamp_serializer_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/authentication/password_hasher_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/authentication/password_hasher_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/circuit_breaker_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/circuit_breaker_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/discord_dm_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/discord_dm_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/discord_webhook_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/discord_webhook_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/events/event_publisher_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/events/event_publisher_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/goals/metric_resolver_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/goals/metric_resolver_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/jwt_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/jwt_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/riot_api_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/riot_api_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: already initialized constant RSWAG_GENERATE
+/home/bullet/PROJETOS/prostaff-api/spec/rails_helper.rb:21: warning: previous definition of RSWAG_GENERATE was here
+
+An error occurred while loading ./spec/services/s3_upload_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/s3_upload_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/stats_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/stats_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+An error occurred while loading ./spec/services/true_skill_service_spec.rb.
+Failure/Error: ActiveRecord::Migration.maintain_test_schema!
+
+ActiveRecord::DatabaseConnectionError:
+  There is an issue connecting to your database with your username/password, username: prostaff.
+
+  Please check your database configuration to ensure the username/password are valid.
+# ./spec/rails_helper.rb:26:in '<top (required)>'
+# ./spec/services/true_skill_service_spec.rb:3:in '<top (required)>'
+# ------------------
+# --- Caused by: ---
+# PG::ConnectionBad:
+#   connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "prostaff"
+#   ./spec/rails_helper.rb:26:in '<top (required)>'
+
+
+Top 0 slowest examples (0 seconds, 0.0% of total time):
+
+Finished in 0.00008 seconds (files took 46.64 seconds to load)
+0 examples, 0 failures, 203 errors occurred outside of examples
+
+Coverage report generated for RSpec to /home/bullet/PROJETOS/prostaff-api/coverage.
+Line Coverage: 0.25% (72 / 28419)
+Stopped processing SimpleCov as a previous error not related to SimpleCov has been detected

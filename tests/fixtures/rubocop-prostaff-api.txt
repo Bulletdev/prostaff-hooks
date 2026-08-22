@@ -1,0 +1,190 @@
+Inspecting 553 files
+....................................................................................................................................................................................................................................................CC......................................................................................................................................................................................................................................................CCCC..CC........CC.CC...C.........................C....C.....
+
+Offenses:
+
+app/modules/scouting/controllers/market_registrations_controller.rb:73:19: C: [Correctable] Layout/MultilineMethodCallIndentation: Align .for_region with MarketRegistration on line 72.
+                  .for_region(params[:region])
+                  ^^^^^^^^^^^
+app/modules/scouting/controllers/market_registrations_controller.rb:74:19: C: [Correctable] Layout/MultilineMethodCallIndentation: Align .expiring_before with MarketRegistration on line 72.
+                  .expiring_before(params[:expiring_before])
+                  ^^^^^^^^^^^^^^^^
+app/modules/scouting/controllers/market_registrations_controller.rb:75:19: C: [Correctable] Layout/MultilineMethodCallIndentation: Align .search_query with MarketRegistration on line 72.
+                  .search_query(params[:q])
+                  ^^^^^^^^^^^^^
+app/modules/scouting/controllers/market_registrations_controller.rb:76:34: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+        scope = scope.free_agents      if params[:free_agents_only] == 'true'
+                                 ^^^^^
+app/modules/scouting/controllers/players_controller.rb:227:9: C: [Correctable] Style/IfUnlessModifier: Favor modifier unless usage when having a single-line body. Another good alternative is the usage of control flow &&/||.
+        unless player
+        ^^^^^^
+db/migrate/20260606100000_create_contracts.rb:28:27: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.jsonb   :metadata,              default: {}
+                          ^^^^^^^^^^^^^
+db/migrate/20260606100000_create_contracts.rb:35:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_contracts_organization'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100000_create_contracts.rb:37:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_contracts_player'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100000_create_contracts.rb:39:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_contracts_created_by'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100000_create_contracts.rb:41:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_contracts_updated_by'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100000_create_contracts.rb:43:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_contracts_renewed_from'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100100_create_contract_bonuses.rb:22:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_contract_bonuses_contract'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100100_create_contract_bonuses.rb:24:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_contract_bonuses_organization'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100200_create_budget_allocations.rb:17:25: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.string  :status,       default: 'active'
+                        ^^^^^^
+db/migrate/20260606100200_create_budget_allocations.rb:23:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_budget_allocs_organization'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100200_create_budget_allocations.rb:25:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_budget_allocs_created_by'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100300_create_expenses.rb:6:31: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.uuid :organization_id,      null: false
+                              ^^^^^
+db/migrate/20260606100300_create_expenses.rb:8:29: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.uuid :created_by_id,        null: false
+                            ^^^^^^^
+db/migrate/20260606100300_create_expenses.rb:22:28: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.boolean :recurring,      default: false
+                           ^^^^^
+db/migrate/20260606100300_create_expenses.rb:29:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_expenses_organization'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100300_create_expenses.rb:31:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_expenses_budget_allocation'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100300_create_expenses.rb:33:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_expenses_created_by'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100300_create_expenses.rb:35:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_expenses_approved_by'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260606100300_create_expenses.rb:37:21: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                    name: 'fk_expenses_player'
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100000_add_roster_intelligence_fields_to_players.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+class AddRosterIntelligenceFieldsToPlayers < ActiveRecord::Migration[7.1]
+^
+db/migrate/20260613100000_add_roster_intelligence_fields_to_players.rb:3:56: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+    add_column :players, :residency, :string, comment: "Import slot classification: resident | non_resident | na_resident | americas_resident | native_resident. See Constants::Player::RESIDENCIES."
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100000_add_roster_intelligence_fields_to_players.rb:4:58: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+    add_column :players, :player_type, :string, default: "player", null: false, comment: "Record type: player | coach | analyst | manager"
+                                                         ^^^^^^^^
+db/migrate/20260613100000_add_roster_intelligence_fields_to_players.rb:4:90: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+    add_column :players, :player_type, :string, default: "player", null: false, comment: "Record type: player | coach | analyst | manager"
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100000_add_roster_intelligence_fields_to_players.rb:5:57: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+    add_column :players, :staff_role, :string, comment: "Coaching staff function when player_type != player (e.g. head_coach, assistant_coach, analyst)"
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+class CreatePlayerRankSnapshots < ActiveRecord::Migration[7.1]
+^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:5:53: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+      t.string  :queue_type,  null: false, default: "RANKED_SOLO_5x5",
+                                                    ^^^^^^^^^^^^^^^^^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:6:17: C: [Correctable] Layout/HashAlignment: Align the keys of a hash literal if they span more than one line.
+                comment: "Riot queue type: RANKED_SOLO_5x5 | RANKED_FLEX_SR"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:6:26: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+                comment: "Riot queue type: RANKED_SOLO_5x5 | RANKED_FLEX_SR"
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:7:40: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+      t.string  :tier,        comment: "e.g. GRANDMASTER, CHALLENGER, MASTER"
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:8:40: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+      t.string  :rank,        comment: "e.g. I, II, III, IV (null for apex tiers)"
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:12:53: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+      t.date    :recorded_on, null: false, comment: "Date the snapshot was taken (one per player per queue per day)"
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:17:39: C: [Correctable] Style/SymbolArray: Use %i or %I for an array of symbols.
+    add_index :player_rank_snapshots, [:player_id, :queue_type, :recorded_on],
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:19:21: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+              name: "idx_player_rank_snapshots_unique"
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260613100100_create_player_rank_snapshots.rb:20:39: C: [Correctable] Style/SymbolArray: Use %i or %I for an array of symbols.
+    add_index :player_rank_snapshots, [:player_id, :recorded_on]
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+db/migrate/20260617001658_create_vod_analysis_jobs.rb:5:63: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+    create_table :vod_analysis_jobs, id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+                                                              ^^^^^^^^^^^^^^^^^^^
+db/migrate/20260620000001_create_staff_members.rb:19:25: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.string :country,         limit: 2
+                        ^^^^^^^^
+db/migrate/20260621000002_create_goal_check_ins.rb:10:28: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.string     :source,          null: false  # auto | manual
+                           ^^^^^^^^^
+db/migrate/20260621000002_create_goal_check_ins.rb:10:49: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.string     :source,          null: false  # auto | manual
+                                                ^
+db/migrate/20260621000003_create_roster_memberships.rb:12:27: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.date   :joined_at,       null: false
+                          ^^^^^^
+db/migrate/20260621100000_drop_roster_memberships.rb:12:27: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+      t.date   :joined_at,       null: false
+                          ^^^^^^
+scripts/cleanup_pentest_players.rb:2:1: C: [Correctable] Layout/EmptyLineAfterMagicComment: Add an empty line after magic comments.
+#
+^
+scripts/cleanup_pentest_players.rb:30:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+puts "=== Pentest Player Cleanup ==="
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/cleanup_pentest_players.rb:32:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+puts ""
+     ^^
+scripts/cleanup_pentest_players.rb:34:36: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+condition = PENTEST_PATTERNS.map { "summoner_name ILIKE ?" }.join(' OR ')
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+scripts/cleanup_pentest_players.rb:43:8: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+  puts "No pentest players found."
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/cleanup_pentest_players.rb:48:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+puts ""
+     ^^
+scripts/cleanup_pentest_players.rb:60:10: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+    puts "  Active contract:"
+         ^^^^^^^^^^^^^^^^^^^^
+scripts/cleanup_pentest_players.rb:65:10: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+    puts "    => Contract will be destroyed (dependent: :destroy on Player)"
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/cleanup_pentest_players.rb:67:10: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+    puts "  Active contract: [none]"
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/cleanup_pentest_players.rb:71:6: C: [Correctable] Style/NumericPredicate: Use all_contracts.count.positive? instead of all_contracts.count > 0.
+  if all_contracts.count > 0
+     ^^^^^^^^^^^^^^^^^^^^^^^
+scripts/cleanup_pentest_players.rb:71:20: C: [Correctable] Style/CollectionQuerying: Use any? instead.
+  if all_contracts.count > 0
+                   ^^^^^^^^^
+scripts/cleanup_pentest_players.rb:78:8: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+  puts ""
+       ^^
+scripts/cleanup_pentest_players.rb:82:8: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+  puts "Proceeding with deletion..."
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/cleanup_pentest_players.rb:83:8: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+  puts ""
+       ^^
+scripts/cleanup_pentest_players.rb:97:8: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+  puts ""
+       ^^
+scripts/fix_summoner_name_prefixes.rb:34:26: C: [Correctable] Style/RedundantArgument: Argument ' ' is redundant because it is implied by default.
+  words = game_name.split(' ')
+                         ^^^^^
+
+553 files inspected, 61 offenses detected, 61 offenses autocorrectable

@@ -26,7 +26,8 @@
 ║  Comprime output de CLI, injeta contexto de dominio e gerencia modo de       ║
 ║  trabalho - exclusivo para sessoes no repositorio prostaff-api.              ║
 ║                                                                              ║
-║  reducao estimada, ainda nao medida: rspec ~85%, brakeman ~90%, rubocop ~80% ║
+║  reducao medida contra saida real: rspec 99%, rubocop 91%, brakeman 91%      ║
+║  reproduza com `npm run measure`; os numeros sao testados, não estimativa    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -177,7 +178,7 @@ os comandos `/ps:` nao existem, porque dependem do plugin.
 ║                      ║  → ativa so em sessoes prostaff-api                    ║
 ╠══════════════════════╬════════════════════════════════════════════════════════╣
 ║  (removido)          ║  UserPromptSubmit nao existe mais: o TUI intercepta    ║
-║                      ║  /ps: antes do hook. Virou skill de plugin.           ║
+║                      ║  /ps: antes do hook. Virou skill de plugin.            ║
 ╚══════════════════════╩════════════════════════════════════════════════════════╝
 ```
 
@@ -194,21 +195,55 @@ os comandos `/ps:` nao existem, porque dependem do plugin.
 ║  COMANDO ORIGINAL             ║  FILTRO       ║  OUTPUT                      ║
 ╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
 ║  bundle exec rspec            ║  rspec.js     ║  Failures + summary apenas   ║
-║  rspec                        ║               ║  ~85% reducao                ║
+║  rspec                        ║               ║                              ║
 ╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
 ║  brakeman                     ║  brakeman.js  ║  HIGH/MEDIUM apenas          ║
-║  (injeta -f json auto)        ║               ║  ~90% reducao                ║
+║  (injeta -f json -q auto)     ║               ║                              ║
 ╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
 ║  bundle exec rubocop          ║  rubocop.js   ║  Agrupado por cop, top 10    ║
-║  rubocop                      ║               ║  ~80% reducao                ║
+║  rubocop                      ║               ║                              ║
 ╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
 ║  docker compose logs          ║  docker.js    ║  Erros + ultimas 30 linhas   ║
-║  docker <container> logs      ║               ║  ~70% reducao                ║
+║  docker <container> logs      ║               ║                              ║
 ╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
 ║  rails db:migrate             ║  rails.js     ║  Migrations + erros apenas   ║
-║  bundle exec rails db:migrate ║               ║  ~60% reducao                ║
+║  bundle exec rails db:migrate ║               ║                              ║
 ╚═══════════════════════════════╩═══════════════╩══════════════════════════════╝
 ```
+
+### Reducao medida
+
+`npm run measure` roda os filtros contra saida real, guardada em
+`tests/fixtures/`, e imprime esta tabela. Os mesmos cenarios rodam no `npm test`,
+cobrando dois criterios: a reducao nao caiu **e** o sinal sobreviveu.
+
+| cenario | antes | depois | reducao |
+|---|---:|---:|---:|
+| rspec, suite nao carrega (203 erros) | 194.551 | 1.604 | 99,2% |
+| rubocop, 61 offenses em 553 arquivos | 17.201 | 1.491 | 91,3% |
+| brakeman, 1 warning HIGH | 2.335 | 214 | 90,8% |
+| docker logs, postgres em 222 linhas | 18.851 | 3.631 | 80,7% |
+| rspec, 4 falhas em 40 exemplos | 1.904 | 1.069 | 43,9% |
+
+Caracteres, nao tokens. Capturado contra
+[prostaff-api](https://github.com/Bulletdev/prostaff-api) com RuboCop 1.81,
+Brakeman 8.0 e RSpec 3.13; a proveniencia de cada arquivo esta em
+`tests/fixtures/PROVENIENCIA.md`.
+
+**Nao ha um numero unico, e a ultima linha e a mais honesta.** A reducao depende
+de quanto a ferramenta fala: a saida comprimida tem tamanho quase constante,
+entao quanto maior a saida original, maior a reducao. Suite pequena que falha em
+quatro exemplos economiza pouco, porque nao havia muito a economizar. O ganho
+aparece onde doi, que e a saida de 190 KB.
+
+**`rails db:migrate` nao esta medido** porque nao consegui um run real (o banco
+nao sobe nesta maquina). Ficou sem numero em vez de com um numero inventado.
+
+> Estes numeros so existem porque a medicao encontrou tres filtros quebrados.
+> Antes dela, o compressor do brakeman entregava 500 caracteres de metadata de
+> scan e escondia o unico warning HIGH do projeto, com otimos 76% de reducao. Um
+> filtro que apaga tudo reduz 100%: e por isso que o teste cobra o sinal junto
+> com a taxa.
 
 <details>
 <summary><kbd>▶ Exemplos de output comprimido</kbd></summary>

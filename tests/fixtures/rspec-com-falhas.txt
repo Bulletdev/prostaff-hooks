@@ -1,0 +1,65 @@
+...............FF*....................FF
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) Contract aguarda regra da liga
+     # regra ainda nao publicada
+     Failure/Error: expect(1).to eq(2)
+
+       expected: 2
+            got: 1
+
+       (compared using ==)
+     # ./spec/contract_spec.rb:18:in 'block (2 levels) in <top (required)>'
+
+Failures:
+
+  1) Contract bloqueia renovacao vencida
+     Failure/Error: raise ArgumentError, 'contrato sem data de termino'
+
+     ArgumentError:
+       contrato sem data de termino
+     # ./spec/contract_spec.rb:9:in 'block (2 levels) in <top (required)>'
+
+  2) Contract notifica o empresario
+     Failure/Error: expect({ status: 'pendente' }).to eq({ status: 'enviado' })
+
+       expected: {status: "enviado"}
+            got: {status: "pendente"}
+
+       (compared using ==)
+
+       Diff:
+       @@ -1 +1 @@
+       -:status => "enviado",
+       +:status => "pendente",
+     # ./spec/contract_spec.rb:13:in 'block (2 levels) in <top (required)>'
+
+  3) Roster rejeita elenco acima do limite
+     Failure/Error: expect([1, 2, 3, 4, 5, 6].size).to eq(5)
+
+       expected: 5
+            got: 6
+
+       (compared using ==)
+     # ./spec/roster_spec.rb:9:in 'block (2 levels) in <top (required)>'
+
+  4) Roster calcula a media de KDA do elenco
+     Failure/Error: expect(3.4).to eq(4.1)
+
+       expected: 4.1
+            got: 3.4
+
+       (compared using ==)
+     # ./spec/roster_spec.rb:13:in 'block (2 levels) in <top (required)>'
+
+Finished in 0.02452 seconds (files took 0.08874 seconds to load)
+40 examples, 4 failures, 1 pending
+
+Failed examples:
+
+rspec ./spec/contract_spec.rb:8 # Contract bloqueia renovacao vencida
+rspec ./spec/contract_spec.rb:12 # Contract notifica o empresario
+rspec ./spec/roster_spec.rb:8 # Roster rejeita elenco acima do limite
+rspec ./spec/roster_spec.rb:12 # Roster calcula a media de KDA do elenco
+

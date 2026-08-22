@@ -1,0 +1,294 @@
+{
+  "scan_info": {
+    "app_path": "/home/bullet/PROJETOS/prostaff-api",
+    "rails_version": "7.2.3.1",
+    "security_warnings": 1,
+    "start_time": "2026-08-22 17:45:34 -0300",
+    "end_time": "2026-08-22 17:45:39 -0300",
+    "duration": 4.68010844,
+    "checks_performed": [
+      "BasicAuth",
+      "BasicAuthTimingAttack",
+      "CSRFTokenForgeryCVE",
+      "ContentTag",
+      "CookieSerialization",
+      "CreateWith",
+      "CrossSiteScripting",
+      "DefaultRoutes",
+      "Deserialize",
+      "DetailedExceptions",
+      "DigestDoS",
+      "DynamicFinders",
+      "EOLRails",
+      "EOLRuby",
+      "EscapeFunction",
+      "Evaluation",
+      "Execute",
+      "FileAccess",
+      "FileDisclosure",
+      "FilterSkipping",
+      "ForgerySetting",
+      "HeaderDoS",
+      "I18nXSS",
+      "JRubyXML",
+      "JSONEncoding",
+      "JSONEntityEscape",
+      "JSONParsing",
+      "LinkTo",
+      "LinkToHref",
+      "MailTo",
+      "MassAssignment",
+      "MimeTypeDoS",
+      "ModelAttrAccessible",
+      "ModelAttributes",
+      "ModelSerialize",
+      "NestedAttributes",
+      "NestedAttributesBypass",
+      "NumberToCurrency",
+      "PageCachingCVE",
+      "Pathname",
+      "PermitAttributes",
+      "QuoteTableName",
+      "Ransack",
+      "Redirect",
+      "RegexDoS",
+      "Render",
+      "RenderDoS",
+      "RenderInline",
+      "RenderRCE",
+      "ResponseSplitting",
+      "RouteDoS",
+      "SQL",
+      "SQLCVEs",
+      "SSLVerify",
+      "SafeBufferManipulation",
+      "SanitizeConfigCve",
+      "SanitizeMethods",
+      "SelectTag",
+      "SelectVulnerability",
+      "Send",
+      "SendFile",
+      "SessionManipulation",
+      "SessionSettings",
+      "SimpleFormat",
+      "SingleQuotes",
+      "SkipBeforeFilter",
+      "SprocketsPathTraversal",
+      "StripTags",
+      "SymbolDoSCVE",
+      "TemplateInjection",
+      "TranslateBug",
+      "UnsafeReflection",
+      "UnsafeReflectionMethods",
+      "ValidationRegex",
+      "VerbConfusion",
+      "WeakRSAKey",
+      "WithoutProtection",
+      "XMLDoS",
+      "YAMLParsing"
+    ],
+    "number_of_controllers": 93,
+    "number_of_models": 66,
+    "number_of_templates": 11,
+    "ruby_version": "3.4.8",
+    "brakeman_version": "8.0.4"
+  },
+  "warnings": [
+    {
+      "warning_type": "Unmaintained Dependency",
+      "warning_code": 120,
+      "fingerprint": "d84924377155b41e094acae7404ec2e521629d86f97b0ff628e3d1b263f8101c",
+      "check_name": "EOLRails",
+      "message": "Support for Rails 7.2.3.1 ended on 2026-08-09",
+      "file": "Gemfile.lock",
+      "line": 318,
+      "link": "https://brakemanscanner.org/docs/warning_types/unmaintained_dependency/",
+      "code": null,
+      "render_path": null,
+      "location": null,
+      "user_input": null,
+      "confidence": "High",
+      "cwe_id": [
+        1104
+      ]
+    }
+  ],
+  "ignored_warnings": [
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "24e81fefefbb64613b12709fcc01b3299440f60051390153353a3e7530a27b32",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/modules/manager/controllers/staff_members_controller.rb",
+      "line": 67,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.require(:staff_member).permit(:name, :role, :status, :line, :country, :birth_date, :contract_start_date, :contract_end_date, :contract_id, :twitter_handle, :instagram_handle, :avatar_url, :notes)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Manager::Controllers::StaffMembersController",
+        "method": "staff_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ]
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "2da7e9e25af6f0e0544718f2ff37813f8991b76ebe63b8f621e83402c6232ffd",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/modules/scouting/controllers/players_controller.rb",
+      "line": 564,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.require(:scouting_target).permit(:summoner_name, :real_name, :professional_name, :role, :region, :nationality, :age, :status, :current_team, :current_tier, :current_rank, :current_lp, :peak_tier, :peak_rank, :riot_puuid, :riot_summoner_id, :email, :phone, :discord_username, :twitter_handle, :notes, :availability, :salary_expectations, :performance_trend, :champion_pool => ([]))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Scouting::Controllers::PlayersController",
+        "method": "scouting_target_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ]
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "4e9eb66fae6365a1347b7ceb5de9c3834f80bfac2416c80526b09fc6a66eb4fa",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "config/initializers/pg_type_cache.rb",
+      "line": 59,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.exec_query(\"SELECT\\n  t.oid,\\n  t.typname,\\n  t.typelem,\\n  t.typdelim,\\n  t.typinput,\\n  r.rngsubtype,\\n  t.typtype,\\n  t.typbasetype,\\n  t.typsend,\\n  t.typreceive,\\n  t.typoutput\\nFROM pg_type as t\\nLEFT JOIN pg_range as r ON t.oid = r.rngtypid\\nWHERE t.typname IN (#{type_names.each_with_index.map do\n \"$#{(i + 1)}\"\n end.join(\", \")})\\n\", \"SQL\", type_names)",
+      "render_path": null,
+      "location": null,
+      "user_input": "type_names.each_with_index.map do\n \"$#{(i + 1)}\"\n end.join(\", \")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ]
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "7e6e2d8ffe708bfe786ae5ea4649101f525d6cbfb6997ef3e358c80db29d5e66",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/modules/scouting/controllers/players_controller.rb",
+      "line": 591,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.fetch(:target, {}).permit(:summoner_name, :real_name, :professional_name, :role, :region, :nationality, :age, :status, :current_team, :current_tier, :current_rank, :current_lp, :peak_tier, :peak_rank, :riot_puuid, :riot_summoner_id, :email, :phone, :discord_username, :twitter_handle, :notes, :champion_pool => ([]))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Scouting::Controllers::PlayersController",
+        "method": "target_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ]
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "82553a8da70acefb77b22bab7fb95616b808a9604a23dff455508e0ad77e3107",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/modules/analytics/services/database_metadata_cache_service.rb",
+      "line": 213,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.exec_query(\"SELECT t.oid, t.typname, t.typelem, t.typdelim, t.typinput, r.rngsubtype, t.typtype, t.typbasetype\\nFROM pg_type as t\\nLEFT JOIN pg_range as r ON oid = rngtypid\\nWHERE t.typname IN (#{(Array(type_names) or [\"uuid\", \"text\", \"varchar\", \"int4\", \"int8\", \"bool\", \"timestamp\", \"timestamptz\", \"jsonb\", \"json\", \"numeric\", \"float4\", \"float8\", \"date\", \"interval\"]).map.with_index do\n \"$#{(i + 1)}\"\n end.join(\", \")})\\n\", \"SQL\", (Array(type_names) or [\"uuid\", \"text\", \"varchar\", \"int4\", \"int8\", \"bool\", \"timestamp\", \"timestamptz\", \"jsonb\", \"json\", \"numeric\", \"float4\", \"float8\", \"date\", \"interval\"]))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "DatabaseMetadataCacheService",
+        "method": "self.execute_pg_types_query"
+      },
+      "user_input": "(Array(type_names) or [\"uuid\", \"text\", \"varchar\", \"int4\", \"int8\", \"bool\", \"timestamp\", \"timestamptz\", \"jsonb\", \"json\", \"numeric\", \"float4\", \"float8\", \"date\", \"interval\"]).map.with_index do\n \"$#{(i + 1)}\"\n end.join(\", \")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ]
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "8bf697cde545723f2f3d339a8fc87f1cbb80dccb7cc50ea42243ebde2c0d7883",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/modules/search/services/search_service.rb",
+      "line": 71,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Arel.sql(\"array_position(ARRAY[#{MEILISEARCH_CLIENT.index(model_class.meili_index_name).search(query, :limit => limit, :filter => build_filter(filters))[\"hits\"].map do\n h[\"id\"]\n end.map do\n ActiveRecord::Base.connection.quote(id)\n end.join(\",\")}]::text[], id::text)\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "SearchService",
+        "method": "self.scope"
+      },
+      "user_input": "MEILISEARCH_CLIENT.index(model_class.meili_index_name).search(query, :limit => limit, :filter => build_filter(filters))[\"hits\"].map do\n h[\"id\"]\n end.map do\n ActiveRecord::Base.connection.quote(id)\n end.join(\",\")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ]
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "a53e36aea1309fb0af3b08b9d5403838087ed98264a2a158a98adde5f6d496d3",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/modules/meta_intelligence/controllers/builds_controller.rb",
+      "line": 129,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.require(:build).permit(:champion, :role, :patch_version, :title, :notes, :is_public, :primary_rune_tree, :secondary_rune_tree, :summoner_spell_1, :summoner_spell_2, :trinket, :items => ([]), :item_build_order => ([]), :runes => ([]))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "MetaIntelligence::Controllers::BuildsController",
+        "method": "build_create_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ]
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "d5de58df1bdeaeef0a64427804f871a63d91c57161253531ea62350c75128e9f",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/modules/players/controllers/players_controller.rb",
+      "line": 423,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.require(:player).permit(:summoner_name, :real_name, :professional_name, :role, :region, :status, :jersey_number, :birth_date, :country, :nationality, :solo_queue_tier, :solo_queue_rank, :solo_queue_lp, :solo_queue_wins, :solo_queue_losses, :flex_queue_tier, :flex_queue_rank, :flex_queue_lp, :peak_tier, :peak_rank, :peak_season, :twitter_handle, :twitch_channel, :instagram_handle, :notes)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Players::Controllers::PlayersController",
+        "method": "player_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ]
+    }
+  ],
+  "errors": [],
+  "obsolete": [
+    "21ab0fe00fdd5899ffc405cff75aadb91b805ee996a614f7e27b08a287e9062d"
+  ]
+}
