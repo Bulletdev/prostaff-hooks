@@ -61,6 +61,31 @@ const FIXTURES = [
     ],
   },
   {
+    label: 'rspec: 43 falhas em 3330 exemplos',
+    filter: 'rspec',
+    baseline: 'rspec-suite-real.txt',
+    exitCode: 1,
+    minReduction: 0.80,
+    mustContain: [
+      /FAILURES \(43\)/,
+      /SUMMARY: 3330 examples, 43 failures, 3 pending/,
+      /DiscordDmService/,
+      /At: \.\/spec\//,
+    ],
+  },
+  {
+    label: 'rails db:migrate: 138 migrations',
+    filter: 'rails-migrate',
+    baseline: 'rails-migrate-138.txt',
+    exitCode: 0,
+    minReduction: 0.85,
+    mustContain: [
+      /RAILS DB:MIGRATE: 138 migrations, 0 erros/,
+      /20241001000001 EnableUuidExtension \(0\.2883s\)/,
+      /20260625152216 AddOpponentPicksToDraftPlans/,
+    ],
+  },
+  {
     label: 'docker logs: postgres, 222 linhas',
     filter: 'docker-logs',
     baseline: 'docker-logs-postgres.txt',

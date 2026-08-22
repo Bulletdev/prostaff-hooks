@@ -1,0 +1,1701 @@
+== 20241001000001 EnableUuidExtension: migrating ==============================
+-- enable_extension("pgcrypto")
+   -> 0.2882s
+== 20241001000001 EnableUuidExtension: migrated (0.2883s) =====================
+
+== 20241001000002 CreateOrganizations: migrating ==============================
+-- create_table(:organizations, {id: :uuid})
+   -> 0.0334s
+-- add_index(:organizations, :slug, {unique: true})
+   -> 0.0117s
+-- add_index(:organizations, :region)
+   -> 0.0120s
+-- add_index(:organizations, :subscription_plan)
+   -> 0.0188s
+== 20241001000002 CreateOrganizations: migrated (0.0761s) =====================
+
+== 20241001000003 CreateUsers: migrating ======================================
+-- create_table(:users, {id: :uuid})
+   -> 0.0504s
+-- add_index(:users, :email, {unique: true})
+   -> 0.0127s
+-- add_index(:users, :role)
+   -> 0.0188s
+== 20241001000003 CreateUsers: migrated (0.0821s) =============================
+
+== 20241001000004 CreatePlayers: migrating ====================================
+-- create_table(:players, {id: :uuid})
+   -> 0.0653s
+-- add_index(:players, :riot_puuid, {unique: true})
+   -> 0.0098s
+-- add_index(:players, :summoner_name)
+   -> 0.0071s
+-- add_index(:players, :status)
+   -> 0.0285s
+-- add_index(:players, :role)
+   -> 0.0101s
+== 20241001000004 CreatePlayers: migrated (0.1209s) ===========================
+
+== 20241001000005 CreateMatches: migrating ====================================
+-- create_table(:matches, {id: :uuid})
+   -> 0.0455s
+-- add_index(:matches, :riot_match_id, {unique: true})
+   -> 0.0124s
+-- add_index(:matches, :match_type)
+   -> 0.0224s
+-- add_index(:matches, :game_start)
+   -> 0.0216s
+-- add_index(:matches, :victory)
+   -> 0.0092s
+== 20241001000005 CreateMatches: migrated (0.1114s) ===========================
+
+== 20241001000006 CreatePlayerMatchStats: migrating ===========================
+-- create_table(:player_match_stats, {id: :uuid})
+   -> 0.0822s
+-- add_index(:player_match_stats, [:player_id, :match_id], {unique: true})
+   -> 0.0085s
+-- add_index(:player_match_stats, :champion)
+   -> 0.0116s
+== 20241001000006 CreatePlayerMatchStats: migrated (0.1025s) ==================
+
+== 20241001000007 CreateChampionPools: migrating ==============================
+-- create_table(:champion_pools, {id: :uuid})
+   -> 0.0437s
+-- add_index(:champion_pools, [:player_id, :champion], {unique: true})
+   -> 0.0072s
+-- add_index(:champion_pools, :champion)
+   -> 0.0074s
+-- add_index(:champion_pools, :priority)
+   -> 0.0084s
+== 20241001000007 CreateChampionPools: migrated (0.0670s) =====================
+
+== 20241001000008 CreateScoutingTargets: migrating ============================
+-- create_table(:scouting_targets, {id: :uuid})
+   -> 0.0551s
+-- add_index(:scouting_targets, :riot_puuid)
+   -> 0.0097s
+-- add_index(:scouting_targets, :status)
+   -> 0.0104s
+-- add_index(:scouting_targets, :priority)
+   -> 0.0095s
+-- add_index(:scouting_targets, :role)
+   -> 0.0125s
+== 20241001000008 CreateScoutingTargets: migrated (0.0975s) ===================
+
+== 20241001000009 CreateSchedules: migrating ==================================
+-- create_table(:schedules, {id: :uuid})
+   -> 0.0706s
+-- add_index(:schedules, :start_time)
+   -> 0.0074s
+-- add_index(:schedules, :event_type)
+   -> 0.0091s
+-- add_index(:schedules, :status)
+   -> 0.0107s
+== 20241001000009 CreateSchedules: migrated (0.0980s) =========================
+
+== 20241001000010 CreateVodReviews: migrating =================================
+-- create_table(:vod_reviews, {id: :uuid})
+   -> 0.0917s
+-- add_index(:vod_reviews, :status)
+   -> 0.0151s
+-- add_index(:vod_reviews, :share_link, {unique: true})
+   -> 0.0209s
+== 20241001000010 CreateVodReviews: migrated (0.1279s) ========================
+
+== 20241001000011 CreateVodTimestamps: migrating ==============================
+-- create_table(:vod_timestamps, {id: :uuid})
+   -> 0.0988s
+-- add_index(:vod_timestamps, :timestamp_seconds)
+   -> 0.0177s
+-- add_index(:vod_timestamps, :category)
+   -> 0.0118s
+-- add_index(:vod_timestamps, :importance)
+   -> 0.0133s
+== 20241001000011 CreateVodTimestamps: migrated (0.1418s) =====================
+
+== 20241001000012 CreateTeamGoals: migrating ==================================
+-- create_table(:team_goals, {id: :uuid})
+   -> 0.1089s
+-- add_index(:team_goals, :status)
+   -> 0.0135s
+-- add_index(:team_goals, :category)
+   -> 0.0198s
+== 20241001000012 CreateTeamGoals: migrated (0.1424s) =========================
+
+== 20241001000013 CreateAuditLogs: migrating ==================================
+-- create_table(:audit_logs, {id: :uuid})
+   -> 0.0803s
+-- add_index(:audit_logs, :entity_type)
+   -> 0.0121s
+-- add_index(:audit_logs, :entity_id)
+   -> 0.0182s
+-- add_index(:audit_logs, :created_at)
+   -> 0.0143s
+-- add_index(:audit_logs, [:entity_type, :entity_id])
+   -> 0.0144s
+== 20241001000013 CreateAuditLogs: migrated (0.1395s) =========================
+
+== 20241001000014 CreateNotifications: migrating ==============================
+-- create_table(:notifications, {id: :uuid})
+   -> 0.0549s
+-- add_index(:notifications, :is_read)
+   -> 0.0202s
+-- add_index(:notifications, :created_at, {order: {created_at: :desc}})
+   -> 0.0121s
+-- execute("      ALTER TABLE notifications\n      ADD CONSTRAINT notifications_type_check\n      CHECK (type IN ('info', 'success', 'warning', 'error', 'match', 'schedule', 'system'));\n")
+   -> 0.0025s
+== 20241001000014 CreateNotifications: migrated (0.0900s) =====================
+
+== 20251011231210 AddSyncStatusToPlayers: migrating ===========================
+-- add_column(:players, :sync_status, :string)
+   -> 0.0061s
+== 20251011231210 AddSyncStatusToPlayers: migrated (0.0061s) ==================
+
+== 20251012022035 AddAgeToScoutingTargets: migrating ==========================
+-- add_column(:scouting_targets, :age, :integer)
+   -> 0.0044s
+== 20251012022035 AddAgeToScoutingTargets: migrated (0.0044s) =================
+
+== 20251012033201 AddRegionToPlayers: migrating ===============================
+-- add_column(:players, :region, :string)
+   -> 0.0372s
+== 20251012033201 AddRegionToPlayers: migrated (0.0372s) ======================
+
+== 20251015204944 CreatePasswordResetTokens: migrating ========================
+-- create_table(:password_reset_tokens, {id: :uuid})
+   -> 0.0420s
+-- add_index(:password_reset_tokens, :token, {unique: true})
+   -> 0.0149s
+-- add_index(:password_reset_tokens, :expires_at)
+   -> 0.0186s
+-- add_index(:password_reset_tokens, [:user_id, :used_at])
+   -> 0.0130s
+== 20251015204944 CreatePasswordResetTokens: migrated (0.0888s) ===============
+
+== 20251015204948 CreateTokenBlacklists: migrating ============================
+-- create_table(:token_blacklists, {id: :uuid})
+   -> 0.0265s
+-- add_index(:token_blacklists, :jti, {unique: true})
+   -> 0.0135s
+-- add_index(:token_blacklists, :expires_at)
+   -> 0.0145s
+== 20251015204948 CreateTokenBlacklists: migrated (0.0547s) ===================
+
+== 20251016000001 AddBasicPerformanceIndexes: migrating =======================
+-- add_index(:matches, [:organization_id, :victory], {name: "index_matches_on_org_and_victory"})
+   -> 0.0137s
+-- add_index(:matches, [:organization_id, :game_start], {name: "index_matches_on_org_and_game_start"})
+   -> 0.0106s
+-- add_index(:player_match_stats, :match_id, {name: "index_player_match_stats_on_match"})
+   -> 0.0159s
+-- add_index(:schedules, [:organization_id, :start_time, :event_type], {name: "index_schedules_on_org_time_type"})
+   -> 0.0161s
+-- add_index(:team_goals, [:organization_id, :status], {name: "index_team_goals_on_org_and_status"})
+   -> 0.0112s
+-- add_index(:players, [:organization_id, :status], {name: "index_players_on_org_and_status"})
+   -> 0.0199s
+-- add_index(:players, [:organization_id, :role], {name: "index_players_on_org_and_role"})
+   -> 0.0233s
+-- add_index(:audit_logs, [:organization_id, :created_at], {name: "index_audit_logs_on_org_and_created"})
+   -> 0.0162s
+== 20251016000001 AddBasicPerformanceIndexes: migrated (0.1276s) ==============
+
+== 20251017194235 CreateScrims: migrating =====================================
+-- create_table(:scrims, {id: :uuid})
+   -> 0.0340s
+-- add_index(:scrims, :organization_id)
+   -> 0.0149s
+-- add_index(:scrims, :opponent_team_id)
+   -> 0.0200s
+-- add_index(:scrims, :match_id)
+   -> 0.0153s
+-- add_index(:scrims, :scheduled_at)
+   -> 0.0088s
+-- add_index(:scrims, [:organization_id, :scheduled_at], {name: "idx_scrims_org_scheduled"})
+   -> 0.0234s
+-- add_index(:scrims, :scrim_type)
+   -> 0.0119s
+-- add_foreign_key(:scrims, :organizations)
+   -> 0.0076s
+-- add_foreign_key(:scrims, :matches)
+   -> 0.0095s
+== 20251017194235 CreateScrims: migrated (0.1459s) ============================
+
+== 20251017194716 CreateOpponentTeams: migrating ==============================
+-- create_table(:opponent_teams, {id: :uuid})
+   -> 0.0352s
+-- add_index(:opponent_teams, :name)
+   -> 0.0075s
+-- add_index(:opponent_teams, :tier)
+   -> 0.0073s
+-- add_index(:opponent_teams, :region)
+   -> 0.0093s
+-- add_index(:opponent_teams, :league)
+   -> 0.0145s
+== 20251017194716 CreateOpponentTeams: migrated (0.0741s) =====================
+
+== 20251017194738 CreateCompetitiveMatches: migrating =========================
+-- create_table(:competitive_matches, {id: :uuid})
+   -> 0.0276s
+-- add_index(:competitive_matches, :organization_id)
+   -> 0.0125s
+-- add_index(:competitive_matches, [:organization_id, :tournament_name], {name: "idx_comp_matches_org_tournament"})
+   -> 0.0119s
+-- add_index(:competitive_matches, [:tournament_region, :match_date], {name: "idx_comp_matches_region_date"})
+   -> 0.0108s
+-- add_index(:competitive_matches, :external_match_id, {unique: true})
+   -> 0.0108s
+-- add_index(:competitive_matches, :patch_version)
+   -> 0.0126s
+-- add_index(:competitive_matches, :match_date)
+   -> 0.0079s
+-- add_index(:competitive_matches, :opponent_team_id)
+   -> 0.0093s
+-- add_foreign_key(:competitive_matches, :organizations)
+   -> 0.0054s
+-- add_foreign_key(:competitive_matches, :opponent_teams)
+   -> 0.0054s
+-- add_foreign_key(:competitive_matches, :matches)
+   -> 0.0044s
+== 20251017194738 CreateCompetitiveMatches: migrated (0.1193s) ================
+
+== 20251017194806 AddOpponentTeamForeignKeyToScrims: migrating ================
+-- add_foreign_key(:scrims, :opponent_teams)
+   -> 0.0060s
+== 20251017194806 AddOpponentTeamForeignKeyToScrims: migrated (0.0060s) =======
+
+== 20251025204605 AddAvatarUrlToPlayers: migrating ============================
+-- add_column(:players, :avatar_url, :string)
+   -> 0.0048s
+== 20251025204605 AddAvatarUrlToPlayers: migrated (0.0048s) ===================
+
+== 20251025204606 AddKickUrlToPlayers: migrating ==============================
+-- add_column(:players, :kick_url, :string)
+   -> 0.0038s
+== 20251025204606 AddKickUrlToPlayers: migrated (0.0039s) =====================
+
+== 20251026030559 AddProfessionalNameToPlayers: migrating =====================
+-- add_column(:players, :professional_name, :string, {comment: "Professional/competitive IGN used in tournaments (e.g., \"Titan\" for paiN Gaming)"})
+   -> 0.0078s
+-- add_index(:players, :professional_name)
+   -> 0.0177s
+== 20251026030559 AddProfessionalNameToPlayers: migrated (0.0257s) ============
+
+== 20260102220015 EnableRowLevelSecurity: migrating ===========================
+-- execute("ALTER TABLE users ENABLE ROW LEVEL SECURITY;")
+   -> 0.0065s
+-- execute("ALTER TABLE users FORCE ROW LEVEL SECURITY;")
+   -> 0.0017s
+-- execute("ALTER TABLE players ENABLE ROW LEVEL SECURITY;")
+   -> 0.0018s
+-- execute("ALTER TABLE players FORCE ROW LEVEL SECURITY;")
+   -> 0.0017s
+-- execute("ALTER TABLE matches ENABLE ROW LEVEL SECURITY;")
+   -> 0.0119s
+-- execute("ALTER TABLE matches FORCE ROW LEVEL SECURITY;")
+   -> 0.0031s
+-- execute("ALTER TABLE player_match_stats ENABLE ROW LEVEL SECURITY;")
+   -> 0.0019s
+-- execute("ALTER TABLE player_match_stats FORCE ROW LEVEL SECURITY;")
+   -> 0.0019s
+-- execute("ALTER TABLE champion_pools ENABLE ROW LEVEL SECURITY;")
+   -> 0.0019s
+-- execute("ALTER TABLE champion_pools FORCE ROW LEVEL SECURITY;")
+   -> 0.0016s
+-- execute("ALTER TABLE scouting_targets ENABLE ROW LEVEL SECURITY;")
+   -> 0.0020s
+-- execute("ALTER TABLE scouting_targets FORCE ROW LEVEL SECURITY;")
+   -> 0.0015s
+-- execute("ALTER TABLE schedules ENABLE ROW LEVEL SECURITY;")
+   -> 0.0016s
+-- execute("ALTER TABLE schedules FORCE ROW LEVEL SECURITY;")
+   -> 0.0016s
+-- execute("ALTER TABLE vod_reviews ENABLE ROW LEVEL SECURITY;")
+   -> 0.0018s
+-- execute("ALTER TABLE vod_reviews FORCE ROW LEVEL SECURITY;")
+   -> 0.0015s
+-- execute("ALTER TABLE vod_timestamps ENABLE ROW LEVEL SECURITY;")
+   -> 0.0021s
+-- execute("ALTER TABLE vod_timestamps FORCE ROW LEVEL SECURITY;")
+   -> 0.0016s
+-- execute("ALTER TABLE team_goals ENABLE ROW LEVEL SECURITY;")
+   -> 0.0020s
+-- execute("ALTER TABLE team_goals FORCE ROW LEVEL SECURITY;")
+   -> 0.0017s
+-- execute("ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;")
+   -> 0.0018s
+-- execute("ALTER TABLE audit_logs FORCE ROW LEVEL SECURITY;")
+   -> 0.0017s
+-- execute("ALTER TABLE scrims ENABLE ROW LEVEL SECURITY;")
+   -> 0.0017s
+-- execute("ALTER TABLE scrims FORCE ROW LEVEL SECURITY;")
+   -> 0.0015s
+-- execute("ALTER TABLE competitive_matches ENABLE ROW LEVEL SECURITY;")
+   -> 0.0017s
+-- execute("ALTER TABLE competitive_matches FORCE ROW LEVEL SECURITY;")
+   -> 0.0017s
+-- execute("      CREATE OR REPLACE FUNCTION public.user_organization_id()\n      RETURNS uuid\n      LANGUAGE sql\n      STABLE\n      AS $$\n        SELECT COALESCE(\n          current_setting('app.current_organization_id', TRUE)::uuid,\n          NULL\n        );\n      $$;\n")
+   -> 0.0130s
+-- execute("      CREATE OR REPLACE FUNCTION public.current_user_id()\n      RETURNS uuid\n      LANGUAGE sql\n      STABLE\n      AS $$\n        SELECT COALESCE(\n          current_setting('app.current_user_id', TRUE)::uuid,\n          NULL\n        );\n      $$;\n")
+   -> 0.0017s
+-- execute("      CREATE OR REPLACE FUNCTION public.is_admin()\n      RETURNS boolean\n      LANGUAGE sql\n      STABLE\n      AS $$\n        SELECT COALESCE(\n          current_setting('app.user_role', TRUE) = 'admin',\n          FALSE\n        );\n      $$;\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY users_select_policy ON users\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0022s
+-- execute("      CREATE POLICY users_insert_policy ON users\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id() AND public.is_admin());\n")
+   -> 0.0018s
+-- execute("      CREATE POLICY users_update_policy ON users\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id() AND (public.is_admin() OR id = public.current_user_id()));\n")
+   -> 0.0018s
+-- execute("      CREATE POLICY users_delete_policy ON users\n      FOR DELETE\n      USING (organization_id = public.user_organization_id() AND public.is_admin());\n")
+   -> 0.0018s
+-- execute("      CREATE POLICY players_select_policy ON players\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0016s
+-- execute("      CREATE POLICY players_insert_policy ON players\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY players_update_policy ON players\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0016s
+-- execute("      CREATE POLICY players_delete_policy ON players\n      FOR DELETE\n      USING (organization_id = public.user_organization_id() AND public.is_admin());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY matches_select_policy ON matches\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0020s
+-- execute("      CREATE POLICY matches_insert_policy ON matches\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0018s
+-- execute("      CREATE POLICY matches_update_policy ON matches\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY matches_delete_policy ON matches\n      FOR DELETE\n      USING (organization_id = public.user_organization_id() AND public.is_admin());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY player_match_stats_select_policy ON player_match_stats\n      FOR SELECT\n      USING (\n        EXISTS (\n          SELECT 1 FROM players\n          WHERE players.id = player_match_stats.player_id\n          AND players.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0064s
+-- execute("      CREATE POLICY player_match_stats_insert_policy ON player_match_stats\n      FOR INSERT\n      WITH CHECK (\n        EXISTS (\n          SELECT 1 FROM players\n          WHERE players.id = player_match_stats.player_id\n          AND players.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0021s
+-- execute("      CREATE POLICY player_match_stats_update_policy ON player_match_stats\n      FOR UPDATE\n      USING (\n        EXISTS (\n          SELECT 1 FROM players\n          WHERE players.id = player_match_stats.player_id\n          AND players.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0023s
+-- execute("      CREATE POLICY player_match_stats_delete_policy ON player_match_stats\n      FOR DELETE\n      USING (\n        EXISTS (\n          SELECT 1 FROM players\n          WHERE players.id = player_match_stats.player_id\n          AND players.organization_id = public.user_organization_id()\n        )\n        AND public.is_admin()\n      );\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY champion_pools_select_policy ON champion_pools\n      FOR SELECT\n      USING (\n        EXISTS (\n          SELECT 1 FROM players\n          WHERE players.id = champion_pools.player_id\n          AND players.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY champion_pools_insert_policy ON champion_pools\n      FOR INSERT\n      WITH CHECK (\n        EXISTS (\n          SELECT 1 FROM players\n          WHERE players.id = champion_pools.player_id\n          AND players.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0025s
+-- execute("      CREATE POLICY champion_pools_update_policy ON champion_pools\n      FOR UPDATE\n      USING (\n        EXISTS (\n          SELECT 1 FROM players\n          WHERE players.id = champion_pools.player_id\n          AND players.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY champion_pools_delete_policy ON champion_pools\n      FOR DELETE\n      USING (\n        EXISTS (\n          SELECT 1 FROM players\n          WHERE players.id = champion_pools.player_id\n          AND players.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0017s
+-- execute("      CREATE POLICY scouting_targets_select_policy ON scouting_targets\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0015s
+-- execute("      CREATE POLICY scouting_targets_insert_policy ON scouting_targets\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0016s
+-- execute("      CREATE POLICY scouting_targets_update_policy ON scouting_targets\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0018s
+-- execute("      CREATE POLICY scouting_targets_delete_policy ON scouting_targets\n      FOR DELETE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY schedules_select_policy ON schedules\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0017s
+-- execute("      CREATE POLICY schedules_insert_policy ON schedules\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0016s
+-- execute("      CREATE POLICY schedules_update_policy ON schedules\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0016s
+-- execute("      CREATE POLICY schedules_delete_policy ON schedules\n      FOR DELETE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0017s
+-- execute("      CREATE POLICY vod_reviews_select_policy ON vod_reviews\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0015s
+-- execute("      CREATE POLICY vod_reviews_insert_policy ON vod_reviews\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0017s
+-- execute("      CREATE POLICY vod_reviews_update_policy ON vod_reviews\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0280s
+-- execute("      CREATE POLICY vod_reviews_delete_policy ON vod_reviews\n      FOR DELETE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0025s
+-- execute("      CREATE POLICY vod_timestamps_select_policy ON vod_timestamps\n      FOR SELECT\n      USING (\n        EXISTS (\n          SELECT 1 FROM vod_reviews\n          WHERE vod_reviews.id = vod_timestamps.vod_review_id\n          AND vod_reviews.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0023s
+-- execute("      CREATE POLICY vod_timestamps_insert_policy ON vod_timestamps\n      FOR INSERT\n      WITH CHECK (\n        EXISTS (\n          SELECT 1 FROM vod_reviews\n          WHERE vod_reviews.id = vod_timestamps.vod_review_id\n          AND vod_reviews.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0022s
+-- execute("      CREATE POLICY vod_timestamps_update_policy ON vod_timestamps\n      FOR UPDATE\n      USING (\n        EXISTS (\n          SELECT 1 FROM vod_reviews\n          WHERE vod_reviews.id = vod_timestamps.vod_review_id\n          AND vod_reviews.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0022s
+-- execute("      CREATE POLICY vod_timestamps_delete_policy ON vod_timestamps\n      FOR DELETE\n      USING (\n        EXISTS (\n          SELECT 1 FROM vod_reviews\n          WHERE vod_reviews.id = vod_timestamps.vod_review_id\n          AND vod_reviews.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0020s
+-- execute("      CREATE POLICY team_goals_select_policy ON team_goals\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0018s
+-- execute("      CREATE POLICY team_goals_insert_policy ON team_goals\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY team_goals_update_policy ON team_goals\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY team_goals_delete_policy ON team_goals\n      FOR DELETE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0032s
+-- execute("      CREATE POLICY audit_logs_select_policy ON audit_logs\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0018s
+-- execute("      CREATE POLICY audit_logs_insert_policy ON audit_logs\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY scrims_select_policy ON scrims\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0017s
+-- execute("      CREATE POLICY scrims_insert_policy ON scrims\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY scrims_update_policy ON scrims\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY scrims_delete_policy ON scrims\n      FOR DELETE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY competitive_matches_select_policy ON competitive_matches\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0015s
+-- execute("      CREATE POLICY competitive_matches_insert_policy ON competitive_matches\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0016s
+-- execute("      CREATE POLICY competitive_matches_update_policy ON competitive_matches\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0026s
+-- execute("      CREATE POLICY competitive_matches_delete_policy ON competitive_matches\n      FOR DELETE\n      USING (organization_id = public.user_organization_id() AND public.is_admin());\n")
+   -> 0.0016s
+== 20260102220015 EnableRowLevelSecurity: migrated (0.2062s) ==================
+
+== 20260110213722 AddSoftDeleteAndPlayerAccessFields: migrating ===============
+-- add_column(:players, :deleted_at, :datetime, {comment: "Soft delete timestamp - when player was removed from team"})
+   -> 0.0069s
+-- add_column(:players, :removed_reason, :text, {comment: "Reason for removal (contract end, transfer, etc)"})
+   -> 0.0035s
+-- add_column(:players, :previous_organization_id, :uuid, {comment: "Previous organization if transferred"})
+   -> 0.0049s
+-- add_column(:players, :player_email, :string, {comment: "Email for player individual access"})
+   -> 0.0035s
+-- add_column(:players, :player_password_digest, :string, {comment: "Password hash for player authentication"})
+   -> 0.0037s
+-- add_column(:players, :last_login_at, :datetime, {comment: "Last login timestamp for player access"})
+   -> 0.0035s
+-- add_column(:players, :player_access_enabled, :boolean, {default: false, comment: "Enable/disable individual player access"})
+   -> 0.0067s
+-- add_column(:players, :access_token_jti, :string, {comment: "JWT token identifier for player session"})
+   -> 0.0036s
+-- add_index(:players, :deleted_at, {comment: "Index for soft delete queries"})
+   -> 0.0157s
+-- add_index(:players, :player_email, {unique: true, where: "player_email IS NOT NULL", comment: "Unique email for player access"})
+   -> 0.0310s
+-- add_index(:players, :player_access_enabled, {comment: "Quick lookup for players with access enabled"})
+   -> 0.0197s
+-- add_index(:players, :previous_organization_id, {comment: "Track player transfers"})
+   -> 0.0194s
+-- add_foreign_key(:players, :organizations, {column: :previous_organization_id, on_delete: :nullify})
+   -> 0.0120s
+== 20260110213722 AddSoftDeleteAndPlayerAccessFields: migrated (0.1349s) ======
+
+== 20260111120000 CreateSupportTickets: migrating =============================
+-- create_table(:support_tickets, {id: :uuid})
+   -> 0.0842s
+-- add_index(:support_tickets, :status)
+   -> 0.0184s
+-- add_index(:support_tickets, :category)
+   -> 0.0111s
+-- add_index(:support_tickets, :priority)
+   -> 0.0459s
+-- add_index(:support_tickets, :deleted_at)
+   -> 0.0179s
+-- add_index(:support_tickets, [:organization_id, :status])
+   -> 0.0171s
+-- add_index(:support_tickets, [:assigned_to_id, :status])
+   -> 0.0201s
+== 20260111120000 CreateSupportTickets: migrated (0.2150s) ====================
+
+== 20260111120001 CreateSupportTicketMessages: migrating ======================
+-- create_table(:support_ticket_messages, {id: :uuid})
+   -> 0.0737s
+-- add_index(:support_ticket_messages, [:support_ticket_id, :created_at])
+   -> 0.0146s
+-- add_index(:support_ticket_messages, :message_type)
+   -> 0.0164s
+== 20260111120001 CreateSupportTicketMessages: migrated (0.1049s) =============
+
+== 20260111120002 CreateSupportFaqs: migrating ================================
+-- create_table(:support_faqs, {id: :uuid})
+   -> 0.0399s
+-- add_index(:support_faqs, :slug, {unique: true})
+   -> 0.0174s
+-- add_index(:support_faqs, :category)
+   -> 0.0110s
+-- add_index(:support_faqs, :locale)
+   -> 0.0108s
+-- add_index(:support_faqs, [:published, :position])
+   -> 0.0219s
+== 20260111120002 CreateSupportFaqs: migrated (0.1013s) =======================
+
+== 20260118173507 CreateDraftPlans: migrating =================================
+-- create_table(:draft_plans)
+   -> 0.0405s
+-- add_foreign_key(:draft_plans, :organizations)
+   -> 0.0049s
+-- add_foreign_key(:draft_plans, :users, {column: :created_by_id})
+   -> 0.0052s
+-- add_foreign_key(:draft_plans, :users, {column: :updated_by_id})
+   -> 0.0040s
+-- add_index(:draft_plans, :organization_id)
+   -> 0.0127s
+-- add_index(:draft_plans, [:organization_id, :opponent_team])
+   -> 0.0185s
+-- add_index(:draft_plans, [:organization_id, :is_active])
+   -> 0.0201s
+-- add_index(:draft_plans, :patch_version)
+   -> 0.0116s
+-- add_index(:draft_plans, :created_by_id)
+   -> 0.0145s
+-- add_index(:draft_plans, :updated_by_id)
+   -> 0.0196s
+== 20260118173507 CreateDraftPlans: migrated (0.1519s) ========================
+
+== 20260118173516 CreateTacticalBoards: migrating =============================
+-- create_table(:tactical_boards)
+   -> 0.0364s
+-- add_foreign_key(:tactical_boards, :organizations)
+   -> 0.0049s
+-- add_foreign_key(:tactical_boards, :matches)
+   -> 0.0050s
+-- add_foreign_key(:tactical_boards, :scrims)
+   -> 0.0052s
+-- add_foreign_key(:tactical_boards, :users, {column: :created_by_id})
+   -> 0.0047s
+-- add_foreign_key(:tactical_boards, :users, {column: :updated_by_id})
+   -> 0.0042s
+-- add_index(:tactical_boards, :organization_id)
+   -> 0.0156s
+-- add_index(:tactical_boards, [:organization_id, :created_at])
+   -> 0.0167s
+-- add_index(:tactical_boards, :match_id)
+   -> 0.0147s
+-- add_index(:tactical_boards, :scrim_id)
+   -> 0.0100s
+-- add_index(:tactical_boards, :created_by_id)
+   -> 0.0165s
+-- add_index(:tactical_boards, :updated_by_id)
+   -> 0.0101s
+== 20260118173516 CreateTacticalBoards: migrated (0.1447s) ====================
+
+== 20260125000001 EnableRlsOnRemainingTables: migrating =======================
+-- execute("ALTER TABLE support_tickets ENABLE ROW LEVEL SECURITY;")
+   -> 0.0056s
+-- execute("ALTER TABLE support_tickets FORCE ROW LEVEL SECURITY;")
+   -> 0.0026s
+-- execute("ALTER TABLE support_ticket_messages ENABLE ROW LEVEL SECURITY;")
+   -> 0.0028s
+-- execute("ALTER TABLE support_ticket_messages FORCE ROW LEVEL SECURITY;")
+   -> 0.0024s
+-- execute("ALTER TABLE draft_plans ENABLE ROW LEVEL SECURITY;")
+   -> 0.0023s
+-- execute("ALTER TABLE draft_plans FORCE ROW LEVEL SECURITY;")
+   -> 0.0019s
+-- execute("ALTER TABLE tactical_boards ENABLE ROW LEVEL SECURITY;")
+   -> 0.0023s
+-- execute("ALTER TABLE tactical_boards FORCE ROW LEVEL SECURITY;")
+   -> 0.0025s
+-- execute("ALTER TABLE password_reset_tokens ENABLE ROW LEVEL SECURITY;")
+   -> 0.0024s
+-- execute("ALTER TABLE password_reset_tokens FORCE ROW LEVEL SECURITY;")
+   -> 0.0022s
+-- execute("ALTER TABLE token_blacklists ENABLE ROW LEVEL SECURITY;")
+   -> 0.0023s
+-- execute("ALTER TABLE token_blacklists FORCE ROW LEVEL SECURITY;")
+   -> 0.0019s
+-- execute("ALTER TABLE opponent_teams ENABLE ROW LEVEL SECURITY;")
+   -> 0.0019s
+-- execute("ALTER TABLE opponent_teams FORCE ROW LEVEL SECURITY;")
+   -> 0.0018s
+-- execute("ALTER TABLE support_faqs ENABLE ROW LEVEL SECURITY;")
+   -> 0.0019s
+-- execute("ALTER TABLE support_faqs FORCE ROW LEVEL SECURITY;")
+   -> 0.0018s
+-- execute("ALTER TABLE organizations ENABLE ROW LEVEL SECURITY;")
+   -> 0.0026s
+-- execute("ALTER TABLE organizations FORCE ROW LEVEL SECURITY;")
+   -> 0.0020s
+-- execute("      CREATE POLICY support_tickets_select_policy ON support_tickets\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0020s
+-- execute("      CREATE POLICY support_tickets_insert_policy ON support_tickets\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0019s
+-- execute("      CREATE POLICY support_tickets_update_policy ON support_tickets\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id() AND (public.is_admin() OR user_id = public.current_user_id()));\n")
+   -> 0.0023s
+-- execute("      CREATE POLICY support_tickets_delete_policy ON support_tickets\n      FOR DELETE\n      USING (organization_id = public.user_organization_id() AND public.is_admin());\n")
+   -> 0.0026s
+-- execute("      CREATE POLICY support_ticket_messages_select_policy ON support_ticket_messages\n      FOR SELECT\n      USING (\n        EXISTS (\n          SELECT 1 FROM support_tickets\n          WHERE support_tickets.id = support_ticket_messages.support_ticket_id\n          AND support_tickets.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0025s
+-- execute("      CREATE POLICY support_ticket_messages_insert_policy ON support_ticket_messages\n      FOR INSERT\n      WITH CHECK (\n        EXISTS (\n          SELECT 1 FROM support_tickets\n          WHERE support_tickets.id = support_ticket_messages.support_ticket_id\n          AND support_tickets.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0023s
+-- execute("      CREATE POLICY support_ticket_messages_update_policy ON support_ticket_messages\n      FOR UPDATE\n      USING (\n        EXISTS (\n          SELECT 1 FROM support_tickets\n          WHERE support_tickets.id = support_ticket_messages.support_ticket_id\n          AND support_tickets.organization_id = public.user_organization_id()\n        )\n        AND public.is_admin()\n      );\n")
+   -> 0.0023s
+-- execute("      CREATE POLICY support_ticket_messages_delete_policy ON support_ticket_messages\n      FOR DELETE\n      USING (\n        EXISTS (\n          SELECT 1 FROM support_tickets\n          WHERE support_tickets.id = support_ticket_messages.support_ticket_id\n          AND support_tickets.organization_id = public.user_organization_id()\n        )\n        AND public.is_admin()\n      );\n")
+   -> 0.0022s
+-- execute("      CREATE POLICY draft_plans_select_policy ON draft_plans\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0020s
+-- execute("      CREATE POLICY draft_plans_insert_policy ON draft_plans\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0022s
+-- execute("      CREATE POLICY draft_plans_update_policy ON draft_plans\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0020s
+-- execute("      CREATE POLICY draft_plans_delete_policy ON draft_plans\n      FOR DELETE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0020s
+-- execute("      CREATE POLICY tactical_boards_select_policy ON tactical_boards\n      FOR SELECT\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0018s
+-- execute("      CREATE POLICY tactical_boards_insert_policy ON tactical_boards\n      FOR INSERT\n      WITH CHECK (organization_id = public.user_organization_id());\n")
+   -> 0.0020s
+-- execute("      CREATE POLICY tactical_boards_update_policy ON tactical_boards\n      FOR UPDATE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0020s
+-- execute("      CREATE POLICY tactical_boards_delete_policy ON tactical_boards\n      FOR DELETE\n      USING (organization_id = public.user_organization_id());\n")
+   -> 0.0311s
+-- execute("      CREATE POLICY password_reset_tokens_select_policy ON password_reset_tokens\n      FOR SELECT\n      USING (\n        EXISTS (\n          SELECT 1 FROM users\n          WHERE users.id = password_reset_tokens.user_id\n          AND users.id = public.current_user_id()\n        )\n      );\n")
+   -> 0.0040s
+-- execute("      CREATE POLICY password_reset_tokens_insert_policy ON password_reset_tokens\n      FOR INSERT\n      WITH CHECK (false);\n")
+   -> 0.0028s
+-- execute("      CREATE POLICY password_reset_tokens_update_policy ON password_reset_tokens\n      FOR UPDATE\n      USING (\n        EXISTS (\n          SELECT 1 FROM users\n          WHERE users.id = password_reset_tokens.user_id\n          AND users.id = public.current_user_id()\n        )\n      );\n")
+   -> 0.0030s
+-- execute("      CREATE POLICY password_reset_tokens_delete_policy ON password_reset_tokens\n      FOR DELETE\n      USING (\n        EXISTS (\n          SELECT 1 FROM users\n          WHERE users.id = password_reset_tokens.user_id\n          AND users.id = public.current_user_id()\n        )\n      );\n")
+   -> 0.0033s
+-- execute("      CREATE POLICY token_blacklists_select_policy ON token_blacklists\n      FOR SELECT\n      USING (public.current_user_id() IS NOT NULL);\n")
+   -> 0.0030s
+-- execute("      CREATE POLICY token_blacklists_insert_policy ON token_blacklists\n      FOR INSERT\n      WITH CHECK (false);\n")
+   -> 0.0027s
+-- execute("      CREATE POLICY token_blacklists_update_policy ON token_blacklists\n      FOR UPDATE\n      USING (false);\n")
+   -> 0.0028s
+-- execute("      CREATE POLICY token_blacklists_delete_policy ON token_blacklists\n      FOR DELETE\n      USING (false);\n")
+   -> 0.0027s
+-- execute("      CREATE POLICY opponent_teams_select_policy ON opponent_teams\n      FOR SELECT\n      USING (\n        EXISTS (\n          SELECT 1 FROM scrims\n          WHERE scrims.opponent_team_id = opponent_teams.id\n          AND scrims.organization_id = public.user_organization_id()\n        )\n        OR\n        EXISTS (\n          SELECT 1 FROM competitive_matches\n          WHERE competitive_matches.opponent_team_id = opponent_teams.id\n          AND competitive_matches.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0063s
+-- execute("      CREATE POLICY opponent_teams_insert_policy ON opponent_teams\n      FOR INSERT\n      WITH CHECK (public.user_organization_id() IS NOT NULL);\n")
+   -> 0.0036s
+-- execute("      CREATE POLICY opponent_teams_update_policy ON opponent_teams\n      FOR UPDATE\n      USING (\n        EXISTS (\n          SELECT 1 FROM scrims\n          WHERE scrims.opponent_team_id = opponent_teams.id\n          AND scrims.organization_id = public.user_organization_id()\n        )\n      );\n")
+   -> 0.0031s
+-- execute("      CREATE POLICY opponent_teams_delete_policy ON opponent_teams\n      FOR DELETE\n      USING (\n        EXISTS (\n          SELECT 1 FROM scrims\n          WHERE scrims.opponent_team_id = opponent_teams.id\n          AND scrims.organization_id = public.user_organization_id()\n        )\n        AND public.is_admin()\n      );\n")
+   -> 0.0030s
+-- execute("      CREATE POLICY support_faqs_select_policy ON support_faqs\n      FOR SELECT\n      USING (published = true OR public.is_admin());\n")
+   -> 0.0027s
+-- execute("      CREATE POLICY support_faqs_insert_policy ON support_faqs\n      FOR INSERT\n      WITH CHECK (public.is_admin());\n")
+   -> 0.0030s
+-- execute("      CREATE POLICY support_faqs_update_policy ON support_faqs\n      FOR UPDATE\n      USING (public.is_admin());\n")
+   -> 0.0028s
+-- execute("      CREATE POLICY support_faqs_delete_policy ON support_faqs\n      FOR DELETE\n      USING (public.is_admin());\n")
+   -> 0.0028s
+-- execute("      CREATE POLICY organizations_select_policy ON organizations\n      FOR SELECT\n      USING (id = public.user_organization_id());\n")
+   -> 0.0030s
+-- execute("      CREATE POLICY organizations_insert_policy ON organizations\n      FOR INSERT\n      WITH CHECK (false);\n")
+   -> 0.0043s
+-- execute("      CREATE POLICY organizations_update_policy ON organizations\n      FOR UPDATE\n      USING (id = public.user_organization_id() AND public.is_admin());\n")
+   -> 0.0032s
+-- execute("      CREATE POLICY organizations_delete_policy ON organizations\n      FOR DELETE\n      USING (false);\n")
+   -> 0.0027s
+== 20260125000001 EnableRlsOnRemainingTables: migrated (0.1739s) ==============
+
+== 20260125000002 FixFunctionSearchPaths: migrating ===========================
+-- execute("      CREATE OR REPLACE FUNCTION public.user_organization_id()\n      RETURNS uuid\n      LANGUAGE sql\n      STABLE\n      SECURITY DEFINER\n      SET search_path = public, pg_temp\n      AS $$\n        SELECT COALESCE(\n          current_setting('app.current_organization_id', TRUE)::uuid,\n          NULL\n        );\n      $$;\n")
+   -> 0.0089s
+-- execute("      CREATE OR REPLACE FUNCTION public.current_user_id()\n      RETURNS uuid\n      LANGUAGE sql\n      STABLE\n      SECURITY DEFINER\n      SET search_path = public, pg_temp\n      AS $$\n        SELECT COALESCE(\n          current_setting('app.current_user_id', TRUE)::uuid,\n          NULL\n        );\n      $$;\n")
+   -> 0.0020s
+-- execute("      CREATE OR REPLACE FUNCTION public.is_admin()\n      RETURNS boolean\n      LANGUAGE sql\n      STABLE\n      SECURITY DEFINER\n      SET search_path = public, pg_temp\n      AS $$\n        SELECT COALESCE(\n          current_setting('app.user_role', TRUE) = 'admin',\n          FALSE\n        );\n      $$;\n")
+   -> 0.0017s
+== 20260125000002 FixFunctionSearchPaths: migrated (0.0127s) ==================
+
+== 20260125000003 AddUniqueIndexToScoutingTargetsRiotPuuid: migrating =========
+-- index_exists?(:scouting_targets, :riot_puuid)
+   -> 0.0143s
+-- remove_index(:scouting_targets, :riot_puuid)
+   -> 0.0132s
+-- add_index(:scouting_targets, [:organization_id, :riot_puuid], {unique: true, name: "index_scouting_targets_on_org_and_puuid", where: "riot_puuid IS NOT NULL"})
+   -> 0.0193s
+== 20260125000003 AddUniqueIndexToScoutingTargetsRiotPuuid: migrated (0.0470s) 
+
+== 20260203030000 AddQueryPerformanceIndexes: migrating =======================
+-- add_index(:players, [:organization_id, :deleted_at], {name: "idx_players_org_deleted", if_not_exists: true})
+   -> 0.0175s
+-- add_index(:players, [:organization_id, :deleted_at, :status], {name: "idx_players_org_deleted_status", if_not_exists: true})
+   -> 0.0098s
+-- add_index(:players, [:organization_id, :sync_status], {name: "idx_players_org_sync_status", if_not_exists: true})
+   -> 0.0102s
+-- add_index(:players, [:organization_id, :last_sync_at], {name: "idx_players_org_last_sync", if_not_exists: true})
+   -> 0.0173s
+-- add_index(:players, [:organization_id, :contract_end_date], {name: "idx_players_org_contract_end", if_not_exists: true})
+   -> 0.0127s
+-- add_index(:matches, [:organization_id, :created_at], {name: "idx_matches_org_created", if_not_exists: true})
+   -> 0.0091s
+-- add_index(:schedules, [:organization_id, :event_type], {name: "idx_schedules_org_event_type", if_not_exists: true})
+   -> 0.0107s
+== 20260203030000 AddQueryPerformanceIndexes: migrated (0.0878s) ==============
+
+== 20260203040000 AddAdvancedPerformanceIndexes: migrating ====================
+-- add_index(:players, [:organization_id, :deleted_at], {name: "idx_players_org_deleted_active", where: "deleted_at IS NULL", if_not_exists: true, comment: "Índice parcial para COUNT de players ativos"})
+   -> 0.0239s
+-- add_index(:matches, [:organization_id, :game_start, :victory], {name: "idx_matches_org_game_start_victory", if_not_exists: true, comment: "Otimiza queries de winrate por período"})
+   -> 0.0146s
+-- add_index(:team_goals, [:organization_id, :status], {name: "idx_team_goals_org_status", if_not_exists: true, comment: "Otimiza COUNT de goals por status"})
+   -> 0.0114s
+-- add_index(:schedules, [:organization_id, :start_time, :event_type], {name: "idx_schedules_org_time_type", if_not_exists: true, comment: "Otimiza queries de próximos eventos"})
+   -> 0.0128s
+-- add_index(:player_match_stats, [:match_id, :player_id], {name: "idx_player_stats_match_player_agg", if_not_exists: true, comment: "Otimiza agregações de estatísticas (SUM kills/deaths/assists)"})
+   -> 0.0090s
+== 20260203040000 AddAdvancedPerformanceIndexes: migrated (0.0721s) ===========
+
+== 20260206212316 AddDedicatedFieldsToScoutingTargets: migrating ==============
+-- add_column(:scouting_targets, :real_name, :string)
+   -> 0.0040s
+-- add_column(:scouting_targets, :avatar_url, :string)
+   -> 0.0019s
+-- add_column(:scouting_targets, :profile_icon_id, :integer)
+   -> 0.0033s
+-- add_column(:scouting_targets, :peak_tier, :string)
+   -> 0.0022s
+-- add_column(:scouting_targets, :peak_rank, :string)
+   -> 0.0021s
+-- add_column(:scouting_targets, :last_api_sync_at, :datetime)
+   -> 0.0022s
+== 20260206212316 AddDedicatedFieldsToScoutingTargets: migrated (0.0158s) =====
+
+== 20260208122755 CreateScoutingWatchlists: migrating =========================
+-- create_table(:scouting_watchlists, {id: :uuid})
+   -> 0.1143s
+-- execute("          ALTER TABLE scouting_watchlists ENABLE ROW LEVEL SECURITY;\n\n          -- Policy: Users can only see watchlists from their organization\n          CREATE POLICY scouting_watchlists_org_isolation ON scouting_watchlists\n            USING (organization_id::text = current_setting('app.current_organization_id', true));\n\n          -- Policy: Allow inserts for authenticated users in their org\n          CREATE POLICY scouting_watchlists_org_insert ON scouting_watchlists\n            FOR INSERT\n            WITH CHECK (organization_id::text = current_setting('app.current_organization_id', true));\n\n          -- Policy: Allow updates for authenticated users in their org\n          CREATE POLICY scouting_watchlists_org_update ON scouting_watchlists\n            FOR UPDATE\n            USING (organization_id::text = current_setting('app.current_organization_id', true));\n\n          -- Policy: Allow deletes for authenticated users in their org\n          CREATE POLICY scouting_watchlists_org_delete ON scouting_watchlists\n            FOR DELETE\n            USING (organization_id::text = current_setting('app.current_organization_id', true));\n")
+   -> 0.0057s
+== 20260208122755 CreateScoutingWatchlists: migrated (0.1202s) ================
+
+== 20260208122824 RefactorScoutingTargetsToGlobal: migrating ==================
+-- execute("SET row_security = off;")
+   -> 0.0047s
+-- Migrating scouting targets to watchlists...
+-- execute("        -- First, deduplicate scouting_targets by riot_puuid\n        -- Keep the oldest record for each riot_puuid as canonical\n        WITH canonical_targets AS (\n          SELECT DISTINCT ON (riot_puuid) id, riot_puuid\n          FROM scouting_targets\n          WHERE riot_puuid IS NOT NULL\n          ORDER BY riot_puuid, created_at ASC\n        ),\n        -- For each non-canonical target, create a watchlist entry\n        watchlist_data AS (\n          SELECT\n            st.organization_id,\n            ct.id as canonical_target_id,\n            st.added_by_id,\n            st.assigned_to_id,\n            st.priority,\n            st.status,\n            st.notes,\n            st.last_reviewed,\n            st.metadata,\n            st.created_at,\n            st.updated_at\n          FROM scouting_targets st\n          JOIN canonical_targets ct ON st.riot_puuid = ct.riot_puuid\n        )\n        -- Insert into watchlists (including canonical targets' org data)\n        INSERT INTO scouting_watchlists (\n          id,\n          organization_id,\n          scouting_target_id,\n          added_by_id,\n          assigned_to_id,\n          priority,\n          status,\n          notes,\n          last_reviewed,\n          metadata,\n          created_at,\n          updated_at\n        )\n        SELECT\n          gen_random_uuid(),\n          organization_id,\n          canonical_target_id,\n          added_by_id,\n          assigned_to_id,\n          COALESCE(priority, 'medium'),\n          COALESCE(status, 'watching'),\n          notes,\n          last_reviewed,\n          COALESCE(metadata, '{}'::jsonb),\n          created_at,\n          updated_at\n        FROM watchlist_data\n        ON CONFLICT (organization_id, scouting_target_id) DO NOTHING;\n\n        -- Delete duplicate scouting_targets (keep only canonical ones)\n        DELETE FROM scouting_targets\n        WHERE id NOT IN (\n          SELECT DISTINCT ON (riot_puuid) id\n          FROM scouting_targets\n          WHERE riot_puuid IS NOT NULL\n          ORDER BY riot_puuid, created_at ASC\n        )\n        AND riot_puuid IS NOT NULL;\n\n        -- For targets without riot_puuid, keep all and create watchlist entries\n        INSERT INTO scouting_watchlists (\n          id,\n          organization_id,\n          scouting_target_id,\n          added_by_id,\n          assigned_to_id,\n          priority,\n          status,\n          notes,\n          last_reviewed,\n          metadata,\n          created_at,\n          updated_at\n        )\n        SELECT\n          gen_random_uuid(),\n          organization_id,\n          id,\n          added_by_id,\n          assigned_to_id,\n          COALESCE(priority, 'medium'),\n          COALESCE(status, 'watching'),\n          notes,\n          last_reviewed,\n          COALESCE(metadata, '{}'::jsonb),\n          created_at,\n          updated_at\n        FROM scouting_targets\n        WHERE riot_puuid IS NULL\n        ON CONFLICT (organization_id, scouting_target_id) DO NOTHING;\n")
+   -> 0.0075s
+   -> 0.0076s
+-- execute("SET row_security = on;")
+   -> 0.0024s
+-- execute("      ALTER TABLE scouting_targets DISABLE ROW LEVEL SECURITY;\n")
+   -> 0.0026s
+-- execute("      DROP POLICY IF EXISTS scouting_targets_org_delete ON scouting_targets;\n      DROP POLICY IF EXISTS scouting_targets_org_update ON scouting_targets;\n      DROP POLICY IF EXISTS scouting_targets_org_insert ON scouting_targets;\n      DROP POLICY IF EXISTS scouting_targets_org_isolation ON scouting_targets;\n      DROP POLICY IF EXISTS scouting_targets_select_policy ON scouting_targets;\n      DROP POLICY IF EXISTS scouting_targets_insert_policy ON scouting_targets;\n      DROP POLICY IF EXISTS scouting_targets_update_policy ON scouting_targets;\n      DROP POLICY IF EXISTS scouting_targets_delete_policy ON scouting_targets;\n")
+   -> 0.0071s
+-- remove_column(:scouting_targets, :organization_id, :uuid)
+   -> 0.0121s
+-- remove_column(:scouting_targets, :added_by_id, :uuid)
+   -> 0.0110s
+-- remove_column(:scouting_targets, :assigned_to_id, :uuid)
+   -> 0.0043s
+-- remove_column(:scouting_targets, :priority, :string)
+   -> 0.0025s
+-- remove_column(:scouting_targets, :last_reviewed, :datetime)
+   -> 0.0018s
+-- remove_index(:scouting_targets, {name: "index_scouting_targets_on_riot_puuid_and_organization_id", if_exists: true})
+   -> 0.0038s
+-- add_index(:scouting_targets, :riot_puuid, {unique: true, where: "riot_puuid IS NOT NULL"})
+   -> 0.0109s
+-- column_exists?(:scouting_targets, :real_name)
+   -> 0.0035s
+-- column_exists?(:scouting_targets, :avatar_url)
+   -> 0.0034s
+-- column_exists?(:scouting_targets, :profile_icon_id)
+   -> 0.0034s
+-- column_exists?(:scouting_targets, :peak_tier)
+   -> 0.0034s
+-- column_exists?(:scouting_targets, :peak_rank)
+   -> 0.0034s
+-- column_exists?(:scouting_targets, :last_api_sync_at)
+   -> 0.0034s
+-- index_exists?(:scouting_targets, :status)
+   -> 0.0046s
+-- index_exists?(:scouting_targets, :region)
+   -> 0.0047s
+-- add_index(:scouting_targets, :region)
+   -> 0.0131s
+-- index_exists?(:scouting_targets, :role)
+   -> 0.0056s
+-- index_exists?(:scouting_targets, :current_tier)
+   -> 0.0056s
+-- add_index(:scouting_targets, :current_tier)
+   -> 0.0075s
+-- index_exists?(:scouting_targets, :summoner_name)
+   -> 0.0064s
+-- add_index(:scouting_targets, :summoner_name)
+   -> 0.0122s
+== 20260208122824 RefactorScoutingTargetsToGlobal: migrated (0.1522s) =========
+
+== 20260208124814 AddRlsToScoutingTargets: migrating ==========================
+-- execute("      -- Enable RLS on scouting_targets\n      ALTER TABLE scouting_targets ENABLE ROW LEVEL SECURITY;\n\n      -- Policy 1: SELECT - Everyone can read (authenticated users)\n      -- This allows all orgs to see all free agents\n      CREATE POLICY scouting_targets_select_policy ON scouting_targets\n        FOR SELECT\n        USING (\n          -- Allow if user is authenticated (has current_user_id set)\n          current_setting('app.current_user_id', true) IS NOT NULL\n          AND current_setting('app.current_user_id', true) != ''\n        );\n\n      -- Policy 2: INSERT - Only system/authenticated users can create\n      -- This prevents direct database manipulation\n      CREATE POLICY scouting_targets_insert_policy ON scouting_targets\n        FOR INSERT\n        WITH CHECK (\n          -- Must be authenticated\n          current_setting('app.current_user_id', true) IS NOT NULL\n          AND current_setting('app.current_user_id', true) != ''\n        );\n\n      -- Policy 3: UPDATE - Only system/authenticated users can update\n      -- This prevents unauthorized modifications\n      CREATE POLICY scouting_targets_update_policy ON scouting_targets\n        FOR UPDATE\n        USING (\n          -- Must be authenticated\n          current_setting('app.current_user_id', true) IS NOT NULL\n          AND current_setting('app.current_user_id', true) != ''\n        );\n\n      -- Policy 4: DELETE - Only system/authenticated users can delete\n      -- This prevents unauthorized deletions\n      CREATE POLICY scouting_targets_delete_policy ON scouting_targets\n        FOR DELETE\n        USING (\n          -- Must be authenticated\n          current_setting('app.current_user_id', true) IS NOT NULL\n          AND current_setting('app.current_user_id', true) != ''\n        );\n")
+   -> 0.0052s
+== 20260208124814 AddRlsToScoutingTargets: migrated (0.0052s) =================
+
+== 20260208134932 AddTrialFieldsToOrganizations: migrating ====================
+-- add_column(:organizations, :trial_expires_at, :datetime)
+   -> 0.0049s
+-- add_column(:organizations, :trial_started_at, :datetime)
+   -> 0.0027s
+-- add_index(:organizations, :trial_expires_at)
+   -> 0.0110s
+-- add_index(:organizations, :subscription_status)
+   -> 0.0078s
+-- add_index(:users, :email, {unique: true, if_not_exists: true})
+   -> 0.0019s
+== 20260208134932 AddTrialFieldsToOrganizations: migrated (0.0286s) ===========
+
+== 20260212000000 RemoveDuplicateIndexes: migrating ===========================
+-- remove_index(:matches, {name: "index_matches_on_org_and_game_start", if_exists: true})
+   -> 0.0260s
+-- remove_index(:matches, {name: "index_matches_on_org_and_victory", if_exists: true})
+   -> 0.0212s
+-- remove_index(:player_match_stats, {name: "index_player_match_stats_on_match", if_exists: true})
+   -> 0.0175s
+-- remove_index(:player_match_stats, {name: "index_player_match_stats_on_match_id", if_exists: true})
+   -> 0.0158s
+-- remove_index(:players, {name: "index_players_on_org_and_status", if_exists: true})
+   -> 0.0382s
+-- remove_index(:schedules, {name: "index_schedules_on_org_time_type", if_exists: true})
+   -> 0.0225s
+-- remove_index(:team_goals, {name: "index_team_goals_on_org_and_status", if_exists: true})
+   -> 0.0212s
+== 20260212000000 RemoveDuplicateIndexes: migrated (0.1629s) ==================
+
+== 20260214171658 AddDatabaseMetadataViews: migrating =========================
+-- execute("CREATE MATERIALIZED VIEW IF NOT EXISTS mv_table_privileges AS\nSELECT\n  c.oid::int8 as relation_id,\n  nc.nspname as schema,\n  c.relname as name,\n  CASE\n    WHEN c.relkind = 'r' THEN 'table'\n    WHEN c.relkind = 'v' THEN 'view'\n    WHEN c.relkind = 'm' THEN 'materialized_view'\n    WHEN c.relkind = 'f' THEN 'foreign_table'\n    WHEN c.relkind = 'p' THEN 'partitioned_table'\n  END as kind,\n  coalesce(\n    jsonb_agg(\n      jsonb_build_object(\n        'grantor', grantor.rolname,\n        'grantee', grantee.rolname,\n        'privilege_type', _priv.privilege_type,\n        'is_grantable', _priv.is_grantable\n      )\n    ) filter (where _priv is not null),\n    '[]'::jsonb\n  ) as privileges,\n  now() as refreshed_at\nFROM pg_class c\nJOIN pg_namespace as nc ON nc.oid = c.relnamespace\nLEFT JOIN LATERAL (\n  SELECT grantor, grantee, privilege_type, is_grantable\n  FROM aclexplode(coalesce(c.relacl, acldefault('r', c.relowner)))\n) as _priv ON true\nLEFT JOIN pg_roles as grantor ON grantor.oid = _priv.grantor\nLEFT JOIN (\n  SELECT\n    pg_roles.oid,\n    pg_roles.rolname\n  FROM pg_roles\n  UNION ALL\n  SELECT\n    0::oid as oid, 'PUBLIC'\n) as grantee ON grantee.oid = _priv.grantee\nWHERE c.relkind IN ('r', 'v', 'm', 'f', 'p')\n  AND NOT pg_is_other_temp_schema(nc.oid)\n  AND nc.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast')\nGROUP BY\n  c.oid,\n  nc.nspname,\n  c.relname,\n  c.relkind\nWITH DATA;\n\nCREATE UNIQUE INDEX IF NOT EXISTS idx_mv_table_privileges_pkey\n  ON mv_table_privileges (relation_id);\n\nCREATE INDEX IF NOT EXISTS idx_mv_table_privileges_schema\n  ON mv_table_privileges (schema);\n")
+   -> 0.0628s
+-- execute("CREATE MATERIALIZED VIEW IF NOT EXISTS mv_available_extensions AS\nSELECT\n  e.name,\n  n.nspname AS schema,\n  e.default_version,\n  x.extversion AS installed_version,\n  e.comment,\n  now() as refreshed_at\nFROM\n  pg_available_extensions() e(name, default_version, comment)\n  LEFT JOIN pg_extension x ON e.name = x.extname\n  LEFT JOIN pg_namespace n ON x.extnamespace = n.oid\nWITH DATA;\n\nCREATE UNIQUE INDEX IF NOT EXISTS idx_mv_extensions_pkey\n  ON mv_available_extensions (name);\n")
+   -> 0.1692s
+-- execute("CREATE MATERIALIZED VIEW IF NOT EXISTS mv_timezone_names AS\nSELECT name, now() as refreshed_at\nFROM pg_timezone_names\nORDER BY name\nWITH DATA;\n\nCREATE UNIQUE INDEX IF NOT EXISTS idx_mv_timezone_names_pkey\n  ON mv_timezone_names (name);\n")
+   -> 0.5722s
+-- execute("CREATE MATERIALIZED VIEW IF NOT EXISTS mv_rls_policies AS\nSELECT\n  pol.oid::int8 AS id,\n  n.nspname AS schema,\n  c.relname AS table_name,\n  c.oid::int8 AS table_id,\n  pol.polname AS name,\n  CASE\n    WHEN pol.polpermissive THEN 'PERMISSIVE'\n    ELSE 'RESTRICTIVE'\n  END AS action,\n  array_to_json(\n    CASE\n      WHEN pol.polroles = '{0}'::oid[] THEN ARRAY['PUBLIC']::text[]\n      ELSE ARRAY(\n        SELECT pg_roles.rolname\n        FROM pg_roles\n        WHERE pg_roles.oid = ANY(pol.polroles)\n        ORDER BY pg_roles.rolname\n      )\n    END\n  ) AS roles,\n  CASE pol.polcmd\n    WHEN 'r' THEN 'SELECT'\n    WHEN 'a' THEN 'INSERT'\n    WHEN 'w' THEN 'UPDATE'\n    WHEN 'd' THEN 'DELETE'\n    WHEN '*' THEN 'ALL'\n    ELSE 'UNKNOWN'\n  END AS command,\n  pg_get_expr(pol.polqual, pol.polrelid) AS definition,\n  pg_get_expr(pol.polwithcheck, pol.polrelid) AS check_expression,\n  now() as refreshed_at\nFROM\n  pg_policy pol\n  JOIN pg_class c ON c.oid = pol.polrelid\n  LEFT JOIN pg_namespace n ON n.oid = c.relnamespace\nWHERE\n  n.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast')\nGROUP BY\n  pol.oid,\n  n.nspname,\n  c.relname,\n  c.oid,\n  pol.polname,\n  pol.polpermissive,\n  pol.polroles,\n  pol.polcmd,\n  pol.polqual,\n  pol.polwithcheck;\n\nCREATE UNIQUE INDEX IF NOT EXISTS idx_mv_rls_policies_pkey\n  ON mv_rls_policies (id);\n\nCREATE INDEX IF NOT EXISTS idx_mv_rls_policies_schema_table\n  ON mv_rls_policies (schema, table_name);\n")
+   -> 0.0481s
+-- execute("CREATE OR REPLACE FUNCTION refresh_database_metadata_views()\nRETURNS void\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  REFRESH MATERIALIZED VIEW CONCURRENTLY mv_table_privileges;\n  REFRESH MATERIALIZED VIEW CONCURRENTLY mv_available_extensions;\n  REFRESH MATERIALIZED VIEW CONCURRENTLY mv_timezone_names;\n  REFRESH MATERIALIZED VIEW CONCURRENTLY mv_rls_policies;\n\n  RAISE NOTICE 'All database metadata views refreshed at %', now();\nEND;\n$$;\n")
+   -> 0.0926s
+-- execute("COMMENT ON MATERIALIZED VIEW mv_table_privileges IS\n  'Cached table privileges to reduce expensive dashboard queries (was 72s/20% of query time)';\nCOMMENT ON MATERIALIZED VIEW mv_available_extensions IS\n  'Cached extension information (was 59s/16.6% of query time)';\nCOMMENT ON MATERIALIZED VIEW mv_timezone_names IS\n  'Cached timezone names (was 14.5s, 37 calls with 0% cache hit rate)';\nCOMMENT ON MATERIALIZED VIEW mv_rls_policies IS\n  'Cached RLS policies (was 6.2s of query time)';\nCOMMENT ON FUNCTION refresh_database_metadata_views() IS\n  'Refresh all database metadata materialized views. Run after schema changes.';\n")
+   -> 0.0021s
+== 20260214171658 AddDatabaseMetadataViews: migrated (0.9473s) ================
+
+== 20260214171659 AddPerformanceIndexes: migrating ============================
+-- add_index(:matches, [:organization_id, :created_at], {name: "idx_matches_org_created", algorithm: :concurrently, if_not_exists: true})
+   -> 0.0023s
+-- add_index(:matches, [:organization_id, :id], {name: "idx_matches_org_id", algorithm: :concurrently, if_not_exists: true})
+   -> 0.0174s
+== 20260214171659 AddPerformanceIndexes: migrated (0.0198s) ===================
+
+== 20260217120000 CreateMessages: migrating ===================================
+-- create_table(:messages, {id: :uuid})
+   -> 0.1070s
+-- add_index(:messages, [:organization_id, :user_id, :recipient_id, :created_at], {name: "idx_messages_dm_created_at"})
+   -> 0.0193s
+-- add_index(:messages, [:organization_id, :recipient_id, :user_id, :created_at], {name: "idx_messages_dm_reverse"})
+   -> 0.0236s
+-- add_index(:messages, [:organization_id, :user_id, :recipient_id, :created_at], {where: "deleted = false", name: "idx_messages_active_dm"})
+   -> 0.0323s
+== 20260217120000 CreateMessages: migrated (0.1825s) ==========================
+
+== 20260218120000 AddAnalyticsPerformanceIndexes: migrating ===================
+-- add_index(:player_match_stats, [:player_id, :champion], {name: "idx_pms_player_champion", algorithm: :concurrently, if_not_exists: true})
+   -> 0.0380s
+-- add_index(:player_match_stats, [:player_id, :performance_score], {name: "idx_pms_player_performance_score", algorithm: :concurrently, if_not_exists: true})
+   -> 0.0326s
+-- add_index(:player_match_stats, [:player_id, :vision_score], {name: "idx_pms_player_vision_score", algorithm: :concurrently, if_not_exists: true})
+   -> 0.0558s
+-- add_index(:player_match_stats, [:player_id, :cs_per_min], {name: "idx_pms_player_cs_per_min", algorithm: :concurrently, if_not_exists: true})
+   -> 0.0348s
+-- add_index(:matches, [:organization_id, :match_type], {name: "idx_matches_org_match_type", algorithm: :concurrently, if_not_exists: true})
+   -> 0.0369s
+== 20260218120000 AddAnalyticsPerformanceIndexes: migrated (0.1985s) ==========
+
+== 20260226084910 ChangeCompetitiveMatchesExternalMatchIdToScopedByOrg: migrating 
+-- remove_index(:competitive_matches, :external_match_id)
+   -> 0.0126s
+-- add_index(:competitive_matches, [:organization_id, :external_match_id], {unique: true, name: "index_competitive_matches_on_org_and_external_match_id"})
+   -> 0.0132s
+== 20260226084910 ChangeCompetitiveMatchesExternalMatchIdToScopedByOrg: migrated (0.0259s) 
+
+== 20260226100000 CreateSavedBuilds: migrating ================================
+-- create_table(:saved_builds, {id: :uuid})
+   -> 0.1175s
+-- add_index(:saved_builds, [:organization_id, :champion, :role], {name: "idx_saved_builds_org_champion_role"})
+   -> 0.0217s
+-- add_index(:saved_builds, [:organization_id, :patch_version], {name: "idx_saved_builds_org_patch"})
+   -> 0.0359s
+-- add_index(:saved_builds, [:organization_id, :is_public], {name: "idx_saved_builds_org_public"})
+   -> 0.0186s
+-- add_index(:saved_builds, [:organization_id, :win_rate], {name: "idx_saved_builds_win_rate"})
+   -> 0.0162s
+-- add_index(:saved_builds, [:organization_id, :champion, :role, :items_fingerprint], {unique: true, where: "data_source = 'aggregated'", name: "idx_saved_builds_aggregated_unique"})
+   -> 0.0305s
+== 20260226100000 CreateSavedBuilds: migrated (0.2409s) =======================
+
+== 20260306120000 AddExtendedStatsToPlayerMatchStats: migrating ===============
+-- change_table(:player_match_stats, {bulk: true})
+   -> 0.0307s
+-- add_index(:player_match_stats, :objectives_stolen, {name: "idx_pms_objectives_stolen", where: "objectives_stolen > 0"})
+   -> 0.0257s
+-- add_index(:player_match_stats, :crowd_control_score, {name: "idx_pms_cc_score"})
+   -> 0.0191s
+== 20260306120000 AddExtendedStatsToPlayerMatchStats: migrated (0.0757s) ======
+
+== 20260319120000 CreateAiChampionMatrices: migrating =========================
+-- create_table(:ai_champion_matrices, {id: :uuid})
+   -> 0.0176s
+-- add_index(:ai_champion_matrices, [:champion_a, :champion_b, :patch, :league], {unique: true, name: "index_ai_champion_matrices_unique", where: "patch IS NOT NULL AND league IS NOT NULL"})
+   -> 0.0105s
+-- add_index(:ai_champion_matrices, [:champion_a, :champion_b], {name: "index_ai_champion_matrices_on_pair"})
+   -> 0.0111s
+== 20260319120000 CreateAiChampionMatrices: migrated (0.0394s) ================
+
+== 20260319120001 CreateAiChampionVectors: migrating ==========================
+-- create_table(:ai_champion_vectors, {id: :uuid})
+   -> 0.0233s
+-- add_index(:ai_champion_vectors, :champion_name, {unique: true})
+   -> 0.0075s
+== 20260319120001 CreateAiChampionVectors: migrated (0.0310s) =================
+
+== 20260322120000 RestoreMessagesRecipientId: migrating =======================
+-- column_exists?(:messages, :recipient_id)
+   -> 0.0046s
+-- index_exists?(:messages, [:organization_id, :user_id, :recipient_id, :created_at], {name: "idx_messages_dm_created_at"})
+   -> 0.0094s
+-- index_exists?(:messages, [:organization_id, :recipient_id, :user_id, :created_at], {name: "idx_messages_dm_reverse"})
+   -> 0.0069s
+-- index_exists?(:messages, [:organization_id, :user_id, :recipient_id, :created_at], {name: "idx_messages_active_dm"})
+   -> 0.0080s
+-- index_exists?(:messages, :recipient_id)
+   -> 0.0082s
+== 20260322120000 RestoreMessagesRecipientId: migrated (0.0386s) ==============
+
+== 20260323120000 CreateFeedbacks: migrating ==================================
+-- create_table(:feedbacks)
+   -> 0.0694s
+-- add_index(:feedbacks, :category)
+   -> 0.0142s
+-- add_index(:feedbacks, :status)
+   -> 0.0098s
+== 20260323120000 CreateFeedbacks: migrated (0.0936s) =========================
+
+== 20260323130000 CreateFeedbackVotes: migrating ==============================
+-- create_table(:feedback_votes)
+   -> 0.0328s
+-- add_index(:feedback_votes, [:feedback_id, :user_id], {unique: true})
+   -> 0.0126s
+-- add_column(:feedbacks, :votes_count, :integer, {null: false, default: 0})
+   -> 0.0034s
+== 20260323130000 CreateFeedbackVotes: migrated (0.0490s) =====================
+
+== 20260404000001 CreateAvailabilityWindows: migrating ========================
+-- create_table(:availability_windows, {id: :uuid, default: #<Proc:0x00007a9889a29ad0 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260404000001_create_availability_windows.rb:5 (lambda)>})
+   -> 0.0378s
+-- add_index(:availability_windows, [:organization_id, :active])
+   -> 0.0081s
+-- add_index(:availability_windows, [:game, :region, :active])
+   -> 0.0102s
+-- add_index(:availability_windows, :day_of_week)
+   -> 0.0145s
+== 20260404000001 CreateAvailabilityWindows: migrated (0.0709s) ===============
+
+== 20260404000002 CreateScrimRequests: migrating ==============================
+-- create_table(:scrim_requests, {id: :uuid, default: #<Proc:0x00007a9888eeee40 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260404000002_create_scrim_requests.rb:5 (lambda)>})
+   -> 0.0662s
+-- add_index(:scrim_requests, :status)
+   -> 0.0127s
+-- add_index(:scrim_requests, [:requesting_organization_id, :status])
+   -> 0.0180s
+-- add_index(:scrim_requests, [:target_organization_id, :status])
+   -> 0.0202s
+-- add_index(:scrim_requests, :expires_at)
+   -> 0.0236s
+== 20260404000002 CreateScrimRequests: migrated (0.1409s) =====================
+
+== 20260404000003 AddScrimsLolFieldsToScrims: migrating =======================
+-- add_column(:scrims, :source, :string, {default: "internal"})
+   -> 0.0055s
+-- add_column(:scrims, :scrim_request_id, :uuid)
+   -> 0.0019s
+-- add_index(:scrims, :scrim_request_id)
+   -> 0.0490s
+-- add_index(:scrims, :source)
+   -> 0.0461s
+== 20260404000003 AddScrimsLolFieldsToScrims: migrated (0.1026s) ==============
+
+== 20260404000004 AddPublicProfileToOrganizations: migrating ==================
+-- add_column(:organizations, :is_public, :boolean, {default: false, null: false})
+   -> 0.0067s
+-- add_column(:organizations, :public_tagline, :string, {limit: 200})
+   -> 0.0025s
+-- add_column(:organizations, :discord_invite_url, :string)
+   -> 0.0018s
+-- add_index(:organizations, :is_public, {where: "(is_public = true)"})
+   -> 0.0394s
+== 20260404000004 AddPublicProfileToOrganizations: migrated (0.0506s) =========
+
+== 20260404152002 CreateInhouses: migrating ===================================
+-- create_table(:inhouses, {id: :uuid, default: #<Proc:0x00007a9888071930 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260404152002_create_inhouses.rb:5 (lambda)>})
+   -> 0.0602s
+-- add_foreign_key(:inhouses, :users, {column: :created_by_user_id})
+   -> 0.0049s
+-- create_table(:inhouse_participations, {id: :uuid, default: #<Proc:0x00007a987a655cd8 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260404152002_create_inhouses.rb:18 (lambda)>})
+   -> 0.0885s
+-- add_index(:inhouse_participations, [:inhouse_id, :player_id], {unique: true})
+   -> 0.0166s
+== 20260404152002 CreateInhouses: migrated (0.1704s) ==========================
+
+== 20260405000001 AddFocusAreaToAvailabilityWindows: migrating ================
+-- add_column(:availability_windows, :focus_area, :string)
+   -> 0.0039s
+== 20260405000001 AddFocusAreaToAvailabilityWindows: migrated (0.0039s) =======
+
+== 20260405000002 AddDraftTypeToScrimsAndAvailability: migrating ==============
+-- add_column(:scrims, :draft_type, :string)
+   -> 0.0036s
+-- add_column(:availability_windows, :draft_type, :string)
+   -> 0.0019s
+== 20260405000002 AddDraftTypeToScrimsAndAvailability: migrated (0.0055s) =====
+
+== 20260405000003 AddWinsLossesToInhouseParticipations: migrating =============
+-- add_column(:inhouse_participations, :wins, :integer, {default: 0, null: false})
+   -> 0.0050s
+-- add_column(:inhouse_participations, :losses, :integer, {default: 0, null: false})
+   -> 0.0033s
+== 20260405000003 AddWinsLossesToInhouseParticipations: migrated (0.0084s) ====
+
+== 20260405000004 AddGamesAndDraftTypeToScrimRequests: migrating ==============
+-- add_column(:scrim_requests, :games_planned, :integer, {default: 3})
+   -> 0.0048s
+-- add_column(:scrim_requests, :draft_type, :string)
+   -> 0.0017s
+== 20260405000004 AddGamesAndDraftTypeToScrimRequests: migrated (0.0066s) =====
+
+== 20260405120000 AddCaptainDraftToInhouses: migrating ========================
+-- add_column(:inhouses, :blue_captain_id, :uuid)
+   -> 0.0037s
+-- add_column(:inhouses, :red_captain_id, :uuid)
+   -> 0.0018s
+-- add_column(:inhouses, :draft_pick_number, :integer)
+   -> 0.0018s
+-- add_column(:inhouses, :formation_mode, :string)
+   -> 0.0017s
+-- add_foreign_key(:inhouses, :players, {column: :blue_captain_id})
+   -> 0.0048s
+-- add_foreign_key(:inhouses, :players, {column: :red_captain_id})
+   -> 0.0032s
+-- add_column(:inhouse_participations, :is_captain, :boolean, {default: false, null: false})
+   -> 0.0036s
+== 20260405120000 AddCaptainDraftToInhouses: migrated (0.0209s) ===============
+
+== 20260405130000 AddDiscordUserIdToPlayers: migrating ========================
+-- add_column(:players, :discord_user_id, :string)
+   -> 0.0037s
+-- add_index(:players, :discord_user_id, {unique: true, where: "discord_user_id IS NOT NULL"})
+   -> 0.0428s
+== 20260405130000 AddDiscordUserIdToPlayers: migrated (0.0465s) ===============
+
+== 20260405130001 CreateInhouseQueues: migrating ==============================
+-- create_table(:inhouse_queues, {id: :uuid, default: #<Proc:0x00007a987ae1e258 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260405130001_create_inhouse_queues.rb:16 (lambda)>})
+   -> 0.0669s
+-- add_foreign_key(:inhouse_queues, :users, {column: :created_by_user_id})
+   -> 0.0047s
+-- create_table(:inhouse_queue_entries, {id: :uuid, default: #<Proc:0x00007a987ae138f8 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260405130001_create_inhouse_queues.rb:27 (lambda)>})
+   -> 0.0653s
+-- add_index(:inhouse_queue_entries, [:inhouse_queue_id, :player_id], {unique: true})
+   -> 0.0181s
+-- add_index(:inhouse_queue_entries, [:inhouse_queue_id, :role])
+   -> 0.0124s
+== 20260405130001 CreateInhouseQueues: migrated (0.1677s) =====================
+
+== 20260405200000 AddRoleSnapshotsToInhouseParticipations: migrating ==========
+-- add_column(:inhouse_participations, :role, :string)
+   -> 0.0038s
+-- add_column(:inhouse_participations, :mu_snapshot, :float)
+   -> 0.0019s
+-- add_column(:inhouse_participations, :sigma_snapshot, :float)
+   -> 0.0017s
+== 20260405200000 AddRoleSnapshotsToInhouseParticipations: migrated (0.0076s) =
+
+== 20260405200001 CreatePlayerInhouseRatings: migrating =======================
+-- create_table(:player_inhouse_ratings, {id: :uuid})
+   -> 0.0667s
+-- add_index(:player_inhouse_ratings, [:player_id, :role], {unique: true})
+   -> 0.0165s
+-- add_index(:player_inhouse_ratings, [:organization_id, :role])
+   -> 0.0148s
+== 20260405200001 CreatePlayerInhouseRatings: migrated (0.0981s) ==============
+
+== 20260405200002 AddMmrDeltaToInhouseParticipations: migrating ===============
+-- add_column(:inhouse_participations, :mmr_delta, :integer)
+   -> 0.0040s
+== 20260405200002 AddMmrDeltaToInhouseParticipations: migrated (0.0041s) ======
+
+== 20260406000001 CreateStatusTables: migrating ===============================
+-- create_table(:status_incidents, {id: :uuid, default: #<Proc:0x00007a988aa19210 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260406000001_create_status_tables.rb:5 (lambda)>})
+   -> 0.0421s
+-- add_foreign_key(:status_incidents, :users, {column: :created_by_user_id})
+   -> 0.0038s
+-- add_index(:status_incidents, :status)
+   -> 0.0191s
+-- add_index(:status_incidents, :severity)
+   -> 0.0148s
+-- add_index(:status_incidents, :started_at)
+   -> 0.0205s
+-- create_table(:status_incident_updates, {id: :uuid, default: #<Proc:0x00007a988a4640b8 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260406000001_create_status_tables.rb:25 (lambda)>})
+   -> 0.0430s
+-- add_foreign_key(:status_incident_updates, :users, {column: :created_by_user_id})
+   -> 0.0032s
+== 20260406000001 CreateStatusTables: migrated (0.1468s) ======================
+
+== 20260406000002 CreateStatusSnapshots: migrating ============================
+-- create_table(:status_snapshots, {id: :uuid, default: #<Proc:0x00007a988a76ab40 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260406000002_create_status_snapshots.rb:5 (lambda)>})
+   -> 0.0327s
+-- add_index(:status_snapshots, [:component, :checked_at])
+   -> 0.0104s
+== 20260406000002 CreateStatusSnapshots: migrated (0.0432s) ===================
+
+== 20260406100001 CreateScrimMessages: migrating ==============================
+-- create_table(:scrim_messages, {id: :uuid, default: #<Proc:0x00007a988a2d0b20 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260406100001_create_scrim_messages.rb:5 (lambda)>})
+   -> 0.1045s
+-- add_index(:scrim_messages, [:scrim_id, :created_at], {name: "index_scrim_messages_on_scrim_id_and_created_at"})
+   -> 0.0108s
+== 20260406100001 CreateScrimMessages: migrated (0.1154s) =====================
+
+== 20260406200002 CreateScrimResultReports: migrating =========================
+-- create_table(:scrim_result_reports, {id: :uuid})
+   -> 0.0641s
+-- add_index(:scrim_result_reports, [:scrim_request_id, :organization_id], {unique: true, name: "idx_scrim_result_reports_unique_per_org"})
+   -> 0.0124s
+== 20260406200002 CreateScrimResultReports: migrated (0.0767s) ================
+
+== 20260406300001 AddDiscordUserIdToUsers: migrating ==========================
+-- add_column(:users, :discord_user_id, :string)
+   -> 0.0038s
+-- add_index(:users, :discord_user_id, {unique: true, where: "discord_user_id IS NOT NULL"})
+   -> 0.0194s
+== 20260406300001 AddDiscordUserIdToUsers: migrated (0.0232s) =================
+
+== 20260407100001 AddAliasToPlayers: migrating ================================
+== 20260407100001 AddAliasToPlayers: migrated (0.0000s) =======================
+
+== 20260407200001 AddSourceToFeedbacks: migrating =============================
+-- add_column(:feedbacks, :source, :string, {null: false, default: "prostaff"})
+   -> 0.0044s
+-- add_index(:feedbacks, :source)
+   -> 0.0116s
+== 20260407200001 AddSourceToFeedbacks: migrated (0.0161s) ====================
+
+== 20260409193540 MakePlayerOrganizationOptional: migrating ===================
+-- change_column_null(:players, :organization_id, true)
+   -> 0.0096s
+== 20260409193540 MakePlayerOrganizationOptional: migrated (0.0096s) ==========
+
+== 20260411100001 CreateTournaments: migrating ================================
+-- create_table(:tournaments, {id: :uuid, default: #<Proc:0x00007a98899f7648 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260411100001_create_tournaments.rb:5 (lambda)>})
+   -> 0.0344s
+-- add_index(:tournaments, :status)
+   -> 0.0140s
+-- add_index(:tournaments, :scheduled_start_at)
+   -> 0.0100s
+== 20260411100001 CreateTournaments: migrated (0.0586s) =======================
+
+== 20260411100002 CreateTournamentTeams: migrating ============================
+-- create_table(:tournament_teams, {id: :uuid, default: #<Proc:0x00007a9888ecb058 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260411100002_create_tournament_teams.rb:5 (lambda)>})
+   -> 0.0537s
+-- add_index(:tournament_teams, [:tournament_id, :organization_id], {unique: true, name: "idx_tournament_teams_unique_per_org"})
+   -> 0.0075s
+-- add_index(:tournament_teams, :status)
+   -> 0.0202s
+== 20260411100002 CreateTournamentTeams: migrated (0.0815s) ===================
+
+== 20260411100003 CreateTournamentRosterSnapshots: migrating ==================
+-- create_table(:tournament_roster_snapshots, {id: :uuid, default: #<Proc:0x00007a9888f367e0 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260411100003_create_tournament_roster_snapshots.rb:8 (lambda)>})
+   -> 0.0599s
+-- add_index(:tournament_roster_snapshots, [:tournament_team_id, :player_id], {unique: true, name: "idx_roster_snapshots_unique_per_player"})
+   -> 0.0265s
+== 20260411100003 CreateTournamentRosterSnapshots: migrated (0.0866s) =========
+
+== 20260411100004 CreateTournamentMatches: migrating ==========================
+-- create_table(:tournament_matches, {id: :uuid, default: #<Proc:0x00007a987a65e310 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260411100004_create_tournament_matches.rb:5 (lambda)>})
+   -> 0.1001s
+-- add_index(:tournament_matches, :status)
+   -> 0.0116s
+-- add_index(:tournament_matches, :next_match_winner_id)
+   -> 0.0122s
+-- add_index(:tournament_matches, :next_match_loser_id)
+   -> 0.0079s
+== 20260411100004 CreateTournamentMatches: migrated (0.1321s) =================
+
+== 20260411100005 CreateMatchReports: migrating ===============================
+-- create_table(:match_reports, {id: :uuid, default: #<Proc:0x00007a987a94e340 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260411100005_create_match_reports.rb:5 (lambda)>})
+   -> 0.0641s
+-- add_index(:match_reports, [:tournament_match_id, :tournament_team_id], {unique: true, name: "idx_match_reports_unique_per_team"})
+   -> 0.0095s
+-- add_index(:match_reports, :status)
+   -> 0.0154s
+== 20260411100005 CreateMatchReports: migrated (0.0892s) ======================
+
+== 20260411100006 CreateTeamCheckins: migrating ===============================
+-- create_table(:team_checkins, {id: :uuid, default: #<Proc:0x00007a987a9e2ea0 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260411100006_create_team_checkins.rb:5 (lambda)>})
+   -> 0.0378s
+-- add_index(:team_checkins, [:tournament_match_id, :tournament_team_id], {unique: true, name: "idx_team_checkins_unique_per_team"})
+   -> 0.0089s
+== 20260411100006 CreateTeamCheckins: migrated (0.0468s) ======================
+
+== 20260412000001 AddTeamTagToOrganizations: migrating ========================
+-- add_column(:organizations, :team_tag, :string, {limit: 5})
+   -> 0.0042s
+== 20260412000001 AddTeamTagToOrganizations: migrated (0.0042s) ===============
+
+== 20260414124103 RevokeSupabaseAnonRoleAccess: migrating =====================
+-- execute("SELECT 1 FROM pg_roles WHERE rolname = 'anon'")
+   -> 0.0032s
+== 20260414124103 RevokeSupabaseAnonRoleAccess: migrated (0.0032s) ============
+
+== 20260414145951 AddScoutingOriginToPlayers: migrating =======================
+-- add_column(:players, :scouted_from_id, :uuid, {null: true})
+   -> 0.0036s
+-- add_column(:players, :scouting_data_snapshot, :jsonb, {null: false, default: {}})
+   -> 0.0029s
+-- add_index(:players, :scouted_from_id)
+   -> 0.0090s
+-- add_foreign_key(:players, :scouting_targets, {column: :scouted_from_id, on_delete: :nullify})
+   -> 0.0045s
+== 20260414145951 AddScoutingOriginToPlayers: migrated (0.0202s) ==============
+
+== 20260415174436 AddSeasonHistoryToScoutingTargets: migrating ================
+-- add_column(:scouting_targets, :season_history, :jsonb, {default: []})
+   -> 0.0051s
+== 20260415174436 AddSeasonHistoryToScoutingTargets: migrated (0.0051s) =======
+
+== 20260416120000 AddChampionPoolIndex: migrating =============================
+-- index_exists?(:player_match_stats, [:player_id, :champion, :created_at], {name: "idx_pms_player_champion_date"})
+   -> 0.0115s
+-- add_index(:player_match_stats, [:player_id, :champion, :created_at], {name: "idx_pms_player_champion_date", algorithm: :concurrently})
+   -> 0.0203s
+== 20260416120000 AddChampionPoolIndex: migrated (0.0319s) ====================
+
+== 20260419000001 FixSchemaMigrationsRls: migrating ===========================
+-- execute("DROP POLICY IF EXISTS schema_migrations_deny_all ON schema_migrations;")
+   -> 0.0077s
+-- execute("DROP POLICY IF EXISTS ar_internal_metadata_deny_all ON ar_internal_metadata;")
+   -> 0.0013s
+-- execute("ALTER TABLE schema_migrations DISABLE ROW LEVEL SECURITY;")
+   -> 0.0014s
+-- execute("ALTER TABLE ar_internal_metadata DISABLE ROW LEVEL SECURITY;")
+   -> 0.0014s
+== 20260419000001 FixSchemaMigrationsRls: migrated (0.0119s) ==================
+
+== 20260419000002 AddSourceAppToUsersAndPlayers: migrating ====================
+-- add_column(:users, :source_app, :string, {null: false, default: "prostaff"})
+   -> 0.0062s
+-- add_column(:players, :source_app, :string, {null: false, default: "arena_br"})
+   -> 0.0031s
+-- change_column_null(:password_reset_tokens, :user_id, true)
+   -> 0.0017s
+-- add_column(:password_reset_tokens, :player_id, :uuid)
+   -> 0.0018s
+-- add_index(:users, :source_app)
+   -> 0.0125s
+-- add_index(:players, :source_app)
+   -> 0.0142s
+-- add_index(:password_reset_tokens, :player_id)
+   -> 0.0171s
+-- add_foreign_key(:password_reset_tokens, :players, {on_delete: :cascade})
+   -> 0.0050s
+-- execute("      ALTER TABLE password_reset_tokens\n        ADD CONSTRAINT chk_token_owner\n        CHECK (\n          (user_id IS NOT NULL AND player_id IS NULL) OR\n          (user_id IS NULL AND player_id IS NOT NULL)\n        );\n")
+   -> 0.0019s
+== 20260419000002 AddSourceAppToUsersAndPlayers: migrated (0.0636s) ===========
+
+== 20260420000001 AddLineToPlayers: migrating =================================
+-- add_column(:players, :line, :string, {default: "main", null: false})
+   -> 0.0050s
+-- add_index(:players, :line)
+   -> 0.0199s
+== 20260420000001 AddLineToPlayers: migrated (0.0250s) ========================
+
+== 20260420000003 AddEnabledLinesToOrganizations: migrating ===================
+-- add_column(:organizations, :enabled_lines, :string, {array: true, default: ["main"], null: false})
+   -> 0.0065s
+-- add_index(:organizations, :enabled_lines, {using: :gin})
+   -> 0.0034s
+== 20260420000003 AddEnabledLinesToOrganizations: migrated (0.0100s) ==========
+
+== 20260420000004 AddOpponentChampionToPlayerMatchStats: migrating ============
+-- add_column(:player_match_stats, :opponent_champion, :string)
+   -> 0.0037s
+-- add_index(:player_match_stats, :opponent_champion, {name: "idx_pms_opponent_champion"})
+   -> 0.1638s
+== 20260420000004 AddOpponentChampionToPlayerMatchStats: migrated (0.1675s) ===
+
+== 20260422000001 AddIndexToStatusSnapshots: migrating ========================
+-- add_index(:status_snapshots, [:component, :checked_at], {order: {checked_at: :desc}, algorithm: :concurrently, if_not_exists: true, name: "idx_status_snapshots_component_checked_at"})
+   -> 0.0761s
+== 20260422000001 AddIndexToStatusSnapshots: migrated (0.0761s) ===============
+
+== 20260424000001 AddNullPairIndexToAiChampionMatrices: migrating =============
+-- add_index(:ai_champion_matrices, [:champion_a, :champion_b], {name: "index_ai_champion_matrices_null_pair", unique: true, where: "patch IS NULL AND league IS NULL"})
+   -> 0.0304s
+== 20260424000001 AddNullPairIndexToAiChampionMatrices: migrated (0.0304s) ====
+
+== 20260426000001 AddCompetitiveTeamNameToOrganizations: migrating ============
+-- add_column(:organizations, :competitive_team_name, :string, {comment: "Competitive team name used to identify the org's matches in Leaguepedia (e.g. 'paiN Gaming')"})
+   -> 0.0055s
+== 20260426000001 AddCompetitiveTeamNameToOrganizations: migrated (0.0056s) ===
+
+== 20260426193655 AddRecipientTypeToMessages: migrating =======================
+-- add_column(:messages, :recipient_type, :string, {default: "User", null: false})
+   -> 0.0045s
+== 20260426193655 AddRecipientTypeToMessages: migrated (0.0046s) ==============
+
+== 20260426193938 SupportPlayerMessagingSenderTypeRemoveFKs: migrating ========
+-- remove_foreign_key(:messages, {column: :recipient_id, if_exists: true})
+   -> 0.0139s
+-- remove_foreign_key(:messages, {column: :user_id, if_exists: true})
+   -> 0.0121s
+-- add_column(:messages, :sender_type, :string, {default: "User", null: false})
+   -> 0.0029s
+== 20260426193938 SupportPlayerMessagingSenderTypeRemoveFKs: migrated (0.0289s) 
+
+== 20260426194058 RemoveMessagesUserForeignKeys: migrating ====================
+== 20260426194058 RemoveMessagesUserForeignKeys: migrated (0.0000s) ===========
+
+== 20260426194356 AddSenderTypeToMessages: migrating ==========================
+-- add_column(:messages, :sender_type, :string, {default: "User", null: false, if_not_exists: true})
+   -> 0.0041s
+== 20260426194356 AddSenderTypeToMessages: migrated (0.0041s) =================
+
+== 20260428120000 CreateDraftSimulations: migrating ===========================
+-- create_table(:draft_simulations, {id: :uuid, default: #<Proc:0x00007a9889fc7c30 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260428120000_create_draft_simulations.rb:5 (lambda)>})
+   -> 0.0329s
+-- add_foreign_key(:draft_simulations, :organizations, {on_delete: :cascade})
+   -> 0.0041s
+-- add_index(:draft_simulations, :organization_id)
+   -> 0.0161s
+-- add_index(:draft_simulations, :series_id)
+   -> 0.0084s
+-- add_index(:draft_simulations, [:organization_id, :series_id, :game_number], {unique: true, name: "index_draft_simulations_on_org_series_game"})
+   -> 0.0090s
+== 20260428120000 CreateDraftSimulations: migrated (0.0707s) ==================
+
+== 20260428130000 CreateMlPredictionLogs: migrating ===========================
+-- create_table(:ml_prediction_logs, {id: :uuid, default: #<Proc:0x00007a9889d126c0 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260428130000_create_ml_prediction_logs.rb:5 (lambda)>})
+   -> 0.0303s
+-- add_index(:ml_prediction_logs, :predicted_at, {order: {predicted_at: :desc}})
+   -> 0.0087s
+-- add_index(:ml_prediction_logs, :match_id)
+   -> 0.0099s
+== 20260428130000 CreateMlPredictionLogs: migrated (0.0490s) ==================
+
+== 20260429210000 AddGameToScrims: migrating ==================================
+-- add_column(:scrims, :game, :string, {null: false, default: "league_of_legends"})
+   -> 0.0046s
+-- add_index(:scrims, :game)
+   -> 0.0141s
+-- add_index(:scrims, [:game, :visibility, :scheduled_at], {name: "idx_scrims_game_visibility_scheduled"})
+   -> 0.0072s
+== 20260429210000 AddGameToScrims: migrated (0.0260s) =========================
+
+== 20260511120000 AddGameFingerprintToCompetitiveMatches: migrating ===========
+-- add_column(:competitive_matches, :game_fingerprint, :string)
+   -> 0.0037s
+== 20260511120000 AddGameFingerprintToCompetitiveMatches: migrated (0.0037s) ==
+
+== 20260606100000 CreateContracts: migrating ==================================
+-- create_table(:contracts, {id: :uuid})
+   -> 0.0279s
+-- add_foreign_key(:contracts, :organizations, {column: :organization_id, name: "fk_contracts_organization"})
+   -> 0.0037s
+-- add_foreign_key(:contracts, :players, {column: :player_id, name: "fk_contracts_player"})
+   -> 0.0038s
+-- add_foreign_key(:contracts, :users, {column: :created_by_id, name: "fk_contracts_created_by"})
+   -> 0.0037s
+-- add_foreign_key(:contracts, :users, {column: :updated_by_id, name: "fk_contracts_updated_by"})
+   -> 0.0030s
+-- add_foreign_key(:contracts, :contracts, {column: :renewed_from_id, name: "fk_contracts_renewed_from"})
+   -> 0.0027s
+-- add_index(:contracts, :organization_id)
+   -> 0.0100s
+-- add_index(:contracts, :player_id)
+   -> 0.0064s
+-- add_index(:contracts, [:organization_id, :status])
+   -> 0.0059s
+-- add_index(:contracts, [:organization_id, :end_date])
+   -> 0.0075s
+-- add_index(:contracts, [:player_id, :status])
+   -> 0.0077s
+-- add_index(:contracts, [:organization_id, :end_date, :status], {name: "idx_contracts_expiry_lookup"})
+   -> 0.0085s
+-- add_index(:contracts, :renewed_from_id)
+   -> 0.0066s
+== 20260606100000 CreateContracts: migrated (0.0977s) =========================
+
+== 20260606100100 CreateContractBonuses: migrating ============================
+-- create_table(:contract_bonuses, {id: :uuid})
+   -> 0.0171s
+-- add_foreign_key(:contract_bonuses, :contracts, {column: :contract_id, name: "fk_contract_bonuses_contract"})
+   -> 0.0043s
+-- add_foreign_key(:contract_bonuses, :organizations, {column: :organization_id, name: "fk_contract_bonuses_organization"})
+   -> 0.0031s
+-- add_index(:contract_bonuses, :contract_id)
+   -> 0.0063s
+-- add_index(:contract_bonuses, [:organization_id, :status])
+   -> 0.0074s
+== 20260606100100 CreateContractBonuses: migrated (0.0384s) ===================
+
+== 20260606100200 CreateBudgetAllocations: migrating ==========================
+-- create_table(:budget_allocations, {id: :uuid})
+   -> 0.0185s
+-- add_foreign_key(:budget_allocations, :organizations, {column: :organization_id, name: "fk_budget_allocs_organization"})
+   -> 0.0037s
+-- add_foreign_key(:budget_allocations, :users, {column: :created_by_id, name: "fk_budget_allocs_created_by"})
+   -> 0.0032s
+-- add_index(:budget_allocations, [:organization_id, :status])
+   -> 0.0094s
+-- add_index(:budget_allocations, [:organization_id, :start_date, :end_date], {name: "idx_budget_allocs_period"})
+   -> 0.0054s
+== 20260606100200 CreateBudgetAllocations: migrated (0.0404s) =================
+
+== 20260606100300 CreateExpenses: migrating ===================================
+-- create_table(:expenses, {id: :uuid})
+   -> 0.0210s
+-- add_foreign_key(:expenses, :organizations, {column: :organization_id, name: "fk_expenses_organization"})
+   -> 0.0036s
+-- add_foreign_key(:expenses, :budget_allocations, {column: :budget_allocation_id, name: "fk_expenses_budget_allocation"})
+   -> 0.0035s
+-- add_foreign_key(:expenses, :users, {column: :created_by_id, name: "fk_expenses_created_by"})
+   -> 0.0031s
+-- add_foreign_key(:expenses, :users, {column: :approved_by_id, name: "fk_expenses_approved_by"})
+   -> 0.0033s
+-- add_foreign_key(:expenses, :players, {column: :player_id, name: "fk_expenses_player"})
+   -> 0.0034s
+-- add_index(:expenses, [:organization_id, :category])
+   -> 0.0070s
+-- add_index(:expenses, [:organization_id, :expense_date])
+   -> 0.0070s
+-- add_index(:expenses, [:organization_id, :status])
+   -> 0.0060s
+-- add_index(:expenses, :budget_allocation_id)
+   -> 0.0053s
+-- add_index(:expenses, [:player_id, :category])
+   -> 0.0074s
+== 20260606100300 CreateExpenses: migrated (0.0710s) ==========================
+
+== 20260606200000 MigratePlayerContracts: migrating ===========================
+-- MigratePlayerContracts: created=0 skipped=0
+== 20260606200000 MigratePlayerContracts: migrated (0.0885s) ==================
+
+== 20260606200100 DropPlayerContractCache: migrating ==========================
+-- remove_column(:players, :salary)
+   -> 0.0099s
+-- remove_column(:players, :contract_start_date)
+   -> 0.0025s
+-- remove_column(:players, :contract_end_date)
+   -> 0.0021s
+== 20260606200100 DropPlayerContractCache: migrated (0.0147s) =================
+
+== 20260613100000 AddRosterIntelligenceFieldsToPlayers: migrating =============
+-- add_column(:players, :residency, :string, {comment: "Import slot classification: resident | non_resident | na_resident | americas_resident | native_resident. See Constants::Player::RESIDENCIES."})
+   -> 0.0053s
+-- add_column(:players, :player_type, :string, {default: "player", null: false, comment: "Record type: player | coach | analyst | manager"})
+   -> 0.0066s
+-- add_column(:players, :staff_role, :string, {comment: "Coaching staff function when player_type != player (e.g. head_coach, assistant_coach, analyst)"})
+   -> 0.0034s
+-- add_index(:players, :residency)
+   -> 0.0106s
+-- add_index(:players, :player_type)
+   -> 0.0087s
+== 20260613100000 AddRosterIntelligenceFieldsToPlayers: migrated (0.0349s) ====
+
+== 20260613100100 CreatePlayerRankSnapshots: migrating ========================
+-- create_table(:player_rank_snapshots, {id: :uuid})
+   -> 0.0403s
+-- add_index(:player_rank_snapshots, [:player_id, :queue_type, :recorded_on], {unique: true, name: "idx_player_rank_snapshots_unique"})
+   -> 0.0076s
+-- add_index(:player_rank_snapshots, [:player_id, :recorded_on])
+   -> 0.0091s
+== 20260613100100 CreatePlayerRankSnapshots: migrated (0.0572s) ===============
+
+== 20260613200000 CreateChampionPatchStats: migrating =========================
+-- create_table(:champion_patch_stats, {id: :uuid})
+   -> 0.0265s
+-- add_index(:champion_patch_stats, [:champion_name, :league, :patch, :role], {unique: true, name: "uq_champion_patch_stats"})
+   -> 0.0072s
+-- add_index(:champion_patch_stats, [:league, :patch])
+   -> 0.0076s
+== 20260613200000 CreateChampionPatchStats: migrated (0.0415s) ================
+
+== 20260613200100 CreateRosterSeasonSnapshots: migrating ======================
+-- create_table(:roster_season_snapshots, {id: :uuid})
+   -> 0.0529s
+-- add_index(:roster_season_snapshots, [:organization_id, :season], {name: "idx_roster_snapshots_org_season"})
+   -> 0.0109s
+-- create_table(:roster_season_slots, {id: :uuid})
+   -> 0.0764s
+== 20260613200100 CreateRosterSeasonSnapshots: migrated (0.1404s) =============
+
+== 20260613200200 AddProfessionalNameToScoutingTargets: migrating =============
+-- add_column(:scouting_targets, :professional_name, :string, {comment: "Competitive tournament IGN as indexed in Leaguepedia/ES. Join key for competitive_profile lookups. Distinct from summoner_name (Riot ID) which diverges from historical tournament names."})
+   -> 0.0092s
+-- add_index(:scouting_targets, :professional_name, {name: "idx_scouting_targets_professional_name", where: "professional_name IS NOT NULL"})
+   -> 0.0185s
+== 20260613200200 AddProfessionalNameToScoutingTargets: migrated (0.0278s) ====
+
+== 20260614100000 CreateTournamentSplitStats: migrating =======================
+-- create_table(:tournament_team_stats)
+   -> 0.0200s
+-- add_index(:tournament_team_stats, [:tournament_id, :team_name], {unique: true, name: "uq_tournament_team_stats"})
+   -> 0.0102s
+-- add_index(:tournament_team_stats, :league)
+   -> 0.0061s
+-- add_index(:tournament_team_stats, [:league, :year])
+   -> 0.0107s
+-- create_table(:tournament_player_stats)
+   -> 0.0349s
+-- add_index(:tournament_player_stats, [:tournament_id, :player_name], {unique: true, name: "uq_tournament_player_stats"})
+   -> 0.0155s
+-- add_index(:tournament_player_stats, :league)
+   -> 0.0215s
+-- add_index(:tournament_player_stats, [:tournament_id, :team_name])
+   -> 0.0147s
+== 20260614100000 CreateTournamentSplitStats: migrated (0.1340s) ==============
+
+== 20260614200000 AddOeLookupIndexesToTournamentPlayerStats: migrating ========
+-- add_column(:tournament_player_stats, :raw_player_name, :string)
+   -> 0.0076s
+-- add_index(:tournament_player_stats, "LOWER(player_name)", {name: "idx_tournament_player_stats_lower_player_name"})
+   -> 0.0125s
+-- add_index(:tournament_player_stats, [:year, :league, :position], {name: "idx_tournament_player_stats_discovery"})
+   -> 0.0115s
+== 20260614200000 AddOeLookupIndexesToTournamentPlayerStats: migrated (0.0322s) 
+
+== 20260616192802 AddDrawingToVodTimestamps: migrating ========================
+-- add_column(:vod_timestamps, :drawing_data, :jsonb, {default: {}})
+   -> 0.0080s
+-- add_column(:vod_timestamps, :annotations, :jsonb, {default: []})
+   -> 0.0045s
+== 20260616192802 AddDrawingToVodTimestamps: migrated (0.0126s) ===============
+
+== 20260617000032 AddMultiPovToVodReviews: migrating ==========================
+-- add_column(:vod_reviews, :video_urls, :string, {array: true, default: []})
+   -> 0.0083s
+-- add_column(:vod_reviews, :video_sync_offsets, :integer, {array: true, default: []})
+   -> 0.0036s
+-- add_column(:vod_reviews, :video_labels, :string, {array: true, default: []})
+   -> 0.0042s
+-- execute("UPDATE vod_reviews\nSET video_urls = ARRAY[video_url]\nWHERE video_url IS NOT NULL AND video_url != ''\n")
+   -> 0.0042s
+== 20260617000032 AddMultiPovToVodReviews: migrated (0.0206s) =================
+
+== 20260617000041 AddSourceVideoIndexToVodTimestamps: migrating ===============
+-- add_column(:vod_timestamps, :source_video_index, :integer, {default: 0})
+   -> 0.0078s
+== 20260617000041 AddSourceVideoIndexToVodTimestamps: migrated (0.0079s) ======
+
+== 20260617001658 CreateVodAnalysisJobs: migrating ============================
+-- create_table(:vod_analysis_jobs, {id: :uuid, default: #<Proc:0x00007a988809bbe0 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260617001658_create_vod_analysis_jobs.rb:5 (lambda)>, force: :cascade})
+   -> 0.0376s
+-- add_index(:vod_analysis_jobs, :status)
+   -> 0.0106s
+== 20260617001658 CreateVodAnalysisJobs: migrated (0.0483s) ===================
+
+== 20260620000001 CreateStaffMembers: migrating ===============================
+-- create_table(:staff_members, {id: :uuid, default: #<Proc:0x00007a987a655a80 /home/bullet/PROJETOS/prostaff-api/db/migrate/20260620000001_create_staff_members.rb:13 (lambda)>})
+   -> 0.0306s
+-- add_index(:staff_members, :organization_id)
+   -> 0.0093s
+-- add_index(:staff_members, :role)
+   -> 0.0072s
+-- add_index(:staff_members, :status)
+   -> 0.0088s
+-- add_index(:staff_members, :deleted_at)
+   -> 0.0112s
+-- add_foreign_key(:staff_members, :organizations)
+   -> 0.0079s
+== 20260620000001 CreateStaffMembers: migrated (0.0792s) ======================
+
+== 20260621000001 ExtendTeamGoalsForAccountability: migrating =================
+-- change_table(:team_goals, {bulk: true})
+   -> 0.0056s
+-- add_index(:team_goals, :metric_key)
+   -> 0.0102s
+-- add_index(:team_goals, :due_date)
+   -> 0.0091s
+-- add_index(:team_goals, [:organization_id, :metric_key], {name: "idx_team_goals_org_metric_key", where: "metric_key IS NOT NULL"})
+   -> 0.0154s
+== 20260621000001 ExtendTeamGoalsForAccountability: migrated (0.0406s) ========
+
+== 20260621000002 CreateGoalCheckIns: migrating ===============================
+-- create_table(:goal_check_ins, {id: :uuid})
+   -> 0.0392s
+-- add_index(:goal_check_ins, [:team_goal_id, :created_at])
+   -> 0.0159s
+-- add_index(:goal_check_ins, :organization_id)
+   -> 0.0101s
+== 20260621000002 CreateGoalCheckIns: migrated (0.0654s) ======================
+
+== 20260621000003 CreateRosterMemberships: migrating ==========================
+-- create_table(:roster_memberships, {id: :uuid})
+   -> 0.0371s
+-- add_index(:roster_memberships, [:organization_id, :player_id, :left_at], {name: "idx_roster_memberships_active"})
+   -> 0.0097s
+-- add_index(:roster_memberships, :contract_id)
+   -> 0.0076s
+-- add_index(:roster_memberships, :deleted_at)
+   -> 0.0064s
+-- add_foreign_key(:roster_memberships, :organizations)
+   -> 0.0058s
+-- add_foreign_key(:roster_memberships, :players)
+   -> 0.0063s
+-- add_foreign_key(:roster_memberships, :contracts, {column: :contract_id})
+   -> 0.0050s
+== 20260621000003 CreateRosterMemberships: migrated (0.0783s) =================
+
+== 20260621000004 AddContractIdToStaffMembers: migrating ======================
+-- add_column(:staff_members, :contract_id, :uuid)
+   -> 0.0079s
+-- add_index(:staff_members, :contract_id)
+   -> 0.0241s
+-- add_foreign_key(:staff_members, :contracts, {column: :contract_id})
+   -> 0.0066s
+== 20260621000004 AddContractIdToStaffMembers: migrated (0.0390s) =============
+
+== 20260621000005 AddStructuredBonusFieldsToContractBonuses: migrating ========
+-- change_table(:contract_bonuses, {bulk: true})
+   -> 0.0053s
+-- add_index(:contract_bonuses, :metric_key)
+   -> 0.0095s
+-- add_index(:contract_bonuses, [:evaluation_window, :window_start, :window_end], {name: "idx_contract_bonuses_window"})
+   -> 0.0110s
+== 20260621000005 AddStructuredBonusFieldsToContractBonuses: migrated (0.0260s) 
+
+== 20260621000006 CreateMarketRegistrations: migrating ========================
+-- create_table(:market_registrations, {id: :uuid})
+   -> 0.0232s
+-- add_index(:market_registrations, [:player_external_name, :snapshot_date], {unique: true, name: "idx_market_reg_player_snapshot"})
+   -> 0.0197s
+-- add_index(:market_registrations, [:region, :contract_end_date])
+   -> 0.0132s
+-- add_index(:market_registrations, :scouting_target_id)
+   -> 0.0138s
+-- add_foreign_key(:market_registrations, :scouting_targets, {column: :scouting_target_id})
+   -> 0.0073s
+== 20260621000006 CreateMarketRegistrations: migrated (0.0777s) ===============
+
+== 20260621100000 DropRosterMemberships: migrating ============================
+-- drop_table(:roster_memberships)
+   -> 0.0158s
+== 20260621100000 DropRosterMemberships: migrated (0.0159s) ===================
+
+== 20260621200000 MakeContractAssigneePolymorphic: migrating ==================
+-- change_column_null(:contracts, :player_id, true)
+   -> 0.0057s
+-- add_reference(:contracts, :staff_member, {type: :uuid, foreign_key: true, null: true, index: true})
+   -> 0.0208s
+== 20260621200000 MakeContractAssigneePolymorphic: migrated (0.0267s) =========
+
+== 20260621200001 RemoveContractIdFromStaffMembers: migrating =================
+-- remove_reference(:staff_members, :contract, {foreign_key: true, null: true, type: :uuid})
+   -> 0.0185s
+== 20260621200001 RemoveContractIdFromStaffMembers: migrated (0.0185s) ========
+
+== 20260621200002 AddEnrichmentToMarketRegistrations: migrating ===============
+-- add_column(:market_registrations, :solo_queue_id, :string)
+   -> 0.0060s
+-- add_column(:market_registrations, :image_url, :string)
+   -> 0.0033s
+== 20260621200002 AddEnrichmentToMarketRegistrations: migrated (0.0094s) ======
+
+== 20260622000001 DeduplicateMarketRegistrations: migrating ===================
+-- execute("DELETE FROM market_registrations\nWHERE id NOT IN (\n  SELECT DISTINCT ON (player_external_name) id\n  FROM market_registrations\n  ORDER BY player_external_name, snapshot_date DESC, created_at DESC\n)\n")
+   -> 0.0087s
+-- remove_index(:market_registrations, {name: "idx_market_reg_player_snapshot"})
+   -> 0.0032s
+-- add_index(:market_registrations, :player_external_name, {unique: true, name: "idx_market_reg_player_unique"})
+   -> 0.0109s
+== 20260622000001 DeduplicateMarketRegistrations: migrated (0.0230s) ==========
+
+== 20260622000002 AddSoloQueueEnrichmentToMarketRegistrations: migrating ======
+-- add_column(:market_registrations, :solo_queue_server, :string)
+   -> 0.0061s
+-- add_column(:market_registrations, :solo_queue_id_override, :string)
+   -> 0.0048s
+-- add_column(:market_registrations, :tag_enriched, :boolean, {null: false, default: false})
+   -> 0.0044s
+== 20260622000002 AddSoloQueueEnrichmentToMarketRegistrations: migrated (0.0158s) 
+
+== 20260625152216 AddOpponentPicksToDraftPlans: migrating =====================
+-- add_column(:draft_plans, :opponent_picks, :jsonb, {default: [], null: false})
+   -> 0.0075s
+== 20260625152216 AddOpponentPicksToDraftPlans: migrated (0.0076s) ============
+
