@@ -94,12 +94,85 @@ describe('filtro rspec: veredito pelo exit code', () => {
     assert.match(out, /INCONSISTENTE/);
   });
 
+  test('a causa sobrevive ao backtrace de gem', () => {
+    // Saida real do prostaff-api com o banco fora do ar: a causa aparece nas
+    // primeiras linhas e o backtrace de gem enche o resto. Cortar as ultimas N
+    // linhas cruas devolveria so caminho do rbenv.
+    const comBacktrace = [
+      'An error occurred while loading ./spec/models/audit_log_spec.rb.',
+      'Failure/Error: ActiveRecord::Migration.maintain_test_schema!',
+      'ActiveRecord::DatabaseConnectionError:',
+      '  There is an issue connecting to your database with your username/password',
+      '# ./spec/rails_helper.rb:26:in \'<top (required)>\'',
+      ...Array.from({ length: 40 }, (_, i) =>
+        `# /home/user/.rbenv/versions/3.4.8/lib/ruby/gems/frame-${i}.rb:1:in 'x'`),
+      '0 examples, 0 failures, 1 error occurred outside of examples',
+    ].join('\n');
+
+    const out = compress(comBacktrace, 'rspec', { ok: false, code: 1 });
+    assert.match(out, /DatabaseConnectionError/, 'a causa nao pode cair fora do corte');
+    assert.doesNotMatch(out, /rbenv/, 'backtrace de gem so ocupa espaco');
+    assert.match(out, /rails_helper\.rb:26/, 'backtrace do projeto aponta o culpado');
+  });
+
   test('ponta a ponta: LoadError pelo ps-filter reprova e explica', () => {
     const script = `printf '%s\\n' ${JSON.stringify(LOAD_ERROR)}; exit 1`;
     const { stdout, status } = runFilter('rspec', script);
     assert.strictEqual(status, 1);
     assert.doesNotMatch(stdout, /^OK:/m);
     assert.match(stdout, /EXIT 1/);
+  });
+});
+
+describe('nenhum filtro afirma "limpo" quando o comando falhou', () => {
+  const rubocop = require('../lib/filters/rubocop');
+  const brakeman = require('../lib/filters/brakeman');
+  const bundlerAudit = require('../lib/filters/bundler_audit');
+
+  // Caso real: rubocop apontado para arquivo inexistente sai 2 e ainda assim
+  // imprime offense_count 0 no JSON.
+  const RUBOCOP_ERRO = JSON.stringify({
+    files: [{ path: 'app/models/player.rb', offenses: [] }],
+    summary: { offense_count: 0, target_file_count: 1, inspected_file_count: 0 },
+  });
+
+  test('rubocop com exit 2 nao vira clean', () => {
+    const out = rubocop.compress(RUBOCOP_ERRO, 'rubocop', { ok: false, code: 2 });
+    assert.doesNotMatch(out, /clean/i, 'erro de execucao reportado como projeto limpo');
+    assert.match(out, /nao foi verificado/);
+  });
+
+  test('rubocop com exit 1 e offense continua comprimindo normal', () => {
+    const comOffense = JSON.stringify({
+      files: [{
+        path: 'app/models/player.rb',
+        offenses: [{ cop_name: 'Metrics/AbcSize', severity: 'convention', message: 'x', location: { line: 1 } }],
+      }],
+      summary: { offense_count: 1, inspected_file_count: 1 },
+    });
+    const out = rubocop.compress(comOffense, 'rubocop', { ok: false, code: 1 });
+    assert.match(out, /Metrics\/AbcSize/, 'exit 1 com offense e resultado valido, nao falha');
+  });
+
+  test('rubocop limpo de verdade (exit 0) continua dizendo clean', () => {
+    const out = rubocop.compress(RUBOCOP_ERRO, 'rubocop', { ok: true, code: 0 });
+    assert.match(out, /clean/i);
+  });
+
+  test('brakeman que falhou nao diz que nao ha warning', () => {
+    const out = brakeman.compress(
+      JSON.stringify({ warnings: [], errors: [] }), 'brakeman', { ok: false, code: 1 }
+    );
+    assert.doesNotMatch(out, /No HIGH or MEDIUM/);
+    assert.match(out, /nao foi verificado/);
+  });
+
+  test('bundler-audit que falhou nao diz que nao ha vulnerabilidade', () => {
+    const out = bundlerAudit.compress(
+      'No vulnerabilities found', 'bundler-audit', { ok: false, code: 1 }
+    );
+    assert.doesNotMatch(out, /^bundler-audit: No vulnerabilities found\.$/m);
+    assert.match(out, /nao foi verificado/);
   });
 });
 
