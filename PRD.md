@@ -41,6 +41,7 @@ Claude ve: "FAILURES (2):\n  1) PlayersController...\n\nSUMMARY: 45 examples, 2 
 | `bundle exec rspec` | rspec.js | 44% a 99% |
 | `brakeman` | brakeman.js | 91% |
 | `bundle exec rubocop` | rubocop.js | 91% |
+| `bundle exec bundler-audit` | bundler_audit.js | nao medido |
 | `docker compose logs` | docker.js | 81% |
 | `docker <container> logs` | docker.js | 81% |
 | `rails db:migrate` | rails.js | 91% |
@@ -55,6 +56,10 @@ mesmo erro por arquivo de spec (99%), passando pela suite real do projeto, com
 O numero do `rails db:migrate` e de um banco zerado, com 138 migrations. Rodar
 uma migration so nao comprime nada, de proposito: ate cinco migrations o DDL vai
 inteiro, porque ali ele e a resposta e nao ruido.
+
+O `bundler-audit` e o unico filtro roteado sem numero: ele tem teste unitario,
+mas nao ha fixture de saida real, e sem isso a taxa seria chute. Fica sem numero
+ate alguem capturar um run contra o prostaff-api.
 
 **Ativacao**: so para sessoes cujo `transcript_path` inclui `prostaff-api`.
 
@@ -179,14 +184,19 @@ Hooks instalados em `prostaff-api/.claude/settings.json` - nao interferem com ou
 ```bash
 cd /home/bullet/PROJETOS/prostaff-hooks
 bash install.sh
-# Adicionar statusline ao ~/.claude/settings.json (instrucoes no output do install.sh)
 # Reiniciar Claude Code
 ```
+
+O `install.sh` escreve os hooks e a `statusLine` no `settings.json` sozinho: nao
+ha passo manual. Statusline de terceiro na mesma chave e preservada; a nossa e
+reescrita a cada instalacao, e hook orfao apontando para script que sumiu e
+podado.
 
 ## Status
 
 - [x] PRD
 - [x] Implementacao core (todos os arquivos)
-- [ ] Testes dos filtros com output real
-- [ ] Validacao do formato de rewrite do PreToolUse hook
-- [ ] Statusline integrada
+- [x] Testes dos filtros com output real (`tests/fixtures/`, `npm run measure`)
+- [x] Validacao do formato de rewrite do PreToolUse hook (`tests/conformance.test.js`)
+- [x] Statusline integrada (escrita pelo `install.sh`, coberta na conformidade)
+- [ ] Fixture de saida real do `bundler-audit` para medir o unico filtro sem numero
