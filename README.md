@@ -26,8 +26,9 @@
 ║  Comprime output de CLI, injeta contexto de dominio e gerencia modo de       ║
 ║  trabalho - exclusivo para sessoes no repositorio prostaff-api.              ║
 ║                                                                              ║
-║  reducao medida contra saida real: rspec 99%, rubocop 91%, brakeman 91%      ║
-║  reproduza com `npm run measure`; os numeros sao testados, não estimativa    ║
+║  reducao medida contra saida real: 44% a 99%, conforme o quanto a ferramenta ║
+║  fala. nao ha taxa unica: a tabela por cenario esta abaixo, e cada linha e   ║
+║  testada. reproduza com `npm run measure`                                    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -191,24 +192,27 @@ os comandos `/ps:` nao existem, porque dependem do plugin.
 ## 04 · Filtros de Comandos
 
 ```
-╔═══════════════════════════════╦═══════════════╦══════════════════════════════╗
-║  COMANDO ORIGINAL             ║  FILTRO       ║  OUTPUT                      ║
-╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
-║  bundle exec rspec            ║  rspec.js     ║  Failures + summary apenas   ║
-║  rspec                        ║               ║                              ║
-╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
-║  brakeman                     ║  brakeman.js  ║  HIGH/MEDIUM apenas          ║
-║  (injeta -f json -q auto)     ║               ║                              ║
-╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
-║  bundle exec rubocop          ║  rubocop.js   ║  Agrupado por cop, top 10    ║
-║  rubocop                      ║               ║                              ║
-╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
-║  docker compose logs          ║  docker.js    ║  Erros + ultimas 30 linhas   ║
-║  docker <container> logs      ║               ║                              ║
-╠═══════════════════════════════╬═══════════════╬══════════════════════════════╣
-║  rails db:migrate             ║  rails.js     ║  Migrations + erros apenas   ║
-║  bundle exec rails db:migrate ║               ║                              ║
-╚═══════════════════════════════╩═══════════════╩══════════════════════════════╝
+╔═══════════════════════════════╦═══════════════════╦════════════════════════════╗
+║  COMANDO ORIGINAL             ║  FILTRO           ║  OUTPUT                    ║
+╠═══════════════════════════════╬═══════════════════╬════════════════════════════╣
+║  bundle exec rspec            ║  rspec.js         ║  Failures + summary apenas ║
+║  rspec                        ║                   ║                            ║
+╠═══════════════════════════════╬═══════════════════╬════════════════════════════╣
+║  brakeman                     ║  brakeman.js      ║  HIGH/MEDIUM apenas        ║
+║  (injeta -f json -q auto)     ║                   ║                            ║
+╠═══════════════════════════════╬═══════════════════╬════════════════════════════╣
+║  bundle exec rubocop          ║  rubocop.js       ║  Agrupado por cop, top 10  ║
+║  rubocop                      ║                   ║                            ║
+╠═══════════════════════════════╬═══════════════════╬════════════════════════════╣
+║  bundle exec bundler-audit    ║  bundler_audit.js ║  Advisories por gem        ║
+║  bundler-audit                ║                   ║                            ║
+╠═══════════════════════════════╬═══════════════════╬════════════════════════════╣
+║  docker compose logs          ║  docker.js        ║  Erros + ultimas 30 linhas ║
+║  docker <container> logs      ║                   ║                            ║
+╠═══════════════════════════════╬═══════════════════╬════════════════════════════╣
+║  rails db:migrate             ║  rails.js         ║  Migrations + erros apenas ║
+║  bundle exec rails db:migrate ║                   ║                            ║
+╚═══════════════════════════════╩═══════════════════╩════════════════════════════╝
 ```
 
 ### Reducao medida
@@ -231,6 +235,12 @@ Caracteres, nao tokens. Capturado contra
 [prostaff-api](https://github.com/Bulletdev/prostaff-api) com RuboCop 1.81,
 Brakeman 8.0 e RSpec 3.13; a proveniencia de cada arquivo esta em
 `tests/fixtures/PROVENIENCIA.md`.
+
+O `bundler-audit` esta na tabela de filtros mas nao nesta: ele e o unico filtro
+roteado sem fixture de saida real. Tem teste unitario, inclusive o que impede
+que ele diga "No vulnerabilities found" para um comando que falhou, mas taxa sem
+medicao seria chute - e foi exatamente o chute que esta secao existe para nao
+repetir.
 
 **Nao ha um numero unico, e a ultima linha e a mais honesta.** A reducao depende
 de quanto a ferramenta fala: a saida comprimida tem tamanho quase constante,
@@ -353,13 +363,25 @@ O `statusline.sh` le o arquivo flag `~/.claude/.ps-domain` e exibe o badge do do
 [PS:MATCHES]  [PS:PLAYERS]  [PS:INFRA]  [PS:TEST]
 ```
 
-Configurar em `~/.claude/settings.json`:
+O `install.sh` escreve isto sozinho, e nao ha passo manual. Quem quiser conferir
+ou configurar na mao, a chave em `~/.claude/settings.json` e `statusLine`, um
+objeto:
 
 ```json
 {
-  "statusCommand": "/home/bullet/PROJETOS/prostaff-hooks/statusline.sh"
+  "statusLine": {
+    "type": "command",
+    "command": "/home/bullet/PROJETOS/prostaff-hooks/statusline.sh"
+  }
 }
 ```
+
+A chave e `statusLine`, nao `statusCommand`. O runtime ignora `statusCommand` em
+silencio, e o badge simplesmente nunca aparece - era o que o installer escrevia
+antes da v0.2.0, e o que esta secao ainda mandava fazer ate agora. Statusline de
+terceiro ja configurada nessa chave e preservada; a nossa e reescrita a cada
+instalacao, entao mudar o caminho do repo e reinstalar conserta um comando
+quebrado.
 
 ---
 
