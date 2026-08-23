@@ -167,6 +167,13 @@ describe('arvore de arquivos na documentacao', () => {
   const arquivos = fs.readdirSync(path.join(ROOT, 'lib'))
     .filter(f => f.endsWith('.js'));
 
+  // `lib/filters/` fica fora do readdir acima, porque `filters` e diretorio e
+  // nao termina em `.js`. Era o buraco por onde o `bundler_audit` passava: o
+  // filtro estava roteado no `ps-filter`, casado no `pre-tool-use`, e ausente
+  // da tabela de comandos interceptados dos dois documentos.
+  const filtros = fs.readdirSync(path.join(ROOT, 'lib', 'filters'))
+    .filter(f => f.endsWith('.js'));
+
   for (const doc of ['README.md', 'PRD.md']) {
     test(`${doc} lista todo modulo de lib/`, () => {
       const texto = fs.readFileSync(path.join(ROOT, doc), 'utf8');
@@ -175,11 +182,32 @@ describe('arvore de arquivos na documentacao', () => {
       }
     });
 
+    test(`${doc} lista todo filtro de lib/filters/`, () => {
+      const texto = fs.readFileSync(path.join(ROOT, doc), 'utf8');
+      for (const arquivo of filtros) {
+        assert.ok(texto.includes(arquivo),
+          `${doc} nao menciona lib/filters/${arquivo}`);
+      }
+    });
+
     test(`${doc} lista toda skill`, () => {
       const texto = fs.readFileSync(path.join(ROOT, doc), 'utf8');
       for (const dir of Object.keys(COMANDOS)) {
         assert.ok(texto.includes(dir), `${doc} nao menciona skills/${dir}`);
       }
+    });
+
+    test(`${doc} nao manda configurar statusCommand`, () => {
+      // A conformidade ja cobra que o `install.sh` escreva `statusLine`, mas o
+      // README continuou mandando o leitor escrever `statusCommand` na mao por
+      // quatro versoes depois do fix. O runtime ignora a chave em silencio, o
+      // badge nunca aparece, e nao ha erro para investigar. Instrucao errada
+      // quebra quem segue o documento, mesmo com o codigo certo.
+      const texto = fs.readFileSync(path.join(ROOT, doc), 'utf8');
+      const bloco = texto.split('```json').slice(1)
+        .map(t => t.split('```')[0]).join('\n');
+      assert.ok(!bloco.includes('statusCommand'),
+        `${doc} tem exemplo de settings.json com statusCommand`);
     });
   }
 });
